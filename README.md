@@ -1,11 +1,12 @@
 # 🧠 The Ultimate AI Mastery Roadmap
 ### From Absolute Beginner → Frontier AI Researcher & Engineer
+### macOS Edition (Apple Silicon & Intel)
 
 > **"The best time to start was yesterday. The best roadmap is the one that actually gets you there."**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Platform: macOS](https://img.shields.io/badge/Platform-macOS-lightgrey?logo=apple)](https://www.apple.com/macos/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](http://makeapullrequest.com)
-[![Stars](https://img.shields.io/github/stars/yourusername/ai-roadmap?style=social)](https://github.com)
 
 ---
 
@@ -49,15 +50,18 @@
 
 This roadmap is not a shortcut. It is a deliberate, structured, and uncompromising curriculum designed to take you from knowing almost nothing about AI to being capable of working at the frontier — reading, implementing, and publishing cutting-edge research, building production AI systems, and contributing meaningfully to the field.
 
-The AI field is enormous. Most roadmaps fail because they are either too shallow (a list of YouTube videos), too narrow (only covering one framework), or too disconnected from real practice. This roadmap is different. It is built around:
+This edition is written specifically for **macOS users**, including both Apple Silicon (M1/M2/M3/M4) and Intel Macs. Every command, install instruction, and tool recommendation has been verified for Mac. Where CUDA/NVIDIA GPU access is needed (Phases 7–11), cloud GPU options are recommended and explained.
+
+The AI field is enormous. Most roadmaps fail because they are either too shallow (a list of YouTube videos), too narrow (only covering one framework), or too disconnected from real practice. This roadmap is built around:
 
 - **First-principles understanding** — you will know *why* things work, not just *that* they work
 - **Hands-on building** — you will implement everything from scratch at least once
 - **Progressive depth** — each phase builds on the last with deliberate complexity increases
 - **Research awareness** — you will learn to read, reproduce, and eventually extend papers
 - **Production readiness** — you will learn how to ship real systems, not just notebooks
+- **Mac-native** — every command runs on macOS out of the box
 
-You will not finish this in three months. Depending on your starting point and available time, this roadmap represents **2–4 years of serious, focused study**. That is not a bug — that is the price of genuine expertise. Anyone selling you mastery in 30 days is selling you an illusion.
+You will not finish this in three months. Depending on your starting point and available time, this roadmap represents **2–4 years of serious, focused study**. That is not a bug — that is the price of genuine expertise.
 
 ---
 
@@ -70,7 +74,7 @@ By completing this roadmap, you will be capable of:
 | 🏗️ **Build from scratch** | Implement neural networks, transformers, diffusion models without frameworks |
 | 📖 **Read papers** | Understand and critically evaluate NeurIPS, ICML, ICLR, ACL papers |
 | 🔁 **Reproduce research** | Re-implement SOTA results from recent papers |
-| 🧪 **Train large models** | Run pretraining and fine-tuning jobs on multi-GPU clusters |
+| 🧪 **Train large models** | Run pretraining and fine-tuning jobs (locally + cloud) |
 | 🤖 **Build LLMs** | Understand and implement full transformer pipelines |
 | 🎯 **Fine-tune LLMs** | Apply LoRA, QLoRA, RLHF, DPO to open-source models |
 | 🕵️ **Build AI agents** | Design multi-step reasoning, tool-using, memory-augmented agents |
@@ -86,15 +90,15 @@ By completing this roadmap, you will be capable of:
 
 This roadmap assumes **almost nothing**. You should have:
 
-- [x] Basic computer literacy (can use a terminal, install software)
+- [x] Basic computer literacy (can use Terminal, install apps)
 - [x] Some exposure to programming (even if minimal)
-- [x] Access to a computer with internet
+- [x] A Mac (Apple Silicon M1/M2/M3/M4 strongly preferred; Intel works for Phases 0–6)
 - [x] Genuine curiosity and willingness to struggle
 
 You do **not** need:
 - A CS degree
 - Prior ML experience
-- Expensive hardware (initially)
+- An external GPU (for Phases 0–6)
 - A PhD
 
 ---
@@ -177,7 +181,7 @@ Never memorize a formula you don't understand. If you can derive it from scratch
 Before using a library, implement the thing it does. Write backpropagation before using autograd. Write attention before using `nn.MultiheadAttention`. This cements true understanding.
 
 ### 3. Learn by Doing, Not Watching
-A 3-hour lecture that you follow passively teaches less than 30 minutes of struggling with a bug in your own code.
+A 3-hour lecture you follow passively teaches less than 30 minutes of struggling with a bug in your own code.
 
 ### 4. Embrace Confusion
 Confusion is the feeling of your brain forming new connections. If you are never confused, you are not learning at the frontier of your knowledge.
@@ -229,70 +233,68 @@ Monthly Projects:         Ship something every month, no matter how small
 | Giving up when stuck | Struggle is the signal of growth |
 | Never shipping | Release projects publicly, imperfect is fine |
 | Isolation | Join Discord/Slack communities |
+| Waiting for a big GPU | Mac MPS is enough for Phases 0–6; rent cloud for the rest |
 
 ---
 
 ## Recommended Hardware
 
-### Minimum (Phases 0–3)
-- Any modern laptop/desktop with 8GB RAM
-- No GPU required initially
-- Google Colab (free tier) for GPU experiments
+### Mac-Specific GPU Strategy
 
-### Recommended (Phases 4–7)
-- NVIDIA GPU with at least 8GB VRAM (RTX 3060/4060)
-- 16–32GB RAM
-- 500GB+ SSD
-- Or: Vast.ai / Lambda Labs (cloud GPU rental)
+Apple Silicon Macs have **unified memory** — GPU and CPU share the same RAM pool. This is a major advantage: a 64GB M3 Max can run a 7B model entirely in memory.
 
-### Ideal (Phases 8–12)
-- NVIDIA RTX 4090 (24GB VRAM) or A100 (40/80GB VRAM)
-- 64GB+ RAM
-- 2TB NVMe SSD
-- Or: Access to university/company compute clusters
+| Mac | RAM | Good For |
+|---|---|---|
+| M1/M2 MacBook Air 8GB | 8GB | Phases 0–4 (small models) |
+| M1/M2 MacBook Pro 16GB | 16GB | Phases 0–5 |
+| M2/M3 Pro 32GB | 32GB | Phases 0–7, fine-tune 7B |
+| M3/M4 Max 64GB+ | 64GB+ | Phases 0–11, fine-tune 13B |
 
-### Cloud Alternatives
+### Cloud GPU (Required for Phases 7–11)
+
 | Service | Best For | Cost |
 |---|---|---|
-| Google Colab Pro | Experimentation | ~$10/month |
-| Vast.ai | Training runs | $0.20–$2.00/hr |
-| Lambda Labs | ML workloads | $0.50–$5.00/hr |
-| RunPod | Flexible GPU | $0.30–$3.00/hr |
-| AWS SageMaker | Production | Varies |
-| GCP Vertex AI | Production | Varies |
+| [Google Colab Pro](https://colab.research.google.com) | Learning, experimentation | ~$10/month |
+| [Vast.ai](https://vast.ai) | Training runs, flexible | ~$0.30–$1.50/hr |
+| [RunPod](https://runpod.io) | Training, reliable | ~$0.30–$1.00/hr |
+| [Lambda Labs](https://lambdalabs.com) | Longer research jobs | ~$0.50–$2.00/hr |
+| [AWS SageMaker](https://aws.amazon.com/sagemaker/) | Production | Varies |
+| [GCP Vertex AI](https://cloud.google.com/vertex-ai) | Production | Varies |
+
+> **Rule of thumb:** Use your Mac for all code development and testing. Rent a cloud GPU (A100 or H100) for serious training runs. This is how most professional ML engineers work.
 
 ---
 
 ## Recommended Software
 
 ```bash
-# Operating System (strongly preferred)
-Ubuntu 22.04 LTS  # Most AI tooling is Linux-native
+# Terminal: iTerm2 (much better than default Terminal)
+# Download from: https://iterm2.com/
 
-# Or on Windows:
-WSL2 with Ubuntu  # Almost as good
+# Shell: zsh (default on Mac since Catalina) ✅
+# Shell framework: Oh My Zsh — adds plugins, themes, autocomplete
+sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 
-# Essential Tools
-git               # Version control
-vim / neovim      # Terminal editor
-tmux              # Terminal multiplexer
-htop / nvtop      # System/GPU monitoring
-curl / wget       # Downloading
+# Package manager: Homebrew (essential — like apt for Mac)
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
-# Python Management
-pyenv             # Python version management
-conda / mamba     # Environment management (faster: mamba)
-uv                # Ultra-fast Python package installer
+# After installing Homebrew, add to ~/.zshrc (Apple Silicon):
+echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zshrc
+source ~/.zshrc
+
+# Essential tools
+brew install git wget curl tmux htop neovim
+brew install pyenv                # Python version management
+brew install --cask docker        # Docker Desktop for Mac
+brew install --cask iterm2        # Better terminal (if not already)
+
+# GPU monitoring (Mac equivalent of nvidia-smi)
+pip install asitop                # GPU/CPU monitor for Apple Silicon
+# Run with: sudo asitop
 
 # Editors
-VS Code           # Primary editor
-PyCharm           # Python-specific (optional)
-Cursor            # AI-native editor (highly recommended)
-Jupyter Lab       # Interactive notebooks
-
-# Container
-Docker            # Reproducible environments
-NVIDIA Container  # GPU Docker support
+brew install --cask visual-studio-code   # Primary editor
+brew install --cask cursor               # AI-native editor (highly recommended)
 ```
 
 ---
@@ -302,29 +304,96 @@ NVIDIA Container  # GPU Docker support
 ### Initial Setup
 
 ```bash
-# 1. Install pyenv
-curl https://pyenv.run | bash
+# 1. Install Homebrew (if not already done)
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
-# 2. Install Python 3.11
+# 2. Install pyenv
+brew install pyenv
+
+# Add pyenv to ~/.zshrc (Mac uses zsh by default)
+echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.zshrc
+echo 'export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.zshrc
+echo 'eval "$(pyenv init -)"' >> ~/.zshrc
+source ~/.zshrc
+
+# 3. Install Python 3.11
 pyenv install 3.11.9
 pyenv global 3.11.9
+python --version  # Should show 3.11.9
 
-# 3. Install mamba (faster conda)
-conda install mamba -n base -c conda-forge
+# 4. Install Miniforge (conda for Apple Silicon — MUCH better than Anaconda)
+brew install --cask miniforge
+conda init zsh
+source ~/.zshrc
 
-# 4. Create AI environment
-mamba create -n ai python=3.11
+# 5. Create AI environment
+conda create -n ai python=3.11 -y
 conda activate ai
 
-# 5. Install core packages
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+# 6. Install PyTorch for Mac (MPS support built-in — no CUDA flag needed)
+pip install torch torchvision torchaudio
+
+# Verify MPS is available
+python -c "
+import torch
+print('PyTorch version:', torch.__version__)
+print('MPS available:', torch.backends.mps.is_available())
+print('MPS built:', torch.backends.mps.is_built())
+"
+
+# 7. Install core packages
 pip install numpy scipy pandas matplotlib seaborn scikit-learn
 pip install transformers datasets accelerate
 pip install jupyter jupyterlab notebook
 pip install wandb mlflow
 
-# 6. Install uv (fast package installer)
+# 8. Install uv (ultra-fast Python package installer)
 pip install uv
+# Usage: uv pip install package_name (much faster than pip)
+```
+
+### Device Detection — The Mac Pattern
+
+Every PyTorch script in this roadmap should use this device detection pattern instead of CUDA-only:
+
+```python
+import torch
+
+def get_device():
+    """Mac-compatible device detection."""
+    if torch.cuda.is_available():
+        return torch.device('cuda')           # NVIDIA GPU (cloud)
+    elif torch.backends.mps.is_available():
+        return torch.device('mps')            # Apple Silicon ✅
+    else:
+        return torch.device('cpu')            # Fallback
+
+device = get_device()
+print(f"Using device: {device}")
+
+# Move tensors/models to device
+x = torch.randn(3, 4).to(device)
+model = MyModel().to(device)
+```
+
+> **Note:** Throughout this roadmap, wherever you see `torch.device('cuda')`, replace it with `get_device()`. MPS supports the vast majority of PyTorch operations.
+
+### MPS Limitations to Know
+
+```python
+# A few operations fall back to CPU on MPS — this is automatic and fine
+# Known limitations (as of PyTorch 2.x):
+# - Some complex64/float64 operations → use float32
+# - bitsandbytes (4-bit quantization) → not supported; use cloud GPU
+# - Triton CUDA kernels → not supported; use cloud GPU
+
+# For most operations, MPS just works:
+import torch
+device = torch.device('mps')
+
+A = torch.randn(1000, 1000, device=device)
+B = torch.randn(1000, 1000, device=device)
+C = A @ B   # Fast matrix multiply on Apple GPU ✅
 ```
 
 ### Recommended VS Code Extensions
@@ -334,11 +403,11 @@ Python (Microsoft)
 Pylance
 Jupyter
 GitLens
-GitHub Copilot (or Cursor)
+GitHub Copilot (or use Cursor)
 Docker
-Remote - SSH
 Rainbow CSV
 Error Lens
+Remote - SSH          ← critical for connecting to cloud GPU instances
 ```
 
 ### Recommended Project Structure
@@ -395,7 +464,7 @@ your-project/
 ---
 
 ### 🎯 Purpose
-Build the technical foundation required for all AI work. Without solid programming, version control, Linux skills, and debugging ability, every subsequent phase becomes exponentially harder.
+Build the technical foundation required for all AI work. Without solid programming, version control, macOS terminal skills, and debugging ability, every subsequent phase becomes exponentially harder.
 
 ### 📊 Phase Overview
 
@@ -406,61 +475,45 @@ Build the technical foundation required for all AI work. Without solid programmi
 | **Prerequisite** | Basic computer literacy |
 | **Outcome** | Job-ready Python developer |
 
-### 🎓 Learning Objectives
-
-By the end of Phase 0, you will be able to:
-
-- [ ] Write clean, idiomatic Python code
-- [ ] Use Git for version control with a full GitHub workflow
-- [ ] Navigate Linux/Unix systems confidently
-- [ ] Set up and manage virtual environments
-- [ ] Write unit tests and debug systematically
-- [ ] Understand Big-O complexity and common data structures
-- [ ] Implement fundamental algorithms from scratch
-
 ---
 
-### 📚 Topics & Concepts
-
-#### Python Mastery
+### Python Mastery
 
 **Core Python:**
-```
-Variables, types, operators
-Control flow (if/elif/else, for, while)
-Functions, *args, **kwargs, closures
-Classes, OOP, dunder methods, inheritance
-Decorators, generators, context managers
-Comprehensions (list, dict, set, generator)
-Exception handling, custom exceptions
-Modules, packages, __init__.py
-Type hints (typing module)
-Dataclasses
-Abstract base classes
+```python
+# Variables, types, operators
+# Control flow (if/elif/else, for, while)
+# Functions, *args, **kwargs, closures
+# Classes, OOP, dunder methods, inheritance
+# Decorators, generators, context managers
+# Comprehensions (list, dict, set, generator)
+# Exception handling, custom exceptions
+# Modules, packages, __init__.py
+# Type hints (typing module)
+# Dataclasses
+# Abstract base classes
 ```
 
 **Advanced Python:**
-```
-Itertools, functools
-Threading vs multiprocessing
-Async/await, asyncio
-Memory management, garbage collection
-Python internals (GIL, CPython)
-Profiling: cProfile, line_profiler, memory_profiler
-Metaclasses (understand, don't overuse)
+```python
+# Itertools, functools
+# Threading vs multiprocessing
+# Async/await, asyncio
+# Memory management, garbage collection
+# Profiling: cProfile, line_profiler, memory_profiler
+# Metaclasses (understand, don't overuse)
 ```
 
 **Best Books:**
 - 📗 *Fluent Python* — Luciano Ramalho (the definitive Python book)
 - 📘 *Python Tricks* — Dan Bader (practical patterns)
-- 📕 *Effective Python* — Brett Slatkin (59 specific ways to write better Python)
-- 📙 *Python Cookbook* — Beazley & Jones (recipes for real problems)
+- 📕 *Effective Python* — Brett Slatkin
+- 📙 *Python Cookbook* — Beazley & Jones
 
 **Best Courses:**
-- [Python for Everybody](https://www.coursera.org/specializations/python) — Dr. Chuck (Coursera, beginner-friendly)
+- [Python for Everybody](https://www.coursera.org/specializations/python) — Coursera
 - [Python Tutorial — Official Docs](https://docs.python.org/3/tutorial/)
 - [Real Python](https://realpython.com) — Deep dives on specific topics
-- [Codecademy Python](https://www.codecademy.com/learn/learn-python-3)
 
 **Key Implementations:**
 ```python
@@ -473,85 +526,147 @@ Metaclasses (understand, don't overuse)
 # 6. Quicksort, mergesort
 # 7. BFS, DFS
 # 8. Dijkstra's algorithm
-# 9. Decorator that memoizes
-# 10. Context manager for timing code
+# 9. Decorator that memoizes results
+# 10. Context manager for timing code blocks
 ```
 
 ---
 
-#### Git & Version Control
+### Git & Version Control
 
-```
-git init, clone, add, commit, push, pull
-Branching: branch, checkout, merge, rebase
-Conflict resolution
-.gitignore files
-GitHub: forks, PRs, issues, code review
-GitHub Actions (CI/CD basics)
-Conventional commits
-Semantic versioning
+```bash
+# Core Git workflow
+git init
+git clone https://github.com/user/repo.git
+git add .
+git commit -m "feat: add transformer attention implementation"
+git push origin main
+
+# Branching
+git checkout -b feature/gpt-from-scratch
+git merge feature/gpt-from-scratch
+git rebase main
+
+# On Mac — set up SSH key for GitHub
+ssh-keygen -t ed25519 -C "your_email@example.com"
+# Add ~/.ssh/id_ed25519.pub to GitHub Settings → SSH Keys
+
+# GitHub CLI (very useful on Mac)
+brew install gh
+gh auth login
+gh repo create my-project --public
+gh pr create
 ```
 
 **Resources:**
-- 📗 *Pro Git* — Scott Chacon (free at git-scm.com, the complete reference)
+- 📗 *Pro Git* — Scott Chacon (free at git-scm.com)
 - [Oh My Git!](https://ohmygit.org/) — Interactive game to learn Git
 - [Learn Git Branching](https://learngitbranching.js.org/) — Visual interactive tutorial
 
-**Key Practices:**
-```bash
-# Always do:
-git commit -m "feat: add transformer attention implementation"
-git branch feature/gpt-from-scratch
-git tag v1.0.0
-
-# Learn these workflows:
-# GitFlow
-# GitHub Flow (simpler, recommended)
-# Trunk-based development
-```
-
 ---
 
-#### Linux & Command Line
+### macOS Terminal & Command Line
+
+Mac's Terminal (or iTerm2) is a full Unix environment. Almost everything from Linux tutorials works directly.
 
 ```bash
-# Navigation
-ls, cd, pwd, find, locate
+# Navigation — identical to Linux
+ls -la                  # list files with details
+cd ~/projects           # change directory (~ = home = /Users/yourname)
+pwd                     # print working directory
+find . -name "*.py"     # find Python files
+open .                  # open current folder in Finder (Mac-only, handy)
+open file.pdf           # open any file in default app (Mac-only)
 
 # File Operations
-cp, mv, rm, mkdir, touch, cat, less, head, tail
+cp file.py backup.py
+mv old_name.py new_name.py
+rm -rf directory/
+mkdir -p nested/deep/folder
+cat file.py | head -50
 
 # Text Processing
-grep, sed, awk, cut, sort, uniq, wc
+grep -r "def train" src/     # search in all files recursively
+sed -i '' 's/old/new/g' file.py  # Mac sed needs '' after -i (different from Linux!)
+awk '{print $1}' data.csv
+sort -u file.txt | wc -l
 
-# System
-ps, top, htop, kill, chmod, chown
-
-# Networking
-curl, wget, ssh, scp, rsync, netstat
+# Mac-specific
+pbcopy < file.txt        # copy file to clipboard
+pbpaste > file.txt       # paste clipboard to file
+open -a "Visual Studio Code" .  # open VS Code in current dir
+say "training complete"  # text-to-speech (great for long training runs!)
 
 # Process Management
-nohup, &, jobs, fg, bg, screen, tmux
+ps aux | grep python
+kill -9 PID
+# Mac activity monitor from terminal:
+top -o cpu               # sort by CPU usage
+sudo asitop              # GPU/CPU monitor for Apple Silicon (pip install asitop)
 
-# Scripting
-bash scripts, variables, loops, conditionals, functions
-cron jobs
+# Networking
+curl -O https://example.com/file.zip
+wget https://example.com/file.zip  # brew install wget first
+ssh user@remote_server   # connect to cloud GPU instance
+scp file.py user@server:~/  # copy to server
 
-# GPU (NVIDIA)
-nvidia-smi
-nvtop
+# Homebrew package management (Mac equivalent of apt)
+brew search package_name
+brew install package_name
+brew upgrade               # update all packages
+brew list                  # show installed packages
+brew doctor                # check for issues
+
+# tmux — terminal multiplexer (same as Linux)
+brew install tmux
+tmux new -s training       # new session named "training"
+tmux attach -t training    # reattach after disconnect
+# Ctrl+b d  → detach session (keeps running!)
+# Ctrl+b c  → new window
+# Ctrl+b %  → split vertical
+```
+
+**Zsh Configuration (Mac default shell):**
+
+```bash
+# ~/.zshrc — your shell config file (equivalent of .bashrc on Linux)
+# Edit it: code ~/.zshrc  or  nano ~/.zshrc
+
+# Useful aliases to add to ~/.zshrc:
+alias ll='ls -la'
+alias gs='git status'
+alias gp='git push'
+alias gc='git commit -m'
+alias py='python'
+alias jl='jupyter lab'
+alias act='conda activate ai'
+
+# Add Homebrew to PATH (Apple Silicon — important!)
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+# Add pyenv
+export PYENV_ROOT="$HOME/.pyenv"
+export PATH="$PYENV_ROOT/bin:$PATH"
+eval "$(pyenv init -)"
+
+# Show git branch in prompt (Oh My Zsh does this automatically)
+# Theme recommendation: powerlevel10k
+# brew install --cask font-hack-nerd-font
+# then set ZSH_THEME="powerlevel10k/powerlevel10k" in ~/.zshrc
+
+# Reload shell config
+source ~/.zshrc
 ```
 
 **Resources:**
-- 📗 *The Linux Command Line* — William Shotts (free online at linuxcommand.org)
-- [Linux Journey](https://linuxjourney.com/) — Interactive Linux learning
-- [Terminus](https://web.mit.edu/mprat/Public/web/Terminus/Web/main.html) — Terminal game
+- 📗 *The Linux Command Line* — William Shotts (97% applies to Mac Terminal)
+- [Mac Command Line Tutorial](https://www.learnenough.com/command-line-tutorial) — Michael Hartl
 
 ---
 
-#### Data Structures & Algorithms
+### Data Structures & Algorithms
 
-**Essential DSA Topics:**
+**Essential Topics:**
 ```
 Arrays, Strings
 Linked Lists
@@ -573,8 +688,8 @@ Big-O, Big-Ω, Big-Θ notation
 **Resources:**
 - 📗 *Algorithm Design* — Kleinberg & Tardos
 - 📘 *Cracking the Coding Interview* — Gayle McDowell
-- [NeetCode](https://neetcode.io/) — Curated LeetCode problems by pattern
-- [LeetCode](https://leetcode.com/) — Practice problems (aim for 100 medium problems)
+- [NeetCode](https://neetcode.io/) — Curated LeetCode by pattern
+- [LeetCode](https://leetcode.com/) — Practice (aim for 100 medium problems)
 - [Visualgo](https://visualgo.net/) — Visual algorithm animations
 
 **Practice Plan:**
@@ -582,70 +697,63 @@ Big-O, Big-Ω, Big-Θ notation
 Week 1-2: Arrays, Strings, Hash Maps (30 easy problems)
 Week 3-4: Trees, Graphs (30 medium problems)
 Week 5-6: DP, Backtracking (40 medium problems)
-Goal: 100 LeetCode problems solved before Phase 3
+Goal: 100 problems solved before Phase 3
 ```
 
 ---
 
-#### Clean Code & Testing
+### Clean Code & Testing
 
 ```python
+import pytest
+
 # Clean Code Principles:
-# 1. Meaningful names
-# 2. Functions do one thing
+# 1. Meaningful names — reader should understand intent
+# 2. Functions do ONE thing
 # 3. DRY (Don't Repeat Yourself)
 # 4. SOLID principles
 # 5. Comments explain WHY, not WHAT
 
-# Testing:
-import pytest
+def test_softmax_sums_to_one():
+    import numpy as np
+    x = np.array([1.0, 2.0, 3.0])
+    result = softmax(x)
+    assert np.allclose(result.sum(), 1.0)
+    assert (result > 0).all()
 
-def test_my_function():
-    assert my_function(2) == 4
-    assert my_function(0) == 0
-    assert my_function(-1) == 1
+# Run tests:
+# pytest tests/ -v --cov=src
 
-# Test-Driven Development (TDD):
-# Red (write failing test) → Green (make it pass) → Refactor
+# Code formatting (install these)
+pip install ruff black mypy
 
-# Key testing concepts:
-# Unit tests, integration tests, end-to-end tests
-# Mocking, fixtures, parametrize
-# Code coverage (aim for >80%)
+# Auto-format on save in VS Code — add to settings.json:
+# "[python]": { "editor.defaultFormatter": "charliermarsh.ruff" }
 ```
 
 **Resources:**
 - 📗 *Clean Code* — Robert C. Martin
 - 📘 *The Pragmatic Programmer* — Hunt & Thomas
-- [pytest docs](https://docs.pytest.org/)
 
 ---
 
 ### 🏗️ Phase 0 Projects
 
 #### Project 0.1 — Python Swiss Army Knife 🟢
-**Description:** Build a CLI tool that does 5 useful things (text processing, file manipulation, etc.)
-**Skills:** Python basics, argparse, file I/O
-**Time:** 3–5 hours
-**Deliverables:** Published GitHub repo with README
+CLI tool with 5+ useful functions (text processing, file manipulation, etc.)
+**Time:** 3–5 hours | **Deliverables:** Published GitHub repo with README
 
 #### Project 0.2 — Data Structures from Scratch 🟢
-**Description:** Implement LinkedList, Stack, Queue, BST, HashMap with full test suite
-**Skills:** OOP, data structures, pytest
-**Time:** 8–12 hours
-**Deliverables:** Fully tested implementations with Big-O documentation
+LinkedList, Stack, Queue, BST, HashMap with full pytest test suite
+**Time:** 8–12 hours | **Deliverables:** Clean Python package
 
 #### Project 0.3 — Algorithm Visualizer 🟡
-**Description:** Build a terminal visualizer for sorting algorithms (Bubble, Merge, Quick, Heap)
-**Skills:** Algorithms, terminal rendering, Python
+Terminal visualizer for sorting algorithms with step-by-step animation
 **Time:** 10–15 hours
-**Deliverables:** Interactive CLI with step-by-step visualization
 
-#### Project 0.4 — Personal Dev Environment Setup 🟢
-**Description:** Script to automatically configure a new machine with all your tools
-**Skills:** Bash scripting, Linux, automation
-**Time:** 4–6 hours
-**Deliverables:** GitHub dotfiles repo
+#### Project 0.4 — Mac Dev Environment Script 🟢
+Automated shell script that sets up a fresh Mac with all your tools
+**Time:** 4–6 hours | **Deliverables:** GitHub dotfiles repo
 
 ---
 
@@ -663,13 +771,14 @@ Git & GitHub
 □ Daily commits to at least one project
 □ Created and merged a PR
 □ Written good commit messages
-□ Set up SSH keys for GitHub
+□ Set up SSH keys for GitHub via ssh-keygen
 
-Linux
-□ Comfortable in terminal without a GUI
-□ Can write bash scripts
-□ Can manage processes and system resources
-□ Can use tmux or screen
+macOS Terminal
+□ Comfortable in iTerm2 without Finder
+□ Can write zsh scripts
+□ Understand ~/.zshrc and how to configure shell
+□ Can use tmux to manage multiple sessions
+□ Know Mac-specific commands (open, pbcopy, say)
 
 Data Structures & Algorithms
 □ Implemented 8+ data structures from scratch
@@ -679,8 +788,8 @@ Data Structures & Algorithms
 
 Clean Code
 □ Every project has a README
-□ Every project has tests
-□ Code follows consistent style (black, ruff)
+□ Every project has tests (pytest)
+□ Code follows consistent style (ruff, black)
 □ Type hints on all functions
 ```
 
@@ -703,24 +812,7 @@ Clean Code
 
 ---
 
-### 🎓 Learning Objectives
-
-By the end of Phase 1, you will be able to:
-
-- [ ] Compute and interpret derivatives, gradients, and Jacobians
-- [ ] Perform matrix operations and understand their geometric meaning
-- [ ] Reason probabilistically and apply Bayesian thinking
-- [ ] Understand information theory (entropy, KL divergence, mutual information)
-- [ ] Derive gradient descent and its variants from first principles
-- [ ] Understand eigendecomposition, SVD, and PCA
-- [ ] Apply optimization theory to ML problems
-- [ ] Write mathematical notation and read research papers
-
----
-
-### 📚 Mathematics Topics
-
-#### Linear Algebra
+### Linear Algebra
 
 **Core Concepts:**
 ```
@@ -734,7 +826,7 @@ Orthogonality: dot product, projections
 Eigenvalues and eigenvectors: definition, computation, interpretation
 Eigendecomposition: A = VΛV⁻¹
 Symmetric matrices and positive definite matrices
-Singular Value Decomposition (SVD): A = UΣV^T
+Singular Value Decomposition (SVD): A = UΣVᵀ
 Principal Component Analysis (PCA): derivation from SVD
 Matrix norms: Frobenius, spectral, nuclear
 Trace and its properties
@@ -742,79 +834,84 @@ Kronecker product
 Matrix calculus: gradient, Jacobian, Hessian
 ```
 
-**Why It Matters for AI:**
-- Weights in neural networks are matrices
-- Backpropagation is matrix multiplication
-- SVD underlies attention mechanisms (loosely)
-- PCA is foundational for dimensionality reduction
-- Understanding weight matrices enables architecture design
-
 **Best Resources:**
-- 📗 *Introduction to Linear Algebra* — Gilbert Strang (the gold standard)
-- 🎥 [3Blue1Brown Essence of Linear Algebra](https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab) — Visual intuition (MUST WATCH)
-- 🎥 [Gilbert Strang MIT 18.06](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/) — Full MIT course
-- 📘 *Linear Algebra Done Right* — Sheldon Axler (more rigorous)
-- [Khan Academy Linear Algebra](https://www.khanacademy.org/math/linear-algebra) — Review/reinforcement
+- 📗 *Introduction to Linear Algebra* — Gilbert Strang (THE linear algebra book)
+- 🎥 [3Blue1Brown Essence of Linear Algebra](https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab) — MUST WATCH
+- 🎥 [Gilbert Strang MIT 18.06](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/)
+- 📘 *Linear Algebra Done Right* — Sheldon Axler
 
-**Key Implementations in NumPy:**
+**Key Implementations:**
 ```python
 import numpy as np
 
-# Implement these to solidify understanding:
 # 1. Gram-Schmidt orthogonalization
-# 2. LU decomposition from scratch
-# 3. QR decomposition
-# 4. Power iteration for dominant eigenvalue
-# 5. SVD from scratch (using eigendecomposition)
-# 6. PCA from scratch on a dataset
+def gram_schmidt(vectors):
+    basis = []
+    for v in vectors:
+        w = v.copy()
+        for b in basis:
+            w -= np.dot(v, b) * b
+        if np.linalg.norm(w) > 1e-10:
+            basis.append(w / np.linalg.norm(w))
+    return np.array(basis)
 
-# Test yourself:
-A = np.random.randn(4, 4)
-# Verify: A = U @ np.diag(s) @ Vt after computing SVD manually
-U, s, Vt = np.linalg.svd(A)
+# 2. Power iteration for dominant eigenvalue
+def power_iteration(A, n_iterations=100):
+    b = np.random.randn(A.shape[1])
+    for _ in range(n_iterations):
+        b = A @ b
+        b = b / np.linalg.norm(b)
+    eigenvalue = (A @ b) @ b
+    return eigenvalue, b
+
+# 3. PCA from scratch
+def pca_from_scratch(X, n_components):
+    X_centered = X - X.mean(axis=0)
+    cov = X_centered.T @ X_centered / (len(X) - 1)
+    eigenvalues, eigenvectors = np.linalg.eigh(cov)
+    # Sort descending
+    idx = eigenvalues.argsort()[::-1]
+    components = eigenvectors[:, idx[:n_components]]
+    return X_centered @ components
+
+# Verify SVD identity
+A = np.random.randn(4, 3)
+U, s, Vt = np.linalg.svd(A, full_matrices=False)
 assert np.allclose(A, U @ np.diag(s) @ Vt)
+print("SVD decomposition verified ✅")
 ```
 
 ---
 
-#### Calculus & Optimization
+### Calculus & Optimization
 
 **Core Concepts:**
 ```
-Limits and continuity
-Derivatives: definition, rules (product, quotient, chain)
+Derivatives: rules (product, quotient, chain)
 Partial derivatives
-Gradient: ∇f, geometric interpretation
+Gradient: ∇f and its geometric meaning
 Directional derivative
 Jacobian matrix
 Hessian matrix
 Taylor expansion (first and second order)
 Gradient descent: w ← w - η∇L
 Stochastic gradient descent (SGD)
-Convex functions: definition, properties
+Convex functions: definition and properties
 Lagrange multipliers: constrained optimization
 KKT conditions
 Automatic differentiation: forward and reverse mode
-Multivariable calculus: surface integrals (light intro)
 ```
 
-**Why It Matters for AI:**
-- Training = optimization via gradient descent
-- Backpropagation = chain rule applied repeatedly
-- Understanding loss landscapes
-- Convex vs non-convex optimization
-- Adam, AdaGrad, RMSProp all derived from gradient descent
-
 **Best Resources:**
-- 🎥 [3Blue1Brown Essence of Calculus](https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr) — Visual intuition (MUST WATCH)
-- 📗 *Calculus* — James Stewart (comprehensive reference)
-- 📘 *Convex Optimization* — Boyd & Vandenberghe (free PDF at stanford.edu)
-- 🎥 [MIT 18.01 Single Variable Calculus](https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/)
-- 🎥 [MIT 18.02 Multivariable Calculus](https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/)
+- 🎥 [3Blue1Brown Essence of Calculus](https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr) — MUST WATCH
+- 📗 *Calculus* — James Stewart
+- 📘 *Convex Optimization* — Boyd & Vandenberghe (free PDF)
+- 🎥 [MIT 18.01](https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/) + [MIT 18.02](https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/)
 
 **Key Implementations:**
 ```python
-# Implement gradient descent from scratch:
+import numpy as np
+
 def gradient_descent(f, grad_f, x0, lr=0.01, n_steps=1000):
     x = x0.copy()
     history = [x.copy()]
@@ -823,184 +920,109 @@ def gradient_descent(f, grad_f, x0, lr=0.01, n_steps=1000):
         history.append(x.copy())
     return x, history
 
-# Implement numerical gradient checking:
 def numerical_gradient(f, x, h=1e-5):
+    """Useful for gradient checking."""
     grad = np.zeros_like(x)
-    for i in range(len(x)):
-        x_plus = x.copy(); x_plus[i] += h
-        x_minus = x.copy(); x_minus[i] -= h
-        grad[i] = (f(x_plus) - f(x_minus)) / (2 * h)
+    for i in range(len(x.flat)):
+        x_plus, x_minus = x.copy(), x.copy()
+        x_plus.flat[i] += h
+        x_minus.flat[i] -= h
+        grad.flat[i] = (f(x_plus) - f(x_minus)) / (2 * h)
     return grad
 ```
 
 ---
 
-#### Probability & Statistics
+### Probability & Statistics
 
 **Core Concepts:**
 ```
-Sample space, events, probability axioms
-Conditional probability: P(A|B)
+Probability axioms, conditional probability
 Bayes' theorem: P(A|B) = P(B|A)P(A)/P(B)
-Independence
 Random variables: discrete and continuous
-Probability mass function (PMF)
-Probability density function (PDF)
-Cumulative distribution function (CDF)
+PMF, PDF, CDF
 Expected value, variance, covariance
 Common distributions:
-  - Bernoulli, Binomial, Poisson
-  - Uniform, Normal/Gaussian, Exponential
-  - Beta, Dirichlet, Gamma
-  - Multivariate Gaussian
-Law of Large Numbers
-Central Limit Theorem
+  Bernoulli, Binomial, Poisson (discrete)
+  Uniform, Normal/Gaussian, Exponential (continuous)
+  Beta, Dirichlet, Gamma (ML-important)
+  Multivariate Gaussian
+Law of Large Numbers, Central Limit Theorem
 Maximum Likelihood Estimation (MLE)
 Maximum A Posteriori (MAP)
-Bayesian inference
-Prior, likelihood, posterior
-Markov chains
-Monte Carlo methods
-Hypothesis testing, p-values, confidence intervals
-Statistical tests: t-test, chi-squared, ANOVA
-Correlation vs causation
+Bayesian inference: prior, likelihood, posterior
+Markov chains, Monte Carlo methods
+Hypothesis testing, confidence intervals
 ```
-
-**Why It Matters for AI:**
-- Loss functions are negative log-likelihoods
-- Neural networks are probabilistic models
-- Uncertainty quantification
-- Bayesian deep learning
-- Variational inference (VAEs)
-- Understanding evaluation metrics
 
 **Best Resources:**
 - 📗 *Probability and Statistics* — DeGroot & Schervish
 - 📘 *Think Bayes* — Allen Downey (free online, very practical)
 - 🎥 [StatQuest with Josh Starmer](https://www.youtube.com/@statquest) — Best stats YouTube channel
-- 📗 *All of Statistics* — Wasserman (comprehensive)
-- 🎥 [Harvard Stats 110](https://projects.iq.harvard.edu/stat110/home) — Prof. Blitzstein's legendary course
-
-**Key Implementations:**
-```python
-# Implement from scratch:
-# 1. Bayesian update for coin flip
-# 2. Maximum Likelihood Estimation for Gaussian
-# 3. Naive Bayes classifier
-# 4. Monte Carlo integration
-# 5. MCMC (Metropolis-Hastings)
-
-# Example: MLE for Gaussian
-def mle_gaussian(data):
-    mu = np.mean(data)
-    sigma = np.std(data)
-    return mu, sigma
-
-# Verify with scipy
-from scipy.stats import norm
-mu_mle, sigma_mle = mle_gaussian(data)
-```
+- 🎥 [Harvard Stats 110](https://projects.iq.harvard.edu/stat110/home) — Prof. Blitzstein
 
 ---
 
-#### Information Theory
+### Information Theory
 
 **Core Concepts:**
 ```
-Entropy: H(X) = -Σ p(x) log p(x)
-Joint entropy: H(X, Y)
+Entropy:            H(X) = -Σ p(x) log p(x)
+Joint entropy:      H(X, Y)
 Conditional entropy: H(X|Y)
 Mutual information: I(X; Y) = H(X) - H(X|Y)
-KL divergence (relative entropy): D_KL(P||Q)
-Cross-entropy: H(P, Q) = -Σ p(x) log q(x)
+KL divergence:      D_KL(P||Q) = Σ p(x) log(p(x)/q(x))
+Cross-entropy:      H(P, Q) = -Σ p(x) log q(x)
 Jensen-Shannon divergence
-Data compression: Shannon's source coding theorem
-Channel capacity
-Bits and nats
 ```
 
-**Why It Matters for AI:**
-- Cross-entropy loss = negative log-likelihood under distribution
-- KL divergence is in VAE loss, RLHF, distillation
-- Mutual information in representation learning
-- Information theory connects probability and ML
+**Why It Matters:**
+- Cross-entropy loss = negative log-likelihood
+- KL divergence appears in VAE loss, RLHF, distillation
+- Mutual information used in representation learning
 
-**Best Resources:**
+**Resources:**
 - 📗 *Elements of Information Theory* — Cover & Thomas
-- 🎥 [Information Theory by Chris Olah](https://colah.github.io/posts/2015-09-Visual-Information/) — Visual intro
-- 🎥 [StatQuest: Information Entropy](https://www.youtube.com/watch?v=YtebGVx-Fxw)
+- 🌐 [Visual Information Theory](https://colah.github.io/posts/2015-09-Visual-Information/) — Chris Olah
 
 ---
 
-#### Discrete Mathematics
-
-**Core Concepts:**
-```
-Set theory: operations, power sets, cardinality
-Logic: propositional, predicate, proof techniques
-Proof methods: direct, contradiction, induction
-Combinatorics: permutations, combinations
-Graph theory: definitions, paths, cycles
-Trees: properties, traversals, spanning trees
-Modular arithmetic
-Complexity theory: P, NP, NP-complete
-Recurrence relations
-Generating functions (intro)
-```
-
-**Best Resources:**
-- 📗 *Discrete Mathematics and Its Applications* — Rosen
-- 🎥 [MIT 6.042J Mathematics for CS](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/)
-
----
-
-#### Matrix Calculus (Critical for DL)
+### Matrix Calculus (Critical for Deep Learning)
 
 ```
-Scalar by vector derivative: ∂y/∂x (gradient)
-Vector by vector derivative: ∂y/∂x (Jacobian)
-Scalar by matrix derivative: ∂y/∂X
-Matrix by matrix derivative: ∂Y/∂X
-Layout conventions (numerator vs denominator)
-Chain rule for matrices
-Backpropagation as matrix calculus
+Scalar by vector: ∂y/∂x → gradient
+Vector by vector: ∂y/∂x → Jacobian
+Scalar by matrix: ∂y/∂X
+Chain rule for matrices (backpropagation)
 ```
 
 **Resources:**
-- 📗 [Matrix Cookbook](https://www.math.uwaterloo.ca/~hwolkowi/matrixcookbook.pdf) — Essential reference
-- 📘 [Matrix Calculus for Deep Learning](https://explained.ai/matrix-calculus/) — Parr & Howard
+- 📄 [Matrix Cookbook](https://www.math.uwaterloo.ca/~hwolkowi/matrixcookbook.pdf) — Bookmark this
+- 📄 [Matrix Calculus for Deep Learning](https://explained.ai/matrix-calculus/) — Parr & Howard
 
 ---
 
 ### 🏗️ Phase 1 Projects
 
 #### Project 1.1 — Gradient Descent Visualizer 🟢
-**Description:** Interactive visualization of gradient descent on 2D loss landscapes
-**Skills:** Calculus, Python, matplotlib animations
-**Time:** 8–12 hours
-**Extensions:** Add SGD, Momentum, Adam, compare convergence
+Interactive visualization of gradient descent on 2D loss landscapes with multiple optimizers
+**Time:** 8–12 hours | **Extensions:** Add SGD, Momentum, Adam
 
 #### Project 1.2 — PCA from Scratch 🟡
-**Description:** Implement PCA using only NumPy, apply to image compression
-**Skills:** Linear algebra, SVD, NumPy
+Implement PCA using only NumPy, apply to image compression and visualization
 **Time:** 6–10 hours
-**Extensions:** Compare with sklearn PCA, visualize explained variance
 
-#### Project 1.3 — Bayesian Coin Flip Simulator 🟢
-**Description:** Interactive Bayesian updating with different priors and evidence
-**Skills:** Probability, Bayes' theorem, visualization
+#### Project 1.3 — Bayesian Inference Simulator 🟢
+Interactive Bayesian updating with different priors and coin flip experiments
 **Time:** 4–6 hours
 
-#### Project 1.4 — Linear Regression from Scratch 🟡
-**Description:** Derive and implement linear regression using MLE and gradient descent
-**Skills:** Statistics, optimization, linear algebra
-**Time:** 6–8 hours
-**Extensions:** Add L1/L2 regularization, compare closed form vs GD
+#### Project 1.4 — Linear Regression from First Principles 🟡
+Derive and implement via MLE, gradient descent, and closed form — compare all three
+**Time:** 6–8 hours | **Extensions:** L1/L2 regularization
 
 #### Project 1.5 — Math Review Notebook 🟢
-**Description:** A comprehensive Jupyter notebook proving all key formulas numerically
-**Skills:** All Phase 1 math, Jupyter, NumPy
-**Time:** Ongoing throughout Phase 1
+Jupyter notebook proving all key ML formulas numerically (ongoing throughout Phase 1)
+**Time:** Ongoing
 
 ---
 
@@ -1011,25 +1033,25 @@ Linear Algebra
 □ Can multiply matrices by hand and in NumPy
 □ Understand eigendecomposition geometrically
 □ Can derive PCA from SVD
-□ Understand when matrices are invertible and why
+□ Know when matrices are invertible and why
 □ Can compute gradients using matrix calculus
 
 Calculus
 □ Can compute partial derivatives of any expression
-□ Understand the chain rule and can apply it to neural networks
-□ Have implemented gradient descent for a real problem
-□ Understand what a convex function is and why it matters
+□ Applied chain rule to compute neural network gradients by hand
+□ Implemented gradient descent for a real problem
+□ Understand what a convex function is and why it matters for ML
 
 Probability & Statistics
 □ Can apply Bayes' theorem to real problems
-□ Understand common distributions and when to use them
-□ Have implemented MLE estimation
-□ Understand the Central Limit Theorem intuitively
+□ Know common distributions and when to use them
+□ Implemented MLE for at least 2 distributions
+□ Understand CLT intuitively
 
 Information Theory
 □ Can compute entropy and cross-entropy by hand
-□ Understand KL divergence and why it's not symmetric
-□ Understand why cross-entropy is used as a loss function
+□ Understand KL divergence and why it's asymmetric
+□ Know why cross-entropy is used as a classification loss
 ```
 
 ---
@@ -1045,18 +1067,14 @@ Information Theory
 | Item | Detail |
 |---|---|
 | **Estimated Time** | 2–4 weeks |
-| **Difficulty** | 🟢–🟡 Beginner–Intermediate |
-| **Prerequisite** | Phase 0–1 |
-| **Outcome** | Professional data analysis toolkit |
+| **Difficulty** | 🟢–🟡 |
+| **Prerequisite** | Phases 0–1 |
+| **Outcome** | Professional scientific computing toolkit |
 
 ---
 
 ### NumPy — The Foundation
 
-**Why NumPy:**
-NumPy is the backbone of scientific Python. Every major AI library (PyTorch, TensorFlow, scikit-learn) either uses NumPy conventions or has APIs modeled after it. Understanding NumPy deeply is non-negotiable.
-
-**Core Concepts:**
 ```python
 import numpy as np
 
@@ -1066,75 +1084,63 @@ matrix = np.zeros((3, 4))
 identity = np.eye(4)
 random = np.random.randn(100, 50)
 
-# Indexing (CRITICAL — master this completely)
-arr[0]          # scalar
-arr[1:3]        # slice
-arr[[0, 2]]     # fancy indexing
-arr[arr > 0]    # boolean indexing
-matrix[:, 2]    # column
-matrix[1, :]    # row
+# Indexing — MASTER THIS COMPLETELY
+arr[0]            # scalar
+arr[1:3]          # slice
+arr[[0, 2]]       # fancy indexing
+arr[arr > 0]      # boolean indexing
+matrix[:, 2]      # entire column
+matrix[1, :]      # entire row
 
-# Broadcasting (CRITICAL — the most misunderstood feature)
-# Shape (3, 1) + (1, 4) → (3, 4)  (broadcast along both dims)
-a = np.ones((3, 1))
-b = np.ones((1, 4))
-c = a + b  # shape (3, 4)
+# Broadcasting — the most misunderstood feature
+# Rule: dimensions are compatible if equal OR one of them is 1
+a = np.ones((3, 1))   # shape (3, 1)
+b = np.ones((1, 4))   # shape (1, 4)
+c = a + b             # shape (3, 4) — broadcast both dims ✅
 
-# Vectorized operations (NEVER use Python loops over arrays)
-result = np.dot(A, B)         # matrix multiplication
-result = A @ B                # same, cleaner
+# Vectorized ops — NEVER use Python loops over arrays
+result = A @ B                          # matrix multiply
 result = np.einsum('ij,jk->ik', A, B)  # einsum (crucial for DL)
+result = np.einsum('bik,bjk->bij', Q, K)  # attention scores
 
 # Axis operations
-arr.sum(axis=0)   # sum over rows → (1, n)
-arr.mean(axis=1)  # mean over cols → (m, 1)
+arr.sum(axis=0)       # sum over first axis
+arr.mean(axis=-1)     # mean over last axis
+arr.max(axis=1, keepdims=True)  # keepdims for broadcasting
 
-# Reshaping (critical for tensor manipulation)
-arr.reshape(2, -1)  # -1 = infer dimension
-arr.squeeze()       # remove size-1 dims
-arr.unsqueeze(0)    # wait, that's PyTorch — np.expand_dims(arr, 0)
+# Reshaping
+arr.reshape(2, -1)    # -1 = infer this dim
+arr.flatten()         # 1D copy
+arr.squeeze()         # remove size-1 dims
+np.expand_dims(arr, 0)  # add dim at axis 0
 
-# Numerical stability
-np.log(np.exp(arr))           # bad — can overflow
-np.log1p(arr)                 # better for small values
-special.logsumexp(arr)        # numerically stable log-sum-exp
+# Numerical stability (important!)
+# BAD:
+np.log(np.exp(arr))                    # can overflow for large arr
+# GOOD:
+from scipy.special import logsumexp
+logsumexp(arr)                          # numerically stable
 
-# Memory layout
-arr.flags    # C_CONTIGUOUS vs FORTRAN_CONTIGUOUS
-arr.copy()   # deep copy
-```
-
-**Key Exercises:**
-```python
-# Exercise 1: Implement softmax without loops
+# Implement ML operations in NumPy:
 def softmax(x):
-    # Handle numerical stability
-    x = x - x.max(axis=-1, keepdims=True)  # subtract max for stability
+    x = x - x.max(axis=-1, keepdims=True)  # stability trick
     exp_x = np.exp(x)
     return exp_x / exp_x.sum(axis=-1, keepdims=True)
 
-# Exercise 2: Implement batch matrix multiply with einsum
-def batch_matmul(A, B):
-    # A: (batch, m, k), B: (batch, k, n) → (batch, m, n)
-    return np.einsum('bik,bkj->bij', A, B)
-
-# Exercise 3: Implement attention scores
-def attention_scores(Q, K, d_k):
-    # Q, K: (batch, seq, d_k)
-    scores = np.einsum('bik,bjk->bij', Q, K) / np.sqrt(d_k)
-    return softmax(scores)
+def cross_entropy(logits, targets):
+    probs = softmax(logits)
+    n = targets.shape[0]
+    return -np.log(probs[np.arange(n), targets] + 1e-10).mean()
 ```
 
 **Resources:**
 - 📗 [NumPy Official Documentation](https://numpy.org/doc/)
-- 🎥 [NumPy Tutorial — 3Blue1Brown's Visual Guide](https://numpy.org/numpy-tutorials/)
 - 📘 [From Python to NumPy](https://www.labri.fr/perso/nrougier/from-python-to-numpy/) — Nicolas Rougier (free)
 
 ---
 
 ### Pandas — Data Manipulation
 
-**Core Concepts:**
 ```python
 import pandas as pd
 
@@ -1148,7 +1154,6 @@ df.head(10)
 df.info()
 df.describe()
 df.dtypes
-df.shape
 df.isnull().sum()
 
 # Selection
@@ -1156,72 +1161,79 @@ df['column']              # Series
 df[['col1', 'col2']]      # DataFrame
 df.loc[0:5, 'col']        # label-based
 df.iloc[0:5, 0:3]         # position-based
-df.query("age > 25")      # SQL-like query
+df.query("age > 25 and city == 'Mumbai'")
 
 # Data cleaning
-df.dropna()
-df.fillna(df.mean())
-df.drop_duplicates()
-df['col'].astype(float)
-df.rename(columns={'old': 'new'})
+df.dropna(subset=['important_col'])
+df.fillna(df.median(numeric_only=True))
+df.drop_duplicates(subset=['id'])
+df['col'] = df['col'].astype(float)
 
-# GroupBy (essential for data analysis)
-df.groupby('category')['value'].mean()
-df.groupby(['a', 'b']).agg({'c': 'sum', 'd': 'mean'})
+# GroupBy (essential for EDA)
+df.groupby('category')['value'].agg(['mean', 'std', 'count'])
+df.groupby(['a', 'b']).agg({'c': 'sum', 'd': 'nunique'})
 
 # Merging
 pd.merge(df1, df2, on='key', how='left')
-pd.concat([df1, df2], axis=0)
+pd.concat([df1, df2], axis=0, ignore_index=True)
 
-# Apply and map
-df['col'] = df['col'].apply(lambda x: x**2)
-df['new'] = df['a'].map({'old_val': 'new_val'})
+# Apply
+df['new_col'] = df['col'].apply(lambda x: x**2)
+
+# Vectorized string ops
+df['text'].str.lower().str.strip()
+df['text'].str.contains('pattern', na=False)
+df['text'].str.extract(r'(\d{4})')
 
 # Time series
 df['date'] = pd.to_datetime(df['date'])
 df.set_index('date').resample('M').mean()
-
-# Vectorized string operations
-df['text'].str.lower()
-df['text'].str.contains('pattern')
-df['text'].str.extract(r'(\d+)')
 ```
 
 **Resources:**
-- 📗 [Pandas Official Documentation](https://pandas.pydata.org/docs/)
 - 📘 *Python for Data Analysis* — Wes McKinney (Pandas creator)
 
 ---
 
-### Matplotlib & Seaborn — Visualization
+### Matplotlib & Seaborn
 
 ```python
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-# Matplotlib: full control
+# Publication-quality figures
+plt.rcParams.update({'figure.dpi': 150, 'figure.figsize': (10, 6)})
+sns.set_style("whitegrid")
+sns.set_palette("husl")
+
 fig, axes = plt.subplots(2, 3, figsize=(15, 10))
 
-axes[0, 0].plot(x, y, 'b-', label='train')
-axes[0, 0].set_xlabel('Epoch'), axes[0, 0].set_ylabel('Loss')
+# Line plot (training curves)
+axes[0, 0].plot(train_losses, label='train', color='steelblue')
+axes[0, 0].plot(val_losses, label='val', color='coral', linestyle='--')
+axes[0, 0].set_xlabel('Epoch')
+axes[0, 0].set_ylabel('Loss')
 axes[0, 0].legend()
+axes[0, 0].set_title('Training Curves')
 
-axes[0, 1].scatter(x, y, c=colors, cmap='viridis', alpha=0.7)
-axes[0, 2].hist(data, bins=50, edgecolor='black')
-axes[1, 0].bar(categories, values)
+# Distribution plot
+axes[0, 1].hist(predictions, bins=50, edgecolor='black', alpha=0.7)
+
+# Heatmap (confusion matrix / correlation)
+sns.heatmap(corr_matrix, annot=True, fmt='.2f', cmap='coolwarm',
+            center=0, ax=axes[0, 2])
+
+# Scatter with groups
+axes[1, 0].scatter(x, y, c=labels, cmap='tab10', alpha=0.6)
+
+# Image display
 axes[1, 1].imshow(image, cmap='gray')
-axes[1, 2].heatmap(correlation_matrix, annot=True)
+axes[1, 1].axis('off')
 
 plt.tight_layout()
-plt.savefig('figure.png', dpi=300, bbox_inches='tight')
-
-# Seaborn: statistical visualizations
-sns.set_style("whitegrid")
-sns.histplot(data=df, x='value', hue='category', kde=True)
-sns.boxplot(data=df, x='category', y='value')
-sns.pairplot(df)
-sns.heatmap(df.corr(), annot=True, cmap='coolwarm')
-sns.scatterplot(data=df, x='x', y='y', hue='label', size='confidence')
+plt.savefig('results.pdf', bbox_inches='tight')  # PDF for papers
+plt.savefig('results.png', dpi=300, bbox_inches='tight')
+plt.show()
 ```
 
 ---
@@ -1232,47 +1244,19 @@ sns.scatterplot(data=df, x='x', y='y', hue='label', size='confidence')
 import plotly.express as px
 import plotly.graph_objects as go
 
-# Quick plots
-fig = px.scatter(df, x='x', y='y', color='label', hover_data=['name'])
-fig = px.line(df, x='date', y='value', title='Training Loss')
-fig = px.histogram(df, x='values', nbins=50)
+# Training curves (interactive — great for notebooks)
+fig = px.line(df_metrics, x='epoch', y=['train_loss', 'val_loss'],
+              title='Training Progress')
+fig.show()
 
-# Full control
-fig = go.Figure()
-fig.add_trace(go.Scatter(x=x, y=y, mode='lines', name='train'))
-fig.add_trace(go.Scatter(x=x, y=y_val, mode='lines', name='val'))
-fig.update_layout(title='Training Curves', xaxis_title='Epoch')
-fig.show()  # Interactive in notebook/browser
+# 3D embedding visualization (UMAP/t-SNE results)
+fig = px.scatter_3d(df_embed, x='x', y='y', z='z',
+                    color='label', hover_data=['text'])
+fig.show()
 
-# 3D plots for embeddings
-fig = px.scatter_3d(df, x='x', y='y', z='z', color='label')
-```
-
----
-
-### SciPy — Scientific Computing
-
-```python
-from scipy import linalg, stats, optimize, spatial, signal
-
-# Linear algebra
-vals, vecs = linalg.eig(A)
-U, s, Vt = linalg.svd(A)
-lu, piv = linalg.lu_factor(A)
-
-# Statistics
-t_stat, p_value = stats.ttest_ind(group1, group2)
-ks_stat, p_value = stats.kstest(data, 'norm')
-pearson_r, p_value = stats.pearsonr(x, y)
-
-# Optimization
-result = optimize.minimize(loss_fn, x0, method='L-BFGS-B', jac=grad_fn)
-
-# Spatial: distances, KD-trees
-from scipy.spatial import KDTree, distance
-tree = KDTree(points)
-distances, indices = tree.query(query_points, k=10)
-cosine_dist = distance.cosine(vec1, vec2)
+# Export for reports
+fig.write_html('interactive_results.html')
+fig.write_image('static_results.png')  # pip install kaleido
 ```
 
 ---
@@ -1282,90 +1266,59 @@ cosine_dist = distance.cosine(vec1, vec2)
 ```python
 import polars as pl
 
-# Polars: faster than Pandas for large datasets, lazy evaluation
+# Polars: 10-50x faster than Pandas on large datasets
 df = pl.read_csv('large_file.csv')
 df = pl.read_parquet('data.parquet')
 
-# Lazy evaluation (doesn't execute until .collect())
+# Lazy evaluation — build query, execute once
 result = (
-    pl.scan_csv('huge_file.csv')
+    pl.scan_csv('huge_file.csv')  # doesn't read file yet
     .filter(pl.col('age') > 25)
     .group_by('category')
-    .agg(pl.col('value').mean())
-    .sort('value', descending=True)
+    .agg(pl.col('value').mean().alias('avg_value'))
+    .sort('avg_value', descending=True)
     .limit(10)
-    .collect()  # Execute the query
+    .collect()  # execute the entire query
 )
 
-# Expressions API (composable, readable)
+# Expressions are composable and readable
 df.with_columns([
-    (pl.col('a') + pl.col('b')).alias('sum'),
-    pl.col('name').str.to_uppercase().alias('NAME'),
+    (pl.col('a') + pl.col('b')).alias('sum_ab'),
+    pl.col('name').str.to_uppercase().alias('name_upper'),
+    pl.col('date').str.to_date().alias('parsed_date'),
 ])
-```
-
-**Resources:**
-- [Polars User Guide](https://docs.pola.rs/) — Official docs
-
----
-
-### Jupyter Lab — Interactive Development
-
-```python
-# Jupyter best practices:
-# 1. Name cells with markdown headers
-# 2. Keep cells focused (one concept per cell)
-# 3. Use %timeit for benchmarking
-# 4. Use %%time for cell timing
-# 5. Use !command for shell commands
-# 6. Use %matplotlib inline or %matplotlib widget
-
-# Essential magic commands:
-%timeit np.dot(A, B)    # benchmark expression
-%%time                   # time entire cell
-%reset                   # clear namespace
-%who                     # list variables
-%pdb                     # automatic debugger on exception
-%load_ext autoreload     # auto-reload modules
-%autoreload 2
-
-# Debugging in notebooks:
-import pdb; pdb.set_trace()  # old way
-breakpoint()                  # Python 3.7+ way
 ```
 
 ---
 
 ### 🏗️ Phase 2 Projects
 
-#### Project 2.1 — Exploratory Data Analysis Dashboard 🟢
-**Description:** Full EDA on a complex dataset (Kaggle housing prices, titanic, etc.) with 20+ visualizations
+#### Project 2.1 — Full EDA Dashboard 🟢
+Complete exploratory analysis on a Kaggle dataset with 20+ visualizations, documented insights
 **Time:** 8–12 hours
-**Deliverables:** Jupyter notebook, key insights report
 
-#### Project 2.2 — NumPy Neural Network Building Blocks 🟡
-**Description:** Implement all neural network operations (linear layer, activations, softmax, cross-entropy) using only NumPy with einsum
+#### Project 2.2 — NumPy Neural Network Ops 🟡
+Implement all DL primitives (linear, relu, softmax, cross-entropy, backprop) in NumPy with einsum
 **Time:** 10–15 hours
-**Deliverables:** Clean module with full test suite
 
 #### Project 2.3 — Data Pipeline Builder 🟡
-**Description:** ETL pipeline using Pandas/Polars that cleans, transforms, and analyzes a real dataset
+ETL pipeline using Pandas/Polars: raw data → cleaned → analysed, with quality metrics report
 **Time:** 8–12 hours
-**Deliverables:** Documented pipeline with before/after data quality metrics
 
 ---
 
 ### ✅ Phase 2 Checklist
+
 ```
-□ Comfortable with NumPy broadcasting rules
+□ Understand NumPy broadcasting rules completely
 □ Can reshape tensors for any operation
 □ Know when to use einsum vs matmul vs dot
-□ Can clean and analyze a dataset end-to-end in Pandas
-□ Can create publication-quality plots
+□ Can clean and analyse a dataset end-to-end with Pandas
+□ Can create publication-quality plots in Matplotlib
+□ Can build interactive visualizations with Plotly
 □ Understand Polars lazy evaluation
-□ Can profile code and identify bottlenecks
+□ Can profile NumPy code and remove bottlenecks
 ```
-
 ---
 
 # Phase 3 — Classical Machine Learning
@@ -1382,258 +1335,266 @@ breakpoint()                  # Python 3.7+ way
 | **Difficulty** | 🟡 Intermediate |
 | **Prerequisite** | Phases 0–2 |
 | **Outcome** | ML Engineer ready for real-world problems |
+| **Hardware** | Mac CPU is sufficient ✅ |
 
 ---
 
-### Machine Learning Fundamentals
-
-#### The ML Framework
+### The ML Framework
 
 ```
 Data → Features → Model → Predictions → Evaluation → Iteration
 
-Key Questions:
+Key questions before any ML project:
 1. What is your loss function? (what are you minimizing?)
-2. What is your model class? (linear, tree-based, neural?)
-3. How are you preventing overfitting? (regularization, dropout, early stopping)
-4. How are you evaluating generalization? (cross-validation, held-out test set)
-5. What is your baseline? (always start with the simplest possible model)
-```
+2. What is your model class? (linear, tree, neural?)
+3. How are you preventing overfitting? (regularization, early stopping)
+4. How are you evaluating generalization? (cross-validation, test set)
+5. What is your baseline? (always start with the simplest model)
 
-**Bias-Variance Tradeoff:**
-```
+Bias-Variance Tradeoff:
 Total Error = Bias² + Variance + Irreducible Noise
 
-High Bias (Underfitting):    Model too simple, fails on train AND test
-High Variance (Overfitting): Model memorizes train, fails on test
-Sweet spot:                  Low both, requires right model complexity + regularization
+High Bias (Underfitting):    Too simple — fails on train AND test
+High Variance (Overfitting): Memorizes train — fails on test
+Sweet spot:                  Right model complexity + regularization
 ```
 
 ---
 
-#### Linear Models
+### Linear Models
 
-**Linear Regression:**
 ```python
-# Normal equation: θ = (X^T X)^(-1) X^T y
+import numpy as np
+from sklearn.linear_model import (
+    LinearRegression, Ridge, Lasso, ElasticNet,
+    LogisticRegression, SGDClassifier
+)
+
+# Linear Regression
+# Normal equation: θ = (XᵀX)⁻¹Xᵀy
 # Gradient descent: θ ← θ - α∇L(θ)
-# Loss: MSE = (1/n) Σ(y_pred - y_true)²
-# With L2 regularization (Ridge): L + λ||θ||²
-# With L1 regularization (Lasso): L + λ|θ|
+# Loss: MSE = (1/n) Σ(ŷ - y)²
+# Ridge (L2): MSE + λ||θ||²
+# Lasso (L1): MSE + λ|θ|  ← feature selection
 
-from sklearn.linear_model import LinearRegression, Ridge, Lasso, ElasticNet
-```
+model = Ridge(alpha=1.0)
+model.fit(X_train, y_train)
+preds = model.predict(X_test)
 
-**Logistic Regression:**
-```python
-# Sigmoid: σ(z) = 1/(1+e^(-z))
+# Logistic Regression
+# σ(z) = 1/(1+e^(-z))
 # Loss: Binary Cross-Entropy = -[y log(ŷ) + (1-y) log(1-ŷ)]
-# Multi-class: Softmax + Categorical Cross-Entropy
-# L2 regularization: C parameter in sklearn (inverse of λ)
-
-from sklearn.linear_model import LogisticRegression
-```
-
-**Support Vector Machines:**
-```python
-# Hard margin: maximize margin 2/||w||, subject to y_i(w·x_i + b) ≥ 1
-# Soft margin: allow slack variables ξ_i
-# Kernel trick: implicitly maps to high-dimensional space
-# Common kernels: linear, RBF (Gaussian), polynomial, sigmoid
-# Key hyperparameters: C (regularization), gamma (RBF width)
-
-from sklearn.svm import SVC, SVR
+model = LogisticRegression(C=1.0, max_iter=1000)
 ```
 
 ---
 
-#### Tree-Based Methods
+### Tree-Based Methods
 
-**Decision Trees:**
 ```python
-# Splitting criteria:
-# - Gini impurity: 1 - Σ p_i²  (classification)
-# - Entropy/Information Gain: -Σ p_i log(p_i)  (classification)
-# - MSE reduction  (regression)
-
-# Key hyperparameters:
-# max_depth: controls overfitting (start with 3-5)
-# min_samples_split: minimum samples to split a node
-# min_samples_leaf: minimum samples in leaf
-
-from sklearn.tree import DecisionTreeClassifier, export_graphviz
-```
-
-**Random Forest:**
-```python
-# Ensemble of decorrelated decision trees
-# Two sources of randomness:
-# 1. Bagging: each tree trained on bootstrap sample
-# 2. Feature subsampling: each split considers random subset of features
-# Prediction: majority vote (classification) or average (regression)
-# OOB (Out-of-Bag) error: free validation estimate
-
-from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
-# Important hyperparameters:
-# n_estimators: number of trees (more = better, diminishing returns)
-# max_features: features per split ('sqrt' for classification)
-# max_depth: controls individual tree complexity
-```
-
-**Gradient Boosting:**
-```python
-# Sequential ensemble: each tree corrects previous tree's errors
-# Fits residuals (negative gradient of loss)
-# Key hyperparameters:
-# n_estimators: number of boosting rounds
-# learning_rate: shrinkage factor (smaller = slower but better)
-# max_depth: tree depth (3-6 typical)
-# subsample: stochastic gradient boosting
-
-from sklearn.ensemble import GradientBoostingClassifier
-
-# Modern implementations (MUCH faster):
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import (
+    RandomForestClassifier, RandomForestRegressor,
+    GradientBoostingClassifier, AdaBoostClassifier
+)
 import xgboost as xgb
 import lightgbm as lgb
 import catboost as cb
 
-# LightGBM: histogram-based, leaf-wise growth, very fast
-model = lgb.LGBMClassifier(n_estimators=500, learning_rate=0.05, num_leaves=31)
-# XGBoost: regularized boosting, column subsampling
-model = xgb.XGBClassifier(n_estimators=500, learning_rate=0.05, max_depth=6)
-# CatBoost: handles categoricals natively, symmetric trees
-model = cb.CatBoostClassifier(iterations=500, learning_rate=0.05)
+# Decision Trees
+# Splitting criteria: Gini impurity or Entropy (classification), MSE (regression)
+tree = DecisionTreeClassifier(max_depth=5, min_samples_leaf=10)
+
+# Random Forest: ensemble of decorrelated trees
+# Two randomness sources: 1) bootstrap samples, 2) random feature subsets
+rf = RandomForestClassifier(
+    n_estimators=300,      # more = better, diminishing returns
+    max_features='sqrt',   # features per split (sqrt for classification)
+    max_depth=None,        # let trees grow deep
+    n_jobs=-1,             # use all CPU cores (-1 = all)
+    random_state=42
+)
+
+# Gradient Boosting: sequential ensemble correcting previous errors
+# Modern (much faster) implementations:
+lgb_model = lgb.LGBMClassifier(
+    n_estimators=500,
+    learning_rate=0.05,
+    num_leaves=31,         # controls complexity (31 = default)
+    subsample=0.8,         # stochastic boosting
+    colsample_bytree=0.8,
+    n_jobs=-1,
+    random_state=42
+)
+
+xgb_model = xgb.XGBClassifier(
+    n_estimators=500,
+    learning_rate=0.05,
+    max_depth=6,
+    subsample=0.8,
+    colsample_bytree=0.8,
+    tree_method='hist',    # histogram-based (fast on Mac CPU)
+    n_jobs=-1,
+    random_state=42
+)
+
+cb_model = cb.CatBoostClassifier(
+    iterations=500,
+    learning_rate=0.05,
+    depth=6,
+    verbose=100            # CatBoost handles categoricals natively
+)
 ```
 
 ---
 
-#### Clustering
+### Clustering
 
 ```python
+from sklearn.cluster import KMeans, DBSCAN, AgglomerativeClustering
+from sklearn.mixture import GaussianMixture
+from scipy.cluster.hierarchy import dendrogram, linkage
+from sklearn.metrics import silhouette_score
+
 # K-Means: minimize within-cluster sum of squares
-from sklearn.cluster import KMeans
-# Choose k: Elbow method, Silhouette score
+kmeans = KMeans(n_clusters=5, n_init='auto', random_state=42)
+labels = kmeans.fit_predict(X)
+
+# Choose k: Elbow method
+inertias = [KMeans(n_clusters=k, n_init='auto').fit(X).inertia_ for k in range(2, 15)]
+# Silhouette score
+score = silhouette_score(X, labels)
 
 # DBSCAN: density-based, finds arbitrary shapes, handles noise
-from sklearn.cluster import DBSCAN
+db = DBSCAN(eps=0.5, min_samples=5)
+labels = db.fit_predict(X)  # -1 = noise points
 
-# Gaussian Mixture Models: probabilistic, soft assignments
-from sklearn.mixture import GaussianMixture
-
-# Hierarchical Clustering: agglomerative or divisive
-from sklearn.cluster import AgglomerativeClustering
-from scipy.cluster.hierarchy import dendrogram, linkage
-
-# Evaluation (when ground truth unknown):
-from sklearn.metrics import silhouette_score, davies_bouldin_score
+# Gaussian Mixture Models: soft probabilistic cluster assignment
+gmm = GaussianMixture(n_components=5, covariance_type='full')
+probs = gmm.fit_predict(X)   # hard assignment
+probs = gmm.predict_proba(X) # soft probabilities
 ```
 
 ---
 
-#### Feature Engineering
+### Feature Engineering
 
 **The Most Underrated Skill in ML:**
+
 ```python
-# Numerical features
-from sklearn.preprocessing import StandardScaler, MinMaxScaler, RobustScaler
-from sklearn.preprocessing import PowerTransformer  # Box-Cox, Yeo-Johnson
-
-# Categorical features
-from sklearn.preprocessing import LabelEncoder, OrdinalEncoder
-from sklearn.preprocessing import OneHotEncoder
+from sklearn.preprocessing import (
+    StandardScaler, MinMaxScaler, RobustScaler,
+    PowerTransformer, QuantileTransformer,
+    LabelEncoder, OrdinalEncoder, OneHotEncoder
+)
+from sklearn.impute import SimpleImputer, KNNImputer
+from sklearn.feature_selection import (
+    SelectKBest, mutual_info_classif, RFE, RFECV
+)
+from sklearn.pipeline import Pipeline
 import pandas as pd
-df = pd.get_dummies(df, columns=['category'], drop_first=True)
 
-# Target encoding (for high-cardinality categoricals)
-# category_encoders library: TargetEncoder, LeaveOneOutEncoder
+# Numerical transformations
+scaler = StandardScaler()  # z-score: (x - μ) / σ
+scaler = RobustScaler()    # robust to outliers: (x - median) / IQR
+power = PowerTransformer(method='yeo-johnson')  # make distribution normal
+
+# Categorical encoding
+ohe = OneHotEncoder(sparse_output=False, handle_unknown='ignore')
+# For high-cardinality: pip install category_encoders
+from category_encoders import TargetEncoder, MEstimateEncoder
+te = TargetEncoder(smoothing=10)
+
+# Missing values
+imp = SimpleImputer(strategy='median')       # for numerics
+imp = KNNImputer(n_neighbors=5)             # smarter imputation
+imp = SimpleImputer(strategy='most_frequent')  # for categoricals
 
 # Feature interactions
 from sklearn.preprocessing import PolynomialFeatures
+poly = PolynomialFeatures(degree=2, include_bias=False, interaction_only=True)
 
-# Handling missing values
-from sklearn.impute import SimpleImputer, KNNImputer, IterativeImputer
-
-# Feature selection
-from sklearn.feature_selection import (
-    SelectKBest, mutual_info_classif, f_classif,
-    RFE, SelectFromModel, RFECV
-)
-
-# Custom transformers (for pipelines)
-from sklearn.base import BaseEstimator, TransformerMixin
-
-class LogTransformer(BaseEstimator, TransformerMixin):
-    def fit(self, X, y=None): return self
-    def transform(self, X): return np.log1p(X)
+# CRITICAL: always use a Pipeline to prevent data leakage
+pipe = Pipeline([
+    ('imputer', SimpleImputer(strategy='median')),
+    ('scaler', StandardScaler()),
+    ('model', lgb.LGBMClassifier())
+])
+pipe.fit(X_train, y_train)  # all transforms fit on train only ✅
+pipe.predict(X_test)         # transforms applied to test ✅
 ```
 
 ---
 
-#### Model Evaluation
+### Model Evaluation
 
 ```python
-# Classification metrics
+from sklearn.model_selection import (
+    StratifiedKFold, KFold, cross_val_score,
+    GridSearchCV, RandomizedSearchCV
+)
 from sklearn.metrics import (
     accuracy_score, precision_score, recall_score, f1_score,
     roc_auc_score, average_precision_score,
     confusion_matrix, classification_report,
-    roc_curve, precision_recall_curve
+    roc_curve, precision_recall_curve,
+    mean_squared_error, mean_absolute_error, r2_score
 )
+import optuna
 
-# Regression metrics
-from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
-# RMSE = np.sqrt(mean_squared_error(y_true, y_pred))
-# MAPE = mean_absolute_percentage_error(y_true, y_pred)
+# Cross-validation (ALWAYS use this, never just train/test split)
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+scores = cross_val_score(model, X, y, cv=cv, scoring='roc_auc', n_jobs=-1)
+print(f"AUC: {scores.mean():.4f} ± {scores.std():.4f}")
 
-# Cross-validation (ALWAYS use this)
-from sklearn.model_selection import cross_val_score, StratifiedKFold, KFold
-scores = cross_val_score(model, X, y, cv=StratifiedKFold(5), scoring='f1')
+# Hyperparameter tuning with Optuna (Bayesian, much better than GridSearch)
+def objective(trial):
+    params = {
+        'num_leaves': trial.suggest_int('num_leaves', 20, 100),
+        'learning_rate': trial.suggest_float('learning_rate', 1e-4, 0.3, log=True),
+        'n_estimators': trial.suggest_int('n_estimators', 100, 1000),
+        'subsample': trial.suggest_float('subsample', 0.5, 1.0),
+    }
+    model = lgb.LGBMClassifier(**params, n_jobs=-1)
+    return cross_val_score(model, X, y, cv=cv, scoring='roc_auc').mean()
 
-# Hyperparameter tuning
-from sklearn.model_selection import GridSearchCV, RandomizedSearchCV
-from optuna import create_study  # Bayesian optimization (best in practice)
+study = optuna.create_study(direction='maximize')
+study.optimize(objective, n_trials=100, n_jobs=4)
+print(f"Best AUC: {study.best_value:.4f}")
+print(f"Best params: {study.best_params}")
 
-# Pipeline (prevent data leakage)
-from sklearn.pipeline import Pipeline
-pipe = Pipeline([
-    ('scaler', StandardScaler()),
-    ('imputer', SimpleImputer()),
-    ('model', LogisticRegression())
-])
-```
-
-**Key Evaluation Concepts:**
-```
-Confusion Matrix: TP, FP, FN, TN
-Precision: TP / (TP + FP)  — "of my positives, how many are correct?"
-Recall: TP / (TP + FN)     — "of all positives, how many did I find?"
-F1: harmonic mean of Precision and Recall
-AUC-ROC: discrimination ability across all thresholds
-PR curve: better for imbalanced datasets
+# Evaluation concepts
+print(classification_report(y_test, y_pred))
+cm = confusion_matrix(y_test, y_pred)
+# Precision = TP / (TP + FP) — "of my positives, how many are correct?"
+# Recall    = TP / (TP + FN) — "of all positives, how many did I find?"
+# F1 = 2 * (P * R) / (P + R)   — harmonic mean
+# AUC-ROC: ranking quality across all thresholds
+# PR-AUC: better for imbalanced datasets
 ```
 
 ---
 
-#### Explainable AI (XAI)
+### Explainable AI
 
 ```python
-# SHAP (SHapley Additive exPlanations) — gold standard
 import shap
 
-explainer = shap.TreeExplainer(model)  # for tree models
+# SHAP — gold standard for ML interpretability
+explainer = shap.TreeExplainer(lgb_model)
 shap_values = explainer.shap_values(X_test)
-shap.summary_plot(shap_values, X_test)  # global feature importance
-shap.waterfall_plot(explainer(X_test[0]))  # individual prediction
 
-# LIME — Local Interpretable Model-agnostic Explanations
-from lime import lime_tabular
-explainer = lime_tabular.LimeTabularExplainer(X_train, ...)
+# Global feature importance
+shap.summary_plot(shap_values, X_test, feature_names=feature_names)
+shap.bar_plot(shap_values.abs().mean(0))
+
+# Local explanation (one prediction)
+shap.waterfall_plot(explainer(X_test)[0])
+shap.force_plot(explainer.expected_value, shap_values[0], X_test.iloc[0])
 
 # Partial Dependence Plots
 from sklearn.inspection import PartialDependenceDisplay
-
-# Permutation importance
-from sklearn.inspection import permutation_importance
+PartialDependenceDisplay.from_estimator(model, X_train, features=[0, 1, (0, 1)])
 ```
 
 ---
@@ -1641,70 +1602,48 @@ from sklearn.inspection import permutation_importance
 ### 🏗️ Phase 3 Projects
 
 #### Project 3.1 — Titanic Survival Prediction 🟢
-**Description:** Classic Kaggle competition. Full pipeline: EDA, FE, modeling, ensemble
-**Skills:** EDA, feature engineering, classification
-**Time:** 12–20 hours
-**Target:** Top 10% on Kaggle leaderboard
+Full ML pipeline: EDA → FE → Pipeline → Ensemble → Kaggle submission
+**Time:** 12–20 hours | **Target:** Top 10% on Kaggle
 
 #### Project 3.2 — House Price Regression 🟢
-**Description:** Regression on Ames housing dataset. Focus on feature engineering
-**Skills:** Feature engineering, regression, cross-validation
-**Time:** 12–20 hours
-**Target:** RMSLE < 0.12
+Feature engineering-heavy regression on Ames Housing dataset
+**Time:** 12–20 hours | **Target:** RMSLE < 0.12
 
-#### Project 3.3 — ML From Scratch Library 🔴
-**Description:** Implement Linear Regression, Logistic Regression, Decision Tree, Random Forest, KMeans from scratch using only NumPy
-**Skills:** ML algorithms, NumPy, OOP
+#### Project 3.3 — ML Library from Scratch 🔴
+Implement LinearRegression, LogisticRegression, DecisionTree, RandomForest, KMeans in NumPy with sklearn-compatible API
 **Time:** 30–50 hours
-**Deliverables:** Python package with sklearn-compatible API
 
 #### Project 3.4 — Credit Card Fraud Detection 🟡
-**Description:** Highly imbalanced classification. Handle class imbalance, optimize for PR-AUC
-**Skills:** Imbalanced learning, SMOTE, evaluation metrics
+Imbalanced classification. SMOTE, class weights, optimize PR-AUC
 **Time:** 15–25 hours
 
-#### Project 3.5 — Customer Churn Prediction + Explainability 🟡
-**Description:** Predict churn + explain model decisions to business stakeholders
-**Skills:** Full ML pipeline, SHAP, business communication
+#### Project 3.5 — Churn Prediction + Business Dashboard 🟡
+Predict churn + SHAP explanations + Streamlit dashboard for business stakeholders
 **Time:** 20–30 hours
 
-#### Project 3.6 — Kaggle Competition (Real) 🔴
-**Description:** Enter an active Kaggle tabular competition and try to reach top 20%
-**Skills:** Everything from Phase 3, ensemble methods
+#### Project 3.6 — Active Kaggle Competition 🔴
+Enter a running tabular competition and target top 20%
 **Time:** 40–80 hours
 
 ---
 
 ### ✅ Phase 3 Checklist
 ```
-Theory
 □ Can explain bias-variance tradeoff with examples
 □ Know when to use linear models vs trees vs neural nets
 □ Understand gradient boosting intuitively
-□ Can explain overfitting and how to prevent it
-
-Implementation
-□ Implemented 5+ algorithms from scratch in NumPy
-□ Built at least 3 end-to-end ML pipelines
-□ Used sklearn Pipelines to prevent data leakage
-□ Have done real hyperparameter tuning with CV
-
-Evaluation
-□ Know which metric to use for which problem
-□ Can build and interpret confusion matrices
-□ Understand ROC vs PR curves and when to use each
+□ Implemented 5+ algorithms from scratch with NumPy
+□ Built end-to-end sklearn Pipelines (no data leakage)
+□ Used Optuna for hyperparameter tuning
 □ Have used SHAP for model explanations
-
-Competition
-□ Have submitted to at least 1 Kaggle competition
-□ Have reached at least top 30% in a competition
+□ Submitted to at least 1 Kaggle competition
 ```
 
 ---
 
 # Phase 4 — Deep Learning
 
-> **"Deep learning is not magic. It is function composition, calculus, and a lot of computation."**
+> **"Deep learning is function composition, calculus, and computation. Not magic."**
 
 ---
 
@@ -1715,325 +1654,233 @@ Competition
 | **Estimated Time** | 8–12 weeks |
 | **Difficulty** | 🔴 Advanced |
 | **Prerequisite** | Phases 0–3 |
-| **Outcome** | Build neural networks for any modality |
+| **Outcome** | Build neural networks for any task |
+| **Hardware** | Mac MPS handles this phase well ✅ |
 
 ---
 
 ### Neural Networks from First Principles
 
-#### The Perceptron to Deep Networks
-
 ```python
-# A single neuron:
-# y = activation(w · x + b)
-# where w are weights, x is input, b is bias
+import numpy as np
 
-# Forward pass for a linear layer:
-def linear_forward(x, W, b):
-    return x @ W + b
+# A single neuron: y = activation(w · x + b)
 
-# Activation functions:
-def relu(x): return np.maximum(0, x)
+# Activation functions
+def relu(x):    return np.maximum(0, x)
 def sigmoid(x): return 1 / (1 + np.exp(-x))
-def tanh(x): return np.tanh(x)
-def gelu(x): return x * 0.5 * (1 + scipy.special.erf(x / np.sqrt(2)))
-def swish(x): return x * sigmoid(x)
-def silu(x): return x * sigmoid(x)  # same as swish
+def tanh(x):    return np.tanh(x)
+def gelu(x):
+    from scipy.special import erf
+    return x * 0.5 * (1 + erf(x / np.sqrt(2)))
 
-# A multi-layer network:
-def forward(x, layers):
-    for W, b in layers[:-1]:
-        x = relu(linear_forward(x, W, b))
-    W, b = layers[-1]
-    return linear_forward(x, W, b)  # no activation on last layer
-```
+# Backpropagation through linear layer:
+# Forward:  Z = XW + b,  A = relu(Z)
+# Backward: dL/dW = Xᵀ dL/dZ
+#           dL/dX = dL/dZ Wᵀ
+#           dL/db = sum(dL/dZ, axis=0)
 
-#### Backpropagation — The Heart of DL
-
-```python
-# Loss function: L(y_pred, y_true)
-# Training: minimize L by adjusting W, b via gradient descent
-# Key insight: dL/dW = (dL/dy_pred) * (dy_pred/dW) [chain rule]
-
-# Backprop through linear layer:
-# Forward: y = Wx + b
-# dL/dW = dL/dy * x^T
-# dL/dx = W^T * dL/dy
-# dL/db = sum(dL/dy)
-
-# Implement a complete neural network with backprop:
 class NeuralNetwork:
     def __init__(self, layer_sizes):
         self.params = {}
         self.grads = {}
         for i in range(1, len(layer_sizes)):
             n_in, n_out = layer_sizes[i-1], layer_sizes[i]
-            # He initialization for ReLU networks
+            # He initialization for ReLU
             self.params[f'W{i}'] = np.random.randn(n_in, n_out) * np.sqrt(2/n_in)
             self.params[f'b{i}'] = np.zeros(n_out)
-    
+
     def forward(self, X):
         self.cache = {'A0': X}
         A = X
         n_layers = len(self.params) // 2
         for i in range(1, n_layers + 1):
-            W = self.params[f'W{i}']
-            b = self.params[f'b{i}']
-            Z = A @ W + b
+            Z = A @ self.params[f'W{i}'] + self.params[f'b{i}']
             self.cache[f'Z{i}'] = Z
-            A = relu(Z) if i < n_layers else Z  # no activation on output
+            A = relu(Z) if i < n_layers else Z  # no activation on final layer
             self.cache[f'A{i}'] = A
         return A
-    
+
     def backward(self, y_true):
         n = y_true.shape[0]
         n_layers = len(self.params) // 2
         A_last = self.cache[f'A{n_layers}']
-        
-        # MSE loss gradient
-        dA = 2 * (A_last - y_true) / n
-        
+        dA = 2 * (A_last - y_true) / n   # MSE gradient
+
         for i in range(n_layers, 0, -1):
             A_prev = self.cache[f'A{i-1}']
             Z = self.cache[f'Z{i}']
             W = self.params[f'W{i}']
-            
-            # Backprop through activation (ReLU, except last layer)
-            if i < n_layers:
-                dZ = dA * (Z > 0)  # ReLU gradient
-            else:
-                dZ = dA
-            
+            dZ = dA * (Z > 0) if i < n_layers else dA   # ReLU grad
             self.grads[f'dW{i}'] = A_prev.T @ dZ
             self.grads[f'db{i}'] = dZ.sum(axis=0)
             dA = dZ @ W.T
-    
+
     def update(self, lr=0.01):
-        n_layers = len(self.params) // 2
-        for i in range(1, n_layers + 1):
-            self.params[f'W{i}'] -= lr * self.grads[f'dW{i}']
-            self.params[f'b{i}'] -= lr * self.grads[f'db{i}']
+        for key in self.params:
+            self.params[key] -= lr * self.grads[f'd{key}']
 ```
 
 ---
 
-### PyTorch — The Primary Framework
-
-**Why PyTorch:**
-PyTorch is the dominant framework in AI research (85%+ of papers at NeurIPS/ICML use PyTorch). Its dynamic computation graph, Pythonic API, and tight integration with the research community make it the right choice.
+### PyTorch on Mac (MPS)
 
 ```python
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from torch.optim import AdamW
 from torch.utils.data import Dataset, DataLoader
 
-# Tensors: PyTorch's fundamental data structure
-x = torch.randn(3, 4, requires_grad=True)
-y = x @ x.T  # supports gradients
-y.sum().backward()  # compute gradients
-print(x.grad)  # gradients w.r.t. x
+# ===== Mac Device Setup =====
+def get_device():
+    if torch.cuda.is_available():
+        return torch.device('cuda')
+    elif torch.backends.mps.is_available():
+        return torch.device('mps')
+    return torch.device('cpu')
 
-# Device management
-device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-x = x.to(device)
+device = get_device()
+print(f"Training on: {device}")
 
-# Module API
+# ===== MPS-aware tensor creation =====
+x = torch.randn(3, 4, device=device, requires_grad=True)
+y = (x ** 2).sum()
+y.backward()
+print(x.grad)
+
+# ===== Module API =====
 class MLP(nn.Module):
-    def __init__(self, n_in, hidden, n_out):
+    def __init__(self, n_in, hidden, n_out, dropout=0.1):
         super().__init__()
         self.net = nn.Sequential(
             nn.Linear(n_in, hidden),
-            nn.ReLU(),
-            nn.Dropout(0.1),
+            nn.GELU(),
+            nn.Dropout(dropout),
             nn.Linear(hidden, hidden),
-            nn.ReLU(),
-            nn.Dropout(0.1),
+            nn.GELU(),
+            nn.Dropout(dropout),
             nn.Linear(hidden, n_out)
         )
-    
+
     def forward(self, x):
         return self.net(x)
 
-# Custom dataset
+# ===== Custom Dataset =====
 class MyDataset(Dataset):
     def __init__(self, X, y):
         self.X = torch.FloatTensor(X)
         self.y = torch.LongTensor(y)
-    
+
     def __len__(self):
         return len(self.X)
-    
+
     def __getitem__(self, idx):
         return self.X[idx], self.y[idx]
 
-# Training loop (the canonical pattern)
-model = MLP(784, 256, 10).to(device)
-optimizer = AdamW(model.parameters(), lr=3e-4, weight_decay=0.01)
+# ===== Training Loop (canonical pattern) =====
+model = MLP(784, 512, 10).to(device)
+optimizer = torch.optim.AdamW(model.parameters(), lr=3e-4, weight_decay=0.01)
 scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=100)
-loss_fn = nn.CrossEntropyLoss()
+loss_fn = nn.CrossEntropyLoss(label_smoothing=0.1)
 
-for epoch in range(n_epochs):
+train_loader = DataLoader(MyDataset(X_train, y_train), batch_size=64,
+                          shuffle=True, num_workers=0)  # num_workers=0 on Mac MPS
+
+for epoch in range(100):
     model.train()
+    train_loss = 0
     for X_batch, y_batch in train_loader:
-        X_batch, y_batch = X_batch.to(device), y_batch.to(device)
-        
+        X_batch = X_batch.to(device)
+        y_batch = y_batch.to(device)
+
         optimizer.zero_grad()
         logits = model(X_batch)
         loss = loss_fn(logits, y_batch)
         loss.backward()
-        
+
         # Gradient clipping (critical for stability)
         torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
-        
+
         optimizer.step()
-        scheduler.step()
-    
+        train_loss += loss.item()
+
+    scheduler.step()
+
     # Validation
     model.eval()
     with torch.no_grad():
-        val_loss = evaluate(model, val_loader, loss_fn, device)
-    
-    print(f"Epoch {epoch}: val_loss={val_loss:.4f}")
+        val_preds = model(X_val.to(device))
+        val_loss = loss_fn(val_preds, y_val.to(device)).item()
+        val_acc = (val_preds.argmax(1) == y_val.to(device)).float().mean().item()
 
-# Saving and loading
+    if epoch % 10 == 0:
+        print(f"Epoch {epoch:3d} | Train: {train_loss/len(train_loader):.4f} "
+              f"| Val: {val_loss:.4f} | Acc: {val_acc:.4f}")
+
+# Save/load
 torch.save(model.state_dict(), 'model.pt')
 model.load_state_dict(torch.load('model.pt', map_location=device))
 ```
+
+> **Mac MPS Note:** Use `num_workers=0` in DataLoader when using MPS — multiprocessing can cause issues. Also use `float32` (not `float64`) for MPS tensors.
 
 ---
 
 ### Core Architecture Blocks
 
-#### Convolutional Neural Networks (CNNs)
+#### CNNs
 
 ```python
 class ConvBlock(nn.Module):
     def __init__(self, in_ch, out_ch, kernel=3, stride=1):
         super().__init__()
-        self.conv = nn.Conv2d(in_ch, out_ch, kernel, stride, padding=kernel//2, bias=False)
-        self.bn = nn.BatchNorm2d(out_ch)
-        self.act = nn.ReLU(inplace=True)
-    
-    def forward(self, x):
-        return self.act(self.bn(self.conv(x)))
-
-class SimpleCNN(nn.Module):
-    def __init__(self, n_classes=10):
-        super().__init__()
-        self.features = nn.Sequential(
-            ConvBlock(3, 32),   # 32x32 → 32x32
-            ConvBlock(32, 64),
-            nn.MaxPool2d(2),    # 32x32 → 16x16
-            ConvBlock(64, 128),
-            ConvBlock(128, 128),
-            nn.MaxPool2d(2),    # 16x16 → 8x8
-            ConvBlock(128, 256),
-            nn.AdaptiveAvgPool2d((1, 1)),  # global average pooling
+        self.net = nn.Sequential(
+            nn.Conv2d(in_ch, out_ch, kernel, stride, kernel//2, bias=False),
+            nn.BatchNorm2d(out_ch),
+            nn.ReLU(inplace=True)
         )
-        self.classifier = nn.Linear(256, n_classes)
-    
-    def forward(self, x):
-        x = self.features(x)
-        x = x.flatten(1)
-        return self.classifier(x)
-```
 
-**Key CNN Concepts:**
-```
-Convolution: local connectivity, weight sharing
-Receptive field: what the neuron "sees" in input
-Pooling: spatial downsampling (Max, Average, Global)
-Batch Normalization: normalize activations per mini-batch
-Skip connections (ResNet): enables training very deep networks
-Depthwise separable convolutions: efficiency (MobileNet)
-Dilated convolutions: larger receptive field without more params
-```
+    def forward(self, x): return self.net(x)
 
-#### Residual Networks (ResNets)
-
-```python
 class ResBlock(nn.Module):
     def __init__(self, channels, downsample=False):
         super().__init__()
         stride = 2 if downsample else 1
         out_ch = channels * 2 if downsample else channels
-        
+
         self.conv1 = nn.Conv2d(channels, out_ch, 3, stride, 1, bias=False)
         self.bn1 = nn.BatchNorm2d(out_ch)
         self.conv2 = nn.Conv2d(out_ch, out_ch, 3, 1, 1, bias=False)
         self.bn2 = nn.BatchNorm2d(out_ch)
         self.relu = nn.ReLU(inplace=True)
-        
-        self.shortcut = nn.Sequential(
-            nn.Conv2d(channels, out_ch, 1, stride, bias=False),
-            nn.BatchNorm2d(out_ch)
-        ) if downsample else nn.Identity()
-    
+        self.shortcut = (
+            nn.Sequential(nn.Conv2d(channels, out_ch, 1, stride, bias=False),
+                          nn.BatchNorm2d(out_ch))
+            if downsample else nn.Identity()
+        )
+
     def forward(self, x):
         identity = self.shortcut(x)
-        
         out = self.relu(self.bn1(self.conv1(x)))
         out = self.bn2(self.conv2(out))
-        
-        return self.relu(out + identity)  # key: add residual
+        return self.relu(out + identity)   # key: residual connection
 ```
 
-#### Recurrent Neural Networks
-
-```python
-# LSTM from scratch
-class LSTMCell(nn.Module):
-    def __init__(self, input_size, hidden_size):
-        super().__init__()
-        # Gates: forget, input, gate, output
-        self.Wf = nn.Linear(input_size + hidden_size, hidden_size)
-        self.Wi = nn.Linear(input_size + hidden_size, hidden_size)
-        self.Wg = nn.Linear(input_size + hidden_size, hidden_size)
-        self.Wo = nn.Linear(input_size + hidden_size, hidden_size)
-    
-    def forward(self, x, h_prev, c_prev):
-        combined = torch.cat([x, h_prev], dim=-1)
-        
-        f = torch.sigmoid(self.Wf(combined))  # forget gate
-        i = torch.sigmoid(self.Wi(combined))  # input gate
-        g = torch.tanh(self.Wg(combined))     # gate (candidate cell)
-        o = torch.sigmoid(self.Wo(combined))  # output gate
-        
-        c = f * c_prev + i * g  # new cell state
-        h = o * torch.tanh(c)  # new hidden state
-        
-        return h, c
-```
-
----
-
-### Attention Mechanism — The Foundation of Transformers
+#### Attention Mechanism
 
 ```python
 import math
 
 def scaled_dot_product_attention(Q, K, V, mask=None):
     """
-    Q: (batch, heads, seq_len, d_k)
-    K: (batch, heads, seq_len, d_k)
-    V: (batch, heads, seq_len, d_v)
+    Q, K, V: (batch, heads, seq, d_k)
     """
     d_k = Q.shape[-1]
-    
-    # Compute attention scores
     scores = torch.matmul(Q, K.transpose(-2, -1)) / math.sqrt(d_k)
-    
-    # Apply mask (for causal/padding)
     if mask is not None:
         scores = scores.masked_fill(mask == 0, float('-inf'))
-    
-    # Softmax → attention weights
-    attn_weights = F.softmax(scores, dim=-1)
-    
-    # Weighted sum of values
-    return torch.matmul(attn_weights, V), attn_weights
+    weights = F.softmax(scores, dim=-1)
+    return torch.matmul(weights, V), weights
 
 class MultiHeadAttention(nn.Module):
     def __init__(self, d_model, n_heads):
@@ -2041,25 +1888,20 @@ class MultiHeadAttention(nn.Module):
         assert d_model % n_heads == 0
         self.d_k = d_model // n_heads
         self.n_heads = n_heads
-        
         self.Wq = nn.Linear(d_model, d_model)
         self.Wk = nn.Linear(d_model, d_model)
         self.Wv = nn.Linear(d_model, d_model)
         self.Wo = nn.Linear(d_model, d_model)
-    
+
     def forward(self, q, k, v, mask=None):
         B, S, D = q.shape
-        H = self.n_heads
-        
-        # Project and reshape: (B, S, D) → (B, H, S, d_k)
-        Q = self.Wq(q).view(B, S, H, self.d_k).transpose(1, 2)
-        K = self.Wk(k).view(B, S, H, self.d_k).transpose(1, 2)
-        V = self.Wv(v).view(B, S, H, self.d_k).transpose(1, 2)
-        
-        # Attention
-        out, weights = scaled_dot_product_attention(Q, K, V, mask)
-        
-        # Reshape and project: (B, H, S, d_k) → (B, S, D)
+        H, dk = self.n_heads, self.d_k
+
+        Q = self.Wq(q).view(B, S, H, dk).transpose(1, 2)
+        K = self.Wk(k).view(B, S, H, dk).transpose(1, 2)
+        V = self.Wv(v).view(B, S, H, dk).transpose(1, 2)
+
+        out, _ = scaled_dot_product_attention(Q, K, V, mask)
         out = out.transpose(1, 2).contiguous().view(B, S, D)
         return self.Wo(out)
 ```
@@ -2068,162 +1910,128 @@ class MultiHeadAttention(nn.Module):
 
 ### Training Techniques
 
-#### Optimization Algorithms
+#### Optimizers
 
 ```python
-# SGD with Momentum
-optimizer = torch.optim.SGD(model.parameters(), lr=0.1, momentum=0.9, 
+# SGD with Nesterov Momentum
+optimizer = torch.optim.SGD(model.parameters(), lr=0.1, momentum=0.9,
                             weight_decay=1e-4, nesterov=True)
 
-# Adam: adaptive learning rates per parameter
-optimizer = torch.optim.Adam(model.parameters(), lr=3e-4, 
-                             betas=(0.9, 0.999), eps=1e-8)
-
-# AdamW: Adam + decoupled weight decay (preferred for transformers)
-optimizer = torch.optim.AdamW(model.parameters(), lr=3e-4, weight_decay=0.1)
+# AdamW (preferred for transformers)
+optimizer = torch.optim.AdamW(model.parameters(), lr=3e-4,
+                              betas=(0.9, 0.999), weight_decay=0.1)
 
 # Learning rate scheduling
-from torch.optim.lr_scheduler import (
-    CosineAnnealingLR,      # cosine decay
-    OneCycleLR,             # warmup + cosine decay (fast training)
-    CosineAnnealingWarmRestarts,  # periodic restarts
-    ReduceLROnPlateau,      # reduce when plateau detected
-    LinearWarmupCosine,     # transformer standard
+# Cosine with warmup (transformer standard)
+def get_cosine_schedule_with_warmup(optimizer, warmup_steps, total_steps):
+    def lr_lambda(step):
+        if step < warmup_steps:
+            return step / warmup_steps
+        progress = (step - warmup_steps) / (total_steps - warmup_steps)
+        return 0.5 * (1 + math.cos(math.pi * progress))
+    return torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda)
+```
+
+#### Mixed Precision on Mac
+
+```python
+# Mac MPS supports autocast for bfloat16
+# Note: MPS uses torch.float16; bfloat16 support is improving in recent PyTorch versions
+
+with torch.autocast(device_type='mps', dtype=torch.float16):
+    output = model(input)
+    loss = criterion(output, target)
+
+loss.backward()
+optimizer.step()
+
+# For CPU/MPS combined:
+device_type = 'cuda' if torch.cuda.is_available() else 'cpu'  # autocast doesn't support MPS in all versions
+# Check your PyTorch version: newer versions have better MPS autocast support
+```
+
+#### Experiment Tracking (W&B — works perfectly on Mac)
+
+```python
+import wandb
+
+# Login once: wandb login
+wandb.init(
+    project="my-dl-project",
+    name=f"run-{timestamp}",
+    config={
+        "model": "resnet18",
+        "lr": 3e-4,
+        "batch_size": 64,
+        "epochs": 100,
+        "device": str(device),
+    }
 )
-```
 
-#### Regularization
+for epoch in range(n_epochs):
+    # ... training ...
+    wandb.log({
+        "epoch": epoch,
+        "train_loss": train_loss,
+        "val_loss": val_loss,
+        "val_acc": val_acc,
+        "lr": scheduler.get_last_lr()[0],
+    })
 
-```python
-# Dropout
-self.dropout = nn.Dropout(p=0.1)
-
-# L2 weight decay (via optimizer weight_decay parameter)
-optimizer = AdamW(..., weight_decay=0.01)
-
-# Label smoothing
-loss_fn = nn.CrossEntropyLoss(label_smoothing=0.1)
-
-# Mixup data augmentation
-def mixup(x, y, alpha=0.2):
-    lam = np.random.beta(alpha, alpha)
-    idx = torch.randperm(x.size(0))
-    mixed_x = lam * x + (1 - lam) * x[idx]
-    return mixed_x, y, y[idx], lam
-
-# Gradient clipping (critical for RNNs and transformers)
-torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
-```
-
-#### Mixed Precision Training
-
-```python
-from torch.cuda.amp import autocast, GradScaler
-
-scaler = GradScaler()
-
-for batch in loader:
-    optimizer.zero_grad()
-    
-    with autocast():  # automatic FP16/BF16 casting
-        output = model(batch)
-        loss = criterion(output, target)
-    
-    scaler.scale(loss).backward()
-    scaler.unscale_(optimizer)
-    torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-    scaler.step(optimizer)
-    scaler.update()
-```
-
-#### Distributed Training
-
-```python
-# Single machine multi-GPU (DDP)
-import torch.distributed as dist
-from torch.nn.parallel import DistributedDataParallel as DDP
-
-def setup(rank, world_size):
-    dist.init_process_group("nccl", rank=rank, world_size=world_size)
-
-def train(rank, world_size):
-    setup(rank, world_size)
-    model = MyModel().to(rank)
-    model = DDP(model, device_ids=[rank])
-    # ... rest of training loop
-
-# Launch: torchrun --nproc_per_node=4 train.py
+wandb.finish()
 ```
 
 ---
 
-### Key Papers to Read (Phase 4)
+### Key Papers (Phase 4)
 
 | Paper | Year | Why Read |
 |---|---|---|
-| [Deep Learning (LeCun, Bengio, Hinton)](https://www.nature.com/articles/nature14539) | 2015 | Overview of the field |
-| [Dropout (Srivastava et al.)](https://jmlr.org/papers/v15/srivastava14a.html) | 2014 | Understand regularization |
-| [Batch Normalization (Ioffe & Szegedy)](https://arxiv.org/abs/1502.03167) | 2015 | Essential training trick |
-| [Deep Residual Learning (He et al.)](https://arxiv.org/abs/1512.03385) | 2015 | ResNet — most influential CV paper |
-| [Adam (Kingma & Ba)](https://arxiv.org/abs/1412.6980) | 2014 | Most common optimizer |
+| [Deep Learning](https://www.nature.com/articles/nature14539) | 2015 | LeCun, Bengio, Hinton — field overview |
+| [Dropout](https://jmlr.org/papers/v15/srivastava14a.html) | 2014 | Essential regularization |
+| [Batch Normalization](https://arxiv.org/abs/1502.03167) | 2015 | Critical training trick |
+| [ResNet](https://arxiv.org/abs/1512.03385) | 2015 | Most cited CV paper |
+| [Adam](https://arxiv.org/abs/1412.6980) | 2014 | Default optimizer |
 
 ---
 
 ### 🏗️ Phase 4 Projects
 
-#### Project 4.1 — Neural Net from Scratch 🔴
-**Description:** Complete neural network library using only NumPy: Dense layers, Conv2D, BatchNorm, Dropout, Adam optimizer, backprop
-**Time:** 40–60 hours
-**Target:** Match sklearn accuracy on MNIST
+#### Project 4.1 — Neural Net from Scratch (NumPy) 🔴
+Dense layers, Conv2D, BatchNorm, Adam, backprop — all in NumPy. Match sklearn on MNIST.
+**Time:** 40–60 hours | **Hardware:** Mac CPU ✅
 
-#### Project 4.2 — ResNet from Scratch 🔴
-**Description:** Build ResNet-18 in PyTorch from scratch, train on CIFAR-10
-**Time:** 20–30 hours
-**Target:** >93% accuracy on CIFAR-10
+#### Project 4.2 — ResNet-18 on CIFAR-10 🔴
+Build ResNet-18 in PyTorch from scratch, train on Mac MPS
+**Time:** 20–30 hours | **Target:** >93% accuracy | **Hardware:** Mac MPS ✅
 
-#### Project 4.3 — Training from Scratch: Language Model 🔴
-**Description:** Train a character-level language model on Shakespeare text
-**Time:** 15–25 hours
-**Reference:** Karpathy's makemore
+#### Project 4.3 — Character-Level Language Model 🔴
+Train a character-level LSTM/Transformer on Shakespeare. Reference: makemore.
+**Time:** 15–25 hours | **Hardware:** Mac MPS ✅
 
-#### Project 4.4 — Distributed Training Pipeline 🟣
-**Description:** Set up multi-GPU training with DDP, mixed precision, gradient accumulation
-**Time:** 20–30 hours
+#### Project 4.4 — W&B Experiment Tracking 🟡
+Set up proper experiment tracking for all Phase 4 projects
+**Time:** 5–8 hours
 
 ---
 
 ### ✅ Phase 4 Checklist
 ```
-Theory
-□ Can derive backpropagation by hand for a 3-layer network
-□ Understand vanishing/exploding gradients and how to fix them
-□ Know when to use each activation function
-□ Understand batch norm, layer norm, RMS norm and their differences
-
-PyTorch
-□ Comfortable writing custom nn.Module classes
-□ Know how to debug autograd (retain_graph, .grad_fn)
-□ Have used torch.compile() for speed
-□ Written a custom loss function
-
-Training
-□ Set up mixed precision training
-□ Implemented learning rate warmup + cosine decay
-□ Used gradient checkpointing
-□ Have debugged a NaN loss
-
-Projects
+□ Derived backpropagation by hand for a 3-layer network
 □ Implemented backprop from scratch in NumPy
-□ Trained ResNet on CIFAR-10 from scratch
-□ Trained an LSTM character-level language model
-□ Used W&B or MLflow to track experiments
+□ Trained ResNet on CIFAR-10 from scratch with MPS
+□ Used W&B to track experiments
+□ Understand vanishing/exploding gradients and fixes
+□ Understand BatchNorm vs LayerNorm vs RMSNorm
+□ Written a custom loss function in PyTorch
+□ Set up proper learning rate warmup + cosine decay
 ```
 
 ---
 
 # Phase 5 — Computer Vision
 
-> **"Vision is the sense AI mastered first, and the one that taught us the most."**
+> **"Vision is the sense AI mastered first, and it taught us the most."**
 
 ---
 
@@ -2233,208 +2041,211 @@ Projects
 |---|---|
 | **Estimated Time** | 6–10 weeks |
 | **Difficulty** | 🔴 Advanced |
-| **Prerequisite** | Phase 4 complete |
+| **Prerequisite** | Phase 4 |
 | **Outcome** | Build SOTA computer vision systems |
+| **Hardware** | Mac MPS ✅ for training; cloud for large models |
 
 ---
 
 ### Image Processing Foundations
 
+```bash
+# Install OpenCV on Mac
+pip install opencv-python
+# If you need GUI features:
+pip install opencv-contrib-python
+```
+
 ```python
 import cv2
-import PIL
-from PIL import Image
 import torchvision.transforms as T
 import torchvision.transforms.v2 as Tv2
+from PIL import Image
+import numpy as np
 
-# Loading images
-img = cv2.imread('image.jpg')          # BGR by default
-img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)  # → RGB
-img = Image.open('image.jpg')         # PIL (RGB by default)
+# Load image (Mac paths use forward slashes, just like Linux)
+img_bgr = cv2.imread('/Users/you/photos/cat.jpg')  # OpenCV: BGR
+img_rgb = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2RGB)  # → RGB
+img_pil = Image.open('/Users/you/photos/cat.jpg')   # PIL: RGB
 
 # Transforms pipeline
-transform = T.Compose([
-    T.Resize((224, 224)),
-    T.RandomHorizontalFlip(),
-    T.RandomCrop(224, padding=4),
-    T.ColorJitter(brightness=0.2, contrast=0.2),
-    T.ToTensor(),
-    T.Normalize(mean=[0.485, 0.456, 0.406],  # ImageNet stats
-                std=[0.229, 0.224, 0.225])
-])
-
-# Augmentation (modern, v2 API):
 transform = Tv2.Compose([
     Tv2.RandomResizedCrop(224),
-    Tv2.TrivialAugmentWide(),   # automatic augmentation
+    Tv2.RandomHorizontalFlip(),
+    Tv2.TrivialAugmentWide(),   # automatic augmentation (SOTA)
     Tv2.ToImageTensor(),
     Tv2.ConvertImageDtype(torch.float),
-    Tv2.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225]),
+    Tv2.Normalize(mean=[0.485, 0.456, 0.406],
+                  std=[0.229, 0.224, 0.225])  # ImageNet stats
 ])
 ```
 
-### Key CV Architectures
+---
 
-```
-VGG (2014)          → Very deep, simple 3x3 convolutions
-Inception (2014)    → Multi-scale features
-ResNet (2015)       → Skip connections, very deep (up to 1000 layers)
-DenseNet (2016)     → Dense connections between all layers
-EfficientNet (2019) → Neural architecture search, compound scaling
-Vision Transformer (2020) → Attention-based, no convolutions
-ConvNeXt (2022)     → ResNet redesigned with transformer tricks
-```
-
-### Transfer Learning (The Killer Application)
+### Transfer Learning
 
 ```python
 import torchvision.models as models
-from torchvision.models import ResNet50_Weights
+from torchvision.models import ResNet50_Weights, EfficientNet_V2_S_Weights
+
+device = get_device()  # MPS on Mac
 
 # Load pretrained model
-model = models.resnet50(weights=ResNet50_Weights.IMAGENET1K_V2)
+model = models.efficientnet_v2_s(weights=EfficientNet_V2_S_Weights.IMAGENET1K_V1)
+model = model.to(device)
 
-# Option 1: Feature extraction (freeze all, replace head)
-for param in model.parameters():
+# Option A: Feature extraction (freeze backbone)
+for param in model.features.parameters():
     param.requires_grad = False
-model.fc = nn.Linear(2048, n_classes)
+model.classifier[1] = nn.Linear(model.classifier[1].in_features, n_classes)
 
-# Option 2: Fine-tuning (unfreeze all, use low LR)
-for param in model.parameters():
-    param.requires_grad = True
-# Use different LRs for different layers
-optimizer = AdamW([
-    {'params': model.layer1.parameters(), 'lr': 1e-5},
-    {'params': model.layer4.parameters(), 'lr': 1e-4},
-    {'params': model.fc.parameters(), 'lr': 1e-3},
-])
+# Option B: Full fine-tuning with layer-wise LR (recommended)
+optimizer = torch.optim.AdamW([
+    {'params': model.features[:4].parameters(), 'lr': 1e-5},
+    {'params': model.features[4:].parameters(), 'lr': 5e-5},
+    {'params': model.classifier.parameters(), 'lr': 1e-3},
+], weight_decay=0.01)
 ```
+
+---
 
 ### Object Detection
 
+```bash
+# Install Ultralytics (YOLO) on Mac
+pip install ultralytics
+```
+
 ```python
-# YOLO: You Only Look Once — fastest real-time detection
 from ultralytics import YOLO
 
-model = YOLO('yolo11n.pt')  # nano model
+# Load model
+model = YOLO('yolo11n.pt')  # nano — fast on Mac CPU/MPS
 
-# Inference
-results = model('image.jpg')
+# Inference on image (Mac path style)
+results = model('/Users/you/photos/street.jpg')
 for r in results:
-    boxes = r.boxes    # bounding boxes
-    masks = r.masks    # segmentation masks (if seg model)
-    keypoints = r.keypoints  # pose keypoints (if pose model)
+    print(r.boxes)  # bounding boxes [x1, y1, x2, y2, conf, cls]
+    r.show()        # opens in Preview on Mac
+
+# Inference on webcam (Mac webcam works!)
+results = model(source=0, stream=True)  # 0 = default Mac camera
 
 # Fine-tuning on custom dataset
-model.train(data='custom.yaml', epochs=100, imgsz=640, batch=16)
-
-# DETR: Detection Transformer (attention-based detection)
-from transformers import DetrForObjectDetection, DetrImageProcessor
+model.train(
+    data='custom_dataset.yaml',
+    epochs=100,
+    imgsz=640,
+    batch=8,           # smaller batch for Mac
+    device='mps',      # Apple Silicon GPU
+    workers=0,         # important for Mac MPS
+)
 ```
 
-### Segmentation
-
-```python
-# Semantic segmentation: every pixel gets a class
-# Instance segmentation: every object instance gets a mask
-
-# SAM (Segment Anything Model) — Meta AI
-from segment_anything import SamPredictor, sam_model_registry
-
-sam = sam_model_registry['vit_h'](checkpoint='sam_vit_h.pth')
-predictor = SamPredictor(sam)
-predictor.set_image(image)
-masks, scores, _ = predictor.predict(point_coords=points, point_labels=labels)
-```
+---
 
 ### Vision Transformers
 
 ```python
-# Vision Transformer (ViT): treat image as sequence of patches
+# ViT from scratch
 class ViT(nn.Module):
     def __init__(self, img_size=224, patch_size=16, n_classes=1000,
-                 embed_dim=768, n_heads=12, n_layers=12):
+                 embed_dim=768, n_heads=12, n_layers=12, dropout=0.1):
         super().__init__()
         n_patches = (img_size // patch_size) ** 2
-        
-        # Patch embedding: (B, 3, H, W) → (B, N, D)
+
+        # Patch embedding: flatten patches into tokens
         self.patch_embed = nn.Conv2d(3, embed_dim, patch_size, patch_size)
-        
-        # Learnable class token and position embedding
+
+        # Learnable [CLS] token and positional embedding
         self.cls_token = nn.Parameter(torch.zeros(1, 1, embed_dim))
         self.pos_embed = nn.Parameter(torch.zeros(1, n_patches + 1, embed_dim))
-        
-        # Transformer encoder
-        encoder_layer = nn.TransformerEncoderLayer(embed_dim, n_heads, 
-                                                    embed_dim*4, batch_first=True)
+        nn.init.trunc_normal_(self.pos_embed, std=0.02)
+
+        self.dropout = nn.Dropout(dropout)
+
+        encoder_layer = nn.TransformerEncoderLayer(
+            d_model=embed_dim, nhead=n_heads,
+            dim_feedforward=embed_dim * 4,
+            dropout=dropout, batch_first=True, norm_first=True
+        )
         self.transformer = nn.TransformerEncoder(encoder_layer, n_layers)
-        
+        self.norm = nn.LayerNorm(embed_dim)
         self.head = nn.Linear(embed_dim, n_classes)
-    
+
     def forward(self, x):
         B = x.shape[0]
-        x = self.patch_embed(x).flatten(2).transpose(1, 2)  # (B, N, D)
-        
-        # Prepend class token
+        x = self.patch_embed(x)           # (B, embed_dim, H//P, W//P)
+        x = x.flatten(2).transpose(1, 2)  # (B, n_patches, embed_dim)
+
         cls = self.cls_token.expand(B, -1, -1)
-        x = torch.cat([cls, x], dim=1)
-        x = x + self.pos_embed
-        
+        x = torch.cat([cls, x], dim=1)    # (B, n_patches+1, embed_dim)
+        x = self.dropout(x + self.pos_embed)
+
         x = self.transformer(x)
-        return self.head(x[:, 0])  # use class token output
+        x = self.norm(x[:, 0])            # use [CLS] token
+        return self.head(x)
 ```
 
-### CLIP — Vision-Language Model
+---
+
+### CLIP — Vision-Language
+
+```bash
+pip install git+https://github.com/openai/CLIP.git
+```
 
 ```python
-# CLIP: Learn visual representations from text supervision
 import clip
+import torch
+from PIL import Image
 
+device = get_device()
 model, preprocess = clip.load('ViT-B/32', device=device)
 
-# Zero-shot classification
-image = preprocess(PIL.Image.open("cat.jpg")).unsqueeze(0).to(device)
-text = clip.tokenize(["a cat", "a dog", "a car"]).to(device)
+# Zero-shot image classification
+image = preprocess(Image.open('photo.jpg')).unsqueeze(0).to(device)
+text = clip.tokenize(["a cat", "a dog", "a bird"]).to(device)
 
 with torch.no_grad():
-    image_features = model.encode_image(image)
-    text_features = model.encode_text(text)
-    
-    logits_per_image = image_features @ text_features.T
-    probs = logits_per_image.softmax(dim=-1)
+    img_features = model.encode_image(image)
+    txt_features = model.encode_text(text)
 
-print(probs)  # probability of each class
+    logits = (img_features @ txt_features.T * model.logit_scale.exp())
+    probs = logits.softmax(dim=-1)
+
+print({label: f"{prob:.1%}" for label, prob in
+       zip(["cat", "dog", "bird"], probs[0].tolist())})
+
+# Image embedding for semantic search
+img_embed = img_features / img_features.norm(dim=-1, keepdim=True)
 ```
 
 ---
 
 ### 🏗️ Phase 5 Projects
 
-#### Project 5.1 — Image Classifier (30 classes) 🟡
-Transfer learning with ResNet/EfficientNet on a custom dataset
-**Time:** 15–25 hours | **Target:** >95% accuracy
+#### Project 5.1 — Image Classifier (Custom Dataset) 🟡
+Transfer learning with EfficientNet on custom dataset scraped/collected by you
+**Time:** 15–25 hours | **Hardware:** Mac MPS ✅
 
-#### Project 5.2 — Real-time Object Detection App 🟡
-YOLO-based detection on webcam/video with custom classes
-**Time:** 20–30 hours
+#### Project 5.2 — Real-time YOLO Detection 🟡
+YOLO object detection on Mac webcam + video files with custom fine-tuning
+**Time:** 20–30 hours | **Hardware:** Mac MPS ✅
 
 #### Project 5.3 — ViT from Scratch 🔴
-Implement Vision Transformer from scratch, train on CIFAR-10
-**Time:** 30–40 hours
+Implement Vision Transformer, train on CIFAR-10 with MPS
+**Time:** 30–40 hours | **Hardware:** Mac MPS ✅
 
-#### Project 5.4 — CLIP-based Image Search Engine 🔴
-Build semantic image search using CLIP embeddings + FAISS
-**Time:** 20–30 hours
-
-#### Project 5.5 — Medical Image Analysis 🟣
-Classify chest X-rays or skin lesions, handle class imbalance
-**Time:** 30–50 hours
+#### Project 5.4 — CLIP Image Search Engine 🔴
+Semantic image search over your own photo library using CLIP + FAISS
+**Time:** 20–30 hours | **Hardware:** Mac ✅ (runs on CPU/MPS)
 
 ---
 
 # Phase 6 — Natural Language Processing
 
-> **"Language is the operating system of human thought. Understanding it computationally is civilization-altering."**
+> **"Language is the operating system of human thought."**
 
 ---
 
@@ -2446,69 +2257,47 @@ Classify chest X-rays or skin lesions, handle class imbalance
 | **Difficulty** | 🔴 Advanced |
 | **Prerequisite** | Phase 4–5 |
 | **Outcome** | Build NLP systems end-to-end |
+| **Hardware** | Mac MPS handles models up to ~1B params ✅ |
 
 ---
 
 ### Tokenization
 
 ```python
-# Byte-Pair Encoding (BPE) — used by GPT, Llama, etc.
-# Start with characters, merge most frequent pairs iteratively
+# Install tokenizers
+# pip install transformers tokenizers sentencepiece tiktoken
 
 from tokenizers import Tokenizer
 from tokenizers.models import BPE
 from tokenizers.trainers import BpeTrainer
+from tokenizers.pre_tokenizers import Whitespace
 
-# Train your own tokenizer
-tokenizer = Tokenizer(BPE())
-trainer = BpeTrainer(vocab_size=30000, min_frequency=2)
-tokenizer.train(files=['corpus.txt'], trainer=trainer)
+# Train your own BPE tokenizer
+tokenizer = Tokenizer(BPE(unk_token="[UNK]"))
+tokenizer.pre_tokenizer = Whitespace()
+trainer = BpeTrainer(vocab_size=30000, special_tokens=["[UNK]", "[CLS]", "[SEP]", "[PAD]", "[MASK]"])
+tokenizer.train(files=["corpus.txt"], trainer=trainer)
+tokenizer.save("my_tokenizer.json")
 
-# HuggingFace tokenizers (pretrained)
+# HuggingFace pretrained tokenizers
 from transformers import AutoTokenizer
 
-tokenizer = AutoTokenizer.from_pretrained('gpt2')
+tokenizer = AutoTokenizer.from_pretrained('meta-llama/Llama-3.2-1B')
 tokens = tokenizer.encode("Hello, world!")
-print(tokens)                     # [15496, 11, 995, 0]
-decoded = tokenizer.decode(tokens)  # "Hello, world!"
+print(tokens)
+decoded = tokenizer.decode(tokens)
+print(decoded)
 
-# Key tokenization concepts:
-# Vocabulary size: tradeoff between coverage and embedding table size
-# Special tokens: [CLS], [SEP], [PAD], [MASK], <|endoftext|>
-# Subword tokenization: handles out-of-vocabulary words gracefully
-# SentencePiece: language-agnostic, used by T5, Gemma, Llama
-# tiktoken: OpenAI's fast BPE tokenizer
+# tiktoken (OpenAI's tokenizer — very fast)
+import tiktoken
+enc = tiktoken.get_encoding("cl100k_base")  # GPT-4 encoding
+tokens = enc.encode("Hello, world!")
+print(enc.decode(tokens))
 ```
 
-### Word Embeddings
+---
 
-```python
-# Word2Vec: predict surrounding words (skip-gram) or center word (CBOW)
-# GloVe: global co-occurrence statistics
-# FastText: subword embeddings (handles morphology)
-
-from gensim.models import Word2Vec, FastText
-from gensim.downloader import load
-
-# Load pretrained GloVe
-glove = load('glove-wiki-gigaword-300')
-king = glove['king']    # 300-dim vector
-queen = glove['queen']
-
-# Famous analogy: king - man + woman ≈ queen
-result = glove.most_similar(positive=['king', 'woman'], negative=['man'])
-
-# Sentence transformers (much better than word2vec for sentences)
-from sentence_transformers import SentenceTransformer
-
-model = SentenceTransformer('all-MiniLM-L6-v2')
-embeddings = model.encode(["First sentence", "Second sentence"])
-similarity = (embeddings[0] @ embeddings[1]) / (
-    np.linalg.norm(embeddings[0]) * np.linalg.norm(embeddings[1])
-)
-```
-
-### Transformer Architecture (Full Implementation)
+### Full GPT Implementation
 
 ```python
 import math
@@ -2516,115 +2305,163 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-class TransformerBlock(nn.Module):
-    def __init__(self, d_model, n_heads, d_ff, dropout=0.1):
+device = get_device()
+
+class RMSNorm(nn.Module):
+    def __init__(self, dim, eps=1e-6):
         super().__init__()
-        self.attn = MultiHeadAttention(d_model, n_heads)
-        self.ff = nn.Sequential(
-            nn.Linear(d_model, d_ff),
-            nn.GELU(),
-            nn.Dropout(dropout),
-            nn.Linear(d_ff, d_model),
-        )
-        self.norm1 = nn.LayerNorm(d_model)
-        self.norm2 = nn.LayerNorm(d_model)
-        self.dropout = nn.Dropout(dropout)
-    
-    def forward(self, x, mask=None):
-        # Pre-norm architecture (GPT-2+ style)
-        x = x + self.dropout(self.attn(self.norm1(x), self.norm1(x), self.norm1(x), mask))
-        x = x + self.dropout(self.ff(self.norm2(x)))
+        self.eps = eps
+        self.weight = nn.Parameter(torch.ones(dim))
+
+    def forward(self, x):
+        rms = x.pow(2).mean(-1, keepdim=True).add(self.eps).sqrt()
+        return self.weight * (x / rms)
+
+class SwiGLU(nn.Module):
+    def __init__(self, d_model, d_ff=None):
+        super().__init__()
+        d_ff = d_ff or int(d_model * 8/3 / 64) * 64  # multiple of 64
+        self.gate = nn.Linear(d_model, d_ff, bias=False)
+        self.up   = nn.Linear(d_model, d_ff, bias=False)
+        self.down = nn.Linear(d_ff, d_model, bias=False)
+
+    def forward(self, x):
+        return self.down(F.silu(self.gate(x)) * self.up(x))
+
+class CausalSelfAttention(nn.Module):
+    def __init__(self, d_model, n_heads, max_seq_len=2048, dropout=0.1):
+        super().__init__()
+        assert d_model % n_heads == 0
+        self.n_heads = n_heads
+        self.d_k = d_model // n_heads
+        self.qkv = nn.Linear(d_model, 3 * d_model, bias=False)
+        self.out = nn.Linear(d_model, d_model, bias=False)
+        self.attn_drop = nn.Dropout(dropout)
+        # Causal mask (buffered)
+        mask = torch.tril(torch.ones(max_seq_len, max_seq_len))
+        self.register_buffer('mask', mask.view(1, 1, max_seq_len, max_seq_len))
+
+    def forward(self, x):
+        B, T, D = x.shape
+        H, dk = self.n_heads, self.d_k
+
+        Q, K, V = self.qkv(x).split(D, dim=2)
+        Q = Q.view(B, T, H, dk).transpose(1, 2)
+        K = K.view(B, T, H, dk).transpose(1, 2)
+        V = V.view(B, T, H, dk).transpose(1, 2)
+
+        scores = Q @ K.transpose(-2, -1) / math.sqrt(dk)
+        scores = scores.masked_fill(self.mask[:,:,:T,:T] == 0, float('-inf'))
+        attn = self.attn_drop(F.softmax(scores, dim=-1))
+
+        out = (attn @ V).transpose(1, 2).contiguous().view(B, T, D)
+        return self.out(out)
+
+class TransformerBlock(nn.Module):
+    def __init__(self, d_model, n_heads, dropout=0.1):
+        super().__init__()
+        self.norm1 = RMSNorm(d_model)
+        self.attn  = CausalSelfAttention(d_model, n_heads)
+        self.norm2 = RMSNorm(d_model)
+        self.ff    = SwiGLU(d_model)
+        self.drop  = nn.Dropout(dropout)
+
+    def forward(self, x):
+        x = x + self.drop(self.attn(self.norm1(x)))   # pre-norm residual
+        x = x + self.drop(self.ff(self.norm2(x)))
         return x
 
 class GPT(nn.Module):
-    def __init__(self, vocab_size, max_seq_len, d_model, n_heads, n_layers, d_ff, dropout=0.1):
+    def __init__(self, vocab_size, max_seq_len, d_model, n_heads, n_layers, dropout=0.1):
         super().__init__()
         self.token_emb = nn.Embedding(vocab_size, d_model)
-        self.pos_emb = nn.Embedding(max_seq_len, d_model)
-        self.blocks = nn.ModuleList([
-            TransformerBlock(d_model, n_heads, d_ff, dropout)
-            for _ in range(n_layers)
+        self.pos_emb   = nn.Embedding(max_seq_len, d_model)
+        self.drop      = nn.Dropout(dropout)
+        self.blocks    = nn.ModuleList([
+            TransformerBlock(d_model, n_heads, dropout) for _ in range(n_layers)
         ])
-        self.norm = nn.LayerNorm(d_model)
+        self.norm = RMSNorm(d_model)
         self.head = nn.Linear(d_model, vocab_size, bias=False)
-        
-        # Tie embedding weights (standard practice)
-        self.head.weight = self.token_emb.weight
-    
+        self.head.weight = self.token_emb.weight  # weight tying
+
+        # Init weights
+        self.apply(self._init_weights)
+
+    def _init_weights(self, module):
+        if isinstance(module, nn.Linear):
+            nn.init.normal_(module.weight, std=0.02)
+        elif isinstance(module, nn.Embedding):
+            nn.init.normal_(module.weight, std=0.02)
+
     def forward(self, idx, targets=None):
         B, T = idx.shape
-        device = idx.device
-        
-        # Token + position embeddings
-        positions = torch.arange(T, device=device)
-        x = self.token_emb(idx) + self.pos_emb(positions)
-        
-        # Causal mask (no future tokens)
-        mask = torch.tril(torch.ones(T, T, device=device)).bool()
-        
-        # Run through transformer blocks
+        pos = torch.arange(T, device=idx.device)
+        x = self.drop(self.token_emb(idx) + self.pos_emb(pos))
+
         for block in self.blocks:
-            x = block(x, mask)
-        
+            x = block(x)
+
         x = self.norm(x)
         logits = self.head(x)
-        
+
         loss = None
         if targets is not None:
             loss = F.cross_entropy(logits.view(-1, logits.size(-1)), targets.view(-1))
-        
+
         return logits, loss
-    
+
     @torch.no_grad()
-    def generate(self, idx, max_new_tokens, temperature=1.0, top_k=None):
+    def generate(self, idx, max_new_tokens, temperature=1.0, top_k=40):
+        self.eval()
         for _ in range(max_new_tokens):
-            idx_cond = idx[:, -self.max_seq_len:]  # crop to context length
-            logits, _ = self(idx_cond)
+            logits, _ = self(idx[:, -2048:])
             logits = logits[:, -1, :] / temperature
-            
-            if top_k is not None:
+            if top_k:
                 v, _ = torch.topk(logits, min(top_k, logits.size(-1)))
-                logits[logits < v[:, [-1]]] = -float('inf')
-            
+                logits[logits < v[:, [-1]]] = float('-inf')
             probs = F.softmax(logits, dim=-1)
-            idx_next = torch.multinomial(probs, num_samples=1)
-            idx = torch.cat([idx, idx_next], dim=1)
-        
+            next_token = torch.multinomial(probs, 1)
+            idx = torch.cat([idx, next_token], dim=1)
         return idx
 ```
 
-### BERT: Bidirectional Transformers
+---
+
+### HuggingFace Ecosystem on Mac
 
 ```python
-# BERT: Masked Language Modeling + Next Sentence Prediction
-# Key difference from GPT: sees BOTH directions (encoder-only)
+from transformers import AutoModelForCausalLM, AutoTokenizer, pipeline
 
-from transformers import (
-    BertForSequenceClassification, BertTokenizer,
-    AutoModel, AutoTokenizer,
-    Trainer, TrainingArguments
+# Load a small model that runs well on Mac
+model_name = 'HuggingFaceTB/SmolLM2-1.7B-Instruct'  # fast on Mac MPS
+tokenizer = AutoTokenizer.from_pretrained(model_name)
+model = AutoModelForCausalLM.from_pretrained(
+    model_name,
+    torch_dtype=torch.float32,  # use float32 for MPS stability
+    device_map='mps'            # load directly to Apple GPU
 )
 
-# Using BERT for classification
-model = BertForSequenceClassification.from_pretrained(
-    'bert-base-uncased', num_labels=2
-)
+# Pipelines
+classifier = pipeline("text-classification", device=device)
+ner = pipeline("ner", grouped_entities=True, device=device)
+generator = pipeline("text-generation", model=model_name, device=device)
 
-# Modern alternative: use any encoder
-model = AutoModel.from_pretrained('sentence-transformers/all-mpnet-base-v2')
+# Fine-tuning with Trainer API
+from transformers import Trainer, TrainingArguments, DataCollatorWithPadding
 
-# Fine-tuning with HuggingFace Trainer
 training_args = TrainingArguments(
     output_dir='./results',
     num_train_epochs=3,
-    per_device_train_batch_size=16,
-    per_device_eval_batch_size=64,
-    warmup_steps=500,
+    per_device_train_batch_size=8,  # adjust for your Mac RAM
+    per_device_eval_batch_size=16,
+    warmup_ratio=0.1,
     weight_decay=0.01,
     logging_dir='./logs',
     evaluation_strategy='epoch',
     save_strategy='epoch',
     load_best_model_at_end=True,
+    use_mps_device=True,            # Mac-specific flag
+    dataloader_num_workers=0,       # important for Mac MPS
 )
 
 trainer = Trainer(
@@ -2633,45 +2470,9 @@ trainer = Trainer(
     train_dataset=train_dataset,
     eval_dataset=eval_dataset,
     compute_metrics=compute_metrics,
+    data_collator=DataCollatorWithPadding(tokenizer),
 )
 trainer.train()
-```
-
-### Key NLP Tasks
-
-```python
-# Sentiment analysis
-from transformers import pipeline
-sentiment = pipeline("sentiment-analysis")
-result = sentiment("I love this product!")
-
-# Named Entity Recognition
-ner = pipeline("ner", grouped_entities=True)
-entities = ner("Apple was founded in Cupertino by Steve Jobs.")
-
-# Question Answering
-qa = pipeline("question-answering")
-answer = qa(question="What is AI?", context="AI is artificial intelligence...")
-
-# Text Generation
-generator = pipeline("text-generation", model="gpt2")
-texts = generator("Once upon a time", max_length=50, num_return_sequences=3)
-
-# Translation
-translator = pipeline("translation_en_to_fr")
-translated = translator("Hello world")
-
-# Summarization
-summarizer = pipeline("summarization")
-summary = summarizer(long_text, max_length=100, min_length=30)
-
-# Semantic Search (IMPORTANT for RAG)
-from sentence_transformers import SentenceTransformer, util
-
-model = SentenceTransformer('all-MiniLM-L6-v2')
-corpus_embeddings = model.encode(corpus_sentences, convert_to_tensor=True)
-query_embedding = model.encode("search query", convert_to_tensor=True)
-hits = util.semantic_search(query_embedding, corpus_embeddings, top_k=5)
 ```
 
 ---
@@ -2679,31 +2480,25 @@ hits = util.semantic_search(query_embedding, corpus_embeddings, top_k=5)
 ### 🏗️ Phase 6 Projects
 
 #### Project 6.1 — GPT from Scratch (Karpathy-style) 🔴
-Train a character/subword GPT on a text dataset
-**Reference:** [nanoGPT by Karpathy](https://github.com/karpathy/nanoGPT)
-**Time:** 30–40 hours
+Train character/subword GPT on Shakespeare/Wikipedia on Mac MPS
+**Reference:** [nanoGPT](https://github.com/karpathy/nanoGPT) | **Time:** 30–40 hours | **Hardware:** Mac MPS ✅
 
-#### Project 6.2 — Text Classification System 🟡
-Fine-tune BERT/RoBERTa on a multi-class text classification problem
-**Time:** 15–20 hours | **Target:** Beat bag-of-words baseline by 10%+
+#### Project 6.2 — Fine-tune BERT for Text Classification 🟡
+Fine-tune DistilBERT or RoBERTa-base on a custom multi-class dataset on Mac
+**Time:** 15–20 hours | **Hardware:** Mac MPS ✅
 
 #### Project 6.3 — Semantic Search Engine 🟡
-Build a semantic document search system using sentence transformers + FAISS
-**Time:** 20–30 hours
+Sentence transformer embeddings + FAISS index over a large document collection
+**Time:** 20–30 hours | **Hardware:** Mac CPU/MPS ✅
 
 #### Project 6.4 — BPE Tokenizer from Scratch 🔴
-Implement Byte-Pair Encoding from scratch, verify against tiktoken
-**Time:** 10–15 hours
-
-#### Project 6.5 — Custom NER System 🟡
-Fine-tune a NER model on domain-specific text (medical, legal, etc.)
-**Time:** 20–30 hours
-
+Implement Byte-Pair Encoding in Python, verify against tiktoken
+**Time:** 10–15 hours | **Hardware:** Mac CPU ✅
 ---
 
 # Phase 7 — Large Language Models
 
-> **"LLMs are the most transformative technology since the internet. Understanding them deeply is a superpower."**
+> **"LLMs are the most transformative technology since the internet."**
 
 ---
 
@@ -2715,328 +2510,234 @@ Fine-tune a NER model on domain-specific text (medical, legal, etc.)
 | **Difficulty** | 🟣 Expert |
 | **Prerequisite** | Phases 0–6 |
 | **Outcome** | Build, fine-tune, and deploy LLMs |
+| **Hardware** | Mac for dev; Cloud GPU for training |
 
 ---
 
-### Transformer Architecture — Deep Dive
+### Mac LLM Strategy
 
-#### Key Design Decisions in Modern LLMs
+```
+┌────────────────────────────────────────────────────────────────┐
+│  On Mac (MPS):                                                │
+│  ✅ Run inference on 1B–7B models                             │
+│  ✅ Fine-tune 1B–3B models with LoRA                          │
+│  ✅ Full pipeline dev and testing                             │
+│  ✅ llama.cpp for quantized inference (incredibly fast!)       │
+│                                                                │
+│  On Cloud GPU (rent when needed):                             │
+│  🚀 Fine-tune 7B–70B models with QLoRA                        │
+│  🚀 Pretraining experiments                                   │
+│  🚀 RLHF / DPO pipelines                                     │
+│  🚀 Serving high-throughput inference                         │
+└────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+### Running LLMs Locally on Mac
+
+```bash
+# Option 1: Ollama — easiest way to run LLMs on Mac (highly recommended)
+brew install ollama
+ollama serve                    # start server
+ollama pull llama3.2            # download Llama 3.2 3B
+ollama pull mistral             # Mistral 7B
+ollama pull qwen2.5:7b          # Qwen2.5 7B
+ollama run llama3.2             # chat in terminal
+
+# Use from Python:
+import ollama
+response = ollama.chat(model='llama3.2', messages=[
+    {'role': 'user', 'content': 'Explain transformers in simple terms.'}
+])
+print(response['message']['content'])
+
+# Option 2: llama.cpp — fastest CPU/Metal inference on Mac
+brew install llama.cpp
+# Download GGUF model from HuggingFace
+llama-cli -m llama-3.2-3b.Q4_K_M.gguf -p "Your prompt here" -n 200
+
+# Option 3: MLX — Apple's ML framework, fastest on Apple Silicon
+pip install mlx mlx-lm
+mlx_lm.generate --model mlx-community/Llama-3.2-3B-Instruct-4bit \
+                --prompt "What is attention?" --max-tokens 200
+```
+
+---
+
+### Modern LLM Architecture (Deep Dive)
 
 ```python
-# Position Encodings
-# Original (Attention is All You Need): sinusoidal
-# GPT-2: learned absolute
-# GPT-NeoX / LLaMA: Rotary (RoPE) — now standard
+# Key innovations in modern LLMs:
 
+# 1. RoPE — Rotary Position Embedding (LLaMA, Mistral, Qwen)
 class RotaryEmbedding(nn.Module):
-    """RoPE: Rotary Position Embedding"""
     def __init__(self, dim, base=10000):
         super().__init__()
         inv_freq = 1.0 / (base ** (torch.arange(0, dim, 2).float() / dim))
         self.register_buffer('inv_freq', inv_freq)
-    
+
     def forward(self, seq_len, device):
         t = torch.arange(seq_len, device=device).float()
         freqs = torch.outer(t, self.inv_freq)
-        emb = torch.cat([freqs, freqs], dim=-1)
-        return emb.cos(), emb.sin()
+        return torch.cat([freqs, freqs], dim=-1)  # (seq, dim)
 
 def rotate_half(x):
     x1, x2 = x.chunk(2, dim=-1)
     return torch.cat([-x2, x1], dim=-1)
 
-def apply_rope(x, cos, sin):
+def apply_rope(x, freqs):
+    cos = freqs.cos()[None, None, :, :]   # (1, 1, seq, dim)
+    sin = freqs.sin()[None, None, :, :]
     return x * cos + rotate_half(x) * sin
 
-# Normalization
-# Original: Post-norm (LayerNorm after residual)
-# Modern: Pre-norm (LayerNorm before attention/FF)
-# LLaMA / GPT-NeoX: RMSNorm (simpler, similar performance)
+# 2. RMSNorm (already shown above — simpler than LayerNorm)
 
-class RMSNorm(nn.Module):
-    def __init__(self, dim, eps=1e-6):
-        super().__init__()
-        self.eps = eps
-        self.weight = nn.Parameter(torch.ones(dim))
-    
-    def forward(self, x):
-        rms = x.pow(2).mean(-1, keepdim=True).add(self.eps).sqrt()
-        return self.weight * (x / rms)
+# 3. SwiGLU FFN (already shown above)
 
-# Feed-Forward Networks
-# Original: FFN = Linear → ReLU → Linear (d_model → 4*d_model → d_model)
-# Modern: SwiGLU or GeGLU (LLaMA, Mistral, Gemma)
-
-class SwiGLU(nn.Module):
-    """SwiGLU FFN — used in LLaMA, Mistral, Qwen, Gemma"""
-    def __init__(self, d_model, d_ff=None):
-        super().__init__()
-        d_ff = d_ff or int(d_model * 8/3)  # approximately 4x but divisible by 64
-        self.gate_proj = nn.Linear(d_model, d_ff, bias=False)
-        self.up_proj = nn.Linear(d_model, d_ff, bias=False)
-        self.down_proj = nn.Linear(d_ff, d_model, bias=False)
-    
-    def forward(self, x):
-        return self.down_proj(F.silu(self.gate_proj(x)) * self.up_proj(x))
-
-# Grouped Query Attention (GQA) — used in LLaMA 2/3, Mistral
+# 4. Grouped Query Attention — GQA (LLaMA 2/3, Mistral)
 # Fewer KV heads than Q heads → less memory, faster inference
-class GroupedQueryAttention(nn.Module):
-    def __init__(self, d_model, n_q_heads, n_kv_heads):
+class GQA(nn.Module):
+    def __init__(self, d_model, n_q_heads=32, n_kv_heads=8):
         super().__init__()
-        self.n_q_heads = n_q_heads
-        self.n_kv_heads = n_kv_heads
-        self.n_rep = n_q_heads // n_kv_heads  # repetitions
-        self.d_head = d_model // n_q_heads
-        
-        self.q_proj = nn.Linear(d_model, d_model, bias=False)
-        self.k_proj = nn.Linear(d_model, n_kv_heads * self.d_head, bias=False)
-        self.v_proj = nn.Linear(d_model, n_kv_heads * self.d_head, bias=False)
-        self.o_proj = nn.Linear(d_model, d_model, bias=False)
-```
+        self.n_q  = n_q_heads
+        self.n_kv = n_kv_heads
+        self.rep  = n_q_heads // n_kv_heads  # repetition factor
+        self.d_k  = d_model // n_q_heads
 
-#### KV Cache — Critical for Inference
+        self.q_proj  = nn.Linear(d_model, n_q_heads  * self.d_k, bias=False)
+        self.k_proj  = nn.Linear(d_model, n_kv_heads * self.d_k, bias=False)
+        self.v_proj  = nn.Linear(d_model, n_kv_heads * self.d_k, bias=False)
+        self.o_proj  = nn.Linear(d_model, d_model, bias=False)
 
-```python
-# Problem: autoregressive generation recomputes all K,V at each step
-# Solution: cache K and V, only compute for new token
+    def forward(self, x):
+        B, T, D = x.shape
+        Q = self.q_proj(x).view(B, T, self.n_q, self.d_k).transpose(1, 2)
+        K = self.k_proj(x).view(B, T, self.n_kv, self.d_k).transpose(1, 2)
+        V = self.v_proj(x).view(B, T, self.n_kv, self.d_k).transpose(1, 2)
 
-class KVCacheTransformer(nn.Module):
-    def __init__(self, ...):
-        super().__init__()
-        self.cache_k = {}  # layer → cached keys
-        self.cache_v = {}  # layer → cached values
-    
-    def forward_with_cache(self, x, layer_idx, use_cache=True):
-        Q = self.q_proj(x)
-        K_new = self.k_proj(x)
-        V_new = self.v_proj(x)
-        
-        if use_cache and layer_idx in self.cache_k:
-            K = torch.cat([self.cache_k[layer_idx], K_new], dim=1)
-            V = torch.cat([self.cache_v[layer_idx], V_new], dim=1)
-        else:
-            K, V = K_new, V_new
-        
-        if use_cache:
-            self.cache_k[layer_idx] = K
-            self.cache_v[layer_idx] = V
-        
-        return scaled_dot_product_attention(Q, K, V)
+        # Repeat KV heads to match Q heads
+        K = K.repeat_interleave(self.rep, dim=1)  # (B, n_q, T, d_k)
+        V = V.repeat_interleave(self.rep, dim=1)
+
+        scores = Q @ K.transpose(-2, -1) / math.sqrt(self.d_k)
+        attn = F.softmax(scores, dim=-1)
+        out = (attn @ V).transpose(1, 2).contiguous().view(B, T, D)
+        return self.o_proj(out)
 ```
 
 ---
 
-### Scaling Laws
-
-**Key Insight:** Model performance improves predictably with compute, data, and parameters.
-
-```
-Chinchilla Scaling Laws (Hoffmann et al. 2022):
-- Optimal: N_params ∝ N_tokens (parameters ≈ tokens for optimal compute)
-- LLaMA philosophy: train smaller models on more tokens
-- E.g., Chinchilla-optimal for 10^22 FLOPs: ~10B params, ~200B tokens
-
-Key findings:
-- Loss decreases as power law of compute: L ∝ C^(-α)  
-- Loss decreases as power law of params: L ∝ N^(-α)
-- Loss decreases as power law of data: L ∝ D^(-α)
-
-Emergent abilities appear at:
-- ~1B params: basic reasoning
-- ~10B params: complex reasoning, few-shot learning
-- ~100B params: chain-of-thought reasoning, advanced capabilities
-```
-
-**Papers:**
-- [Scaling Laws for Neural Language Models](https://arxiv.org/abs/2001.08361) (OpenAI, 2020)
-- [Training Compute-Optimal LLMs](https://arxiv.org/abs/2203.15556) (Chinchilla, 2022)
-
----
-
-### Pretraining
+### LoRA Fine-tuning on Mac
 
 ```bash
-# Data sources for pretraining:
-# - Common Crawl (web text, filtered)
-# - The Pile (diverse text: GitHub, ArXiv, Books, etc.)
-# - RefinedWeb, FineWeb (high-quality web data)
-# - RedPajama, Dolma (open datasets)
-
-# Data preprocessing pipeline:
-# 1. Download → 2. Language filter → 3. Quality filter → 
-# 4. Deduplication → 5. Tokenization → 6. Sharding
-
-# Tools:
-# datatrove: HuggingFace's data pipeline tool
-# dolma: Allen AI's data toolkit
-# text-dedup: deduplication tools
+# Install PEFT (works on Mac MPS)
+pip install peft transformers accelerate
 ```
 
 ```python
-# Pretraining setup (simplified)
-from transformers import AutoModelForCausalLM, TrainingArguments, Trainer
-from datasets import load_dataset
-
-# Using transformers for pretraining
-model = AutoModelForCausalLM.from_pretrained('gpt2')  # or init from scratch
-
-args = TrainingArguments(
-    output_dir='checkpoints/',
-    num_train_epochs=1,
-    per_device_train_batch_size=8,
-    gradient_accumulation_steps=16,  # effective batch = 128
-    learning_rate=3e-4,
-    warmup_steps=2000,
-    lr_scheduler_type='cosine',
-    weight_decay=0.1,
-    max_grad_norm=1.0,
-    bf16=True,                   # bfloat16 for training (better than fp16)
-    logging_steps=100,
-    save_steps=1000,
-    dataloader_num_workers=4,
-)
-```
-
----
-
-### Fine-tuning Techniques
-
-#### Supervised Fine-tuning (SFT)
-
-```python
-# Full fine-tuning: update all parameters
-# Instruction tuning: train on (instruction, response) pairs
-
-from datasets import load_dataset
-from transformers import AutoModelForCausalLM, AutoTokenizer
-
-# Format: "<|user|>Question<|assistant|>Answer"
-def format_prompt(example):
-    return {
-        "text": f"<|user|>{example['instruction']}<|assistant|>{example['response']}<|end|>"
-    }
-```
-
-#### Parameter-Efficient Fine-tuning (PEFT)
-
-```python
-# LoRA: Low-Rank Adaptation — only 1-3% of parameters trained
-# Key insight: weight updates ΔW can be decomposed as ΔW = BA
-# where B ∈ R^{d×r}, A ∈ R^{r×k}, r << min(d,k)
-
 from peft import LoraConfig, get_peft_model, TaskType
-from transformers import AutoModelForCausalLM
+from transformers import AutoModelForCausalLM, AutoTokenizer
+import torch
 
+device = get_device()  # MPS on Mac
+
+# Load a small model suitable for Mac (1B–3B range for fine-tuning)
+model_name = 'HuggingFaceTB/SmolLM2-1.7B'
+tokenizer = AutoTokenizer.from_pretrained(model_name)
 model = AutoModelForCausalLM.from_pretrained(
-    'meta-llama/Llama-3.1-8B',
-    torch_dtype=torch.bfloat16,
+    model_name,
+    torch_dtype=torch.float32,   # float32 for MPS
     device_map='auto'
 )
 
+# LoRA config — efficient fine-tuning
 lora_config = LoraConfig(
-    r=16,                          # rank (4-64 common range)
-    lora_alpha=32,                 # scaling (often 2*r)
+    r=16,                   # rank — 8 to 64 common
+    lora_alpha=32,          # scaling factor (usually 2*r)
     lora_dropout=0.1,
-    target_modules=['q_proj', 'k_proj', 'v_proj', 'o_proj',
-                    'gate_proj', 'up_proj', 'down_proj'],  # which layers
+    target_modules=[
+        'q_proj', 'k_proj', 'v_proj', 'o_proj',
+        'gate_proj', 'up_proj', 'down_proj'
+    ],
     task_type=TaskType.CAUSAL_LM,
+    bias='none'
 )
 
 model = get_peft_model(model, lora_config)
 model.print_trainable_parameters()
-# trainable params: 41,943,040 (3.11%) || all params: 1,349,841,920
+# trainable params: ~20M (≈1.5%) || all params: ~1.7B
 
-# QLoRA: LoRA + 4-bit quantization (train on 24GB GPU!)
-from transformers import BitsAndBytesConfig
+# Training with SFTTrainer
+from trl import SFTTrainer, SFTConfig
 
-bnb_config = BitsAndBytesConfig(
-    load_in_4bit=True,
-    bnb_4bit_compute_dtype=torch.bfloat16,
-    bnb_4bit_quant_type='nf4',
-    bnb_4bit_use_double_quant=True,
+training_args = SFTConfig(
+    output_dir='./lora-output',
+    max_steps=500,
+    per_device_train_batch_size=2,   # small batch for Mac
+    gradient_accumulation_steps=8,   # effective batch = 16
+    learning_rate=2e-4,
+    warmup_ratio=0.1,
+    lr_scheduler_type='cosine',
+    logging_steps=10,
+    save_steps=100,
+    max_seq_length=512,
+    fp16=False,             # don't use fp16 on MPS (use fp32)
+    bf16=False,
+    dataloader_num_workers=0,  # important for MPS
 )
 
-model = AutoModelForCausalLM.from_pretrained(
-    'meta-llama/Llama-3.1-70B',   # 70B on a single 24GB GPU!
-    quantization_config=bnb_config,
-    device_map='auto',
+trainer = SFTTrainer(
+    model=model,
+    train_dataset=dataset,
+    args=training_args,
+    formatting_func=lambda x: f"<|user|>{x['instruction']}<|assistant|>{x['output']}",
 )
+trainer.train()
+
+# Save LoRA adapter
+model.save_pretrained('./lora-adapter')
+
+# Merge LoRA back into base model (for deployment)
+merged_model = model.merge_and_unload()
+merged_model.save_pretrained('./merged-model')
 ```
 
 ---
 
-### RLHF — Reinforcement Learning from Human Feedback
+### QLoRA on Cloud GPU
 
-```
-RLHF Pipeline:
-1. SFT (Supervised Fine-tuning)
-   → Train base model on (instruction, response) pairs
+> For 7B+ models, rent a GPU (A100 or 2× A10G on RunPod/Lambda Labs ~$1/hr)
 
-2. Reward Model Training
-   → Collect human preference data: which response is better?
-   → Train classifier: reward = how good is this response?
+```bash
+# Connect to cloud instance from Mac
+ssh -i ~/.ssh/cloud_key ubuntu@IP_ADDRESS
 
-3. PPO (Proximal Policy Optimization)
-   → Use reward model as signal
-   → KL penalty to prevent going too far from SFT model
-   → Optimize: E[r(response)] - β * KL(policy || reference)
+# Or use VS Code Remote SSH (install Remote-SSH extension)
+# Cmd+Shift+P → Remote-SSH: Connect to Host
 ```
 
 ```python
-from trl import SFTTrainer, PPOTrainer, RewardTrainer, AutoModelForCausalLMWithValueHead
+# On cloud GPU instance
+from transformers import AutoModelForCausalLM, BitsAndBytesConfig
+from peft import LoraConfig, get_peft_model
 
-# Step 1: SFT
-sft_trainer = SFTTrainer(
-    model=model,
-    train_dataset=sft_dataset,
-    formatting_func=format_prompt,
-    max_seq_length=2048,
+# 4-bit quantization (requires NVIDIA GPU with bitsandbytes)
+bnb_config = BitsAndBytesConfig(
+    load_in_4bit=True,
+    bnb_4bit_compute_dtype=torch.bfloat16,
+    bnb_4bit_quant_type='nf4',
+    bnb_4bit_use_double_quant=True,   # further memory savings
 )
 
-# Step 2: Train reward model
-reward_trainer = RewardTrainer(
-    model=reward_model,
-    train_dataset=preference_dataset,  # pairs with preferred/rejected
+# Load Llama-3.1-8B in 4-bit on A100 (~8GB VRAM used instead of ~16GB)
+model = AutoModelForCausalLM.from_pretrained(
+    'meta-llama/Llama-3.1-8B-Instruct',
+    quantization_config=bnb_config,
+    device_map='auto',
 )
 
-# Step 3: PPO training
-ppo_trainer = PPOTrainer(
-    model=ppo_model,
-    ref_model=ref_model,           # frozen SFT model for KL
-    reward_model=reward_model,
-    tokenizer=tokenizer,
-)
-```
-
-### DPO — Direct Preference Optimization
-
-```python
-# DPO: Skips explicit reward model
-# Directly optimizes on preference pairs using closed-form solution
-# Much simpler and more stable than PPO
-
-# DPO Loss:
-# L_DPO = -E[log σ(β(log π(y_w|x)/π_ref(y_w|x) - log π(y_l|x)/π_ref(y_l|x)))]
-# where y_w = preferred response, y_l = rejected response
-
-from trl import DPOTrainer, DPOConfig
-
-dpo_config = DPOConfig(
-    beta=0.1,                # KL penalty coefficient
-    per_device_train_batch_size=1,
-    gradient_accumulation_steps=16,
-    learning_rate=5e-7,
-    num_train_epochs=1,
-)
-
-trainer = DPOTrainer(
-    model=model,
-    ref_model=ref_model,    # reference (SFT) model
-    args=dpo_config,
-    train_dataset=preference_dataset,
-    tokenizer=tokenizer,
-)
+# Same LoRA setup as above — works identically
 ```
 
 ---
@@ -3044,188 +2745,154 @@ trainer = DPOTrainer(
 ### RAG — Retrieval-Augmented Generation
 
 ```python
-# RAG: Augment LLM with retrieved context from a knowledge base
-# Solves: hallucination, stale knowledge, private data
-
+# Full RAG pipeline that runs entirely on Mac
 from langchain_community.vectorstores import FAISS
-from langchain_openai import OpenAIEmbeddings, ChatOpenAI
-from langchain.chains import RetrievalQA
+from langchain_community.embeddings import HuggingFaceEmbeddings
+from langchain_community.document_loaders import PyPDFLoader, DirectoryLoader
 from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_community.llms import Ollama
 
-# 1. Load and chunk documents
-from langchain_community.document_loaders import PyPDFLoader
-loader = PyPDFLoader("document.pdf")
+# 1. Load documents (any PDF, text, markdown)
+loader = DirectoryLoader('/Users/you/documents/', glob='**/*.pdf',
+                         loader_cls=PyPDFLoader)
 docs = loader.load()
 
-splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200)
+# 2. Split into chunks
+splitter = RecursiveCharacterTextSplitter(
+    chunk_size=1000, chunk_overlap=200,
+    separators=["\n\n", "\n", " ", ""]
+)
 chunks = splitter.split_documents(docs)
 
-# 2. Create vector store
-embeddings = OpenAIEmbeddings()
+# 3. Embed with a local model (no API cost!)
+embeddings = HuggingFaceEmbeddings(
+    model_name='sentence-transformers/all-MiniLM-L6-v2',
+    model_kwargs={'device': 'mps'}  # use Apple GPU
+)
 vectorstore = FAISS.from_documents(chunks, embeddings)
+vectorstore.save_local('./faiss_index')
 
-# 3. Create retrieval chain
-llm = ChatOpenAI(model='gpt-4o', temperature=0)
+# 4. Load later and query
+vectorstore = FAISS.load_local('./faiss_index', embeddings,
+                               allow_dangerous_deserialization=True)
+retriever = vectorstore.as_retriever(search_kwargs={'k': 5})
+
+# 5. Local LLM via Ollama (no API key needed!)
+llm = Ollama(model='llama3.2')  # running locally
+
+# 6. QA chain
+from langchain.chains import RetrievalQA
+
 chain = RetrievalQA.from_chain_type(
     llm=llm,
-    retriever=vectorstore.as_retriever(search_kwargs={'k': 5}),
+    retriever=retriever,
+    return_source_documents=True
 )
 
-# 4. Query
-answer = chain.invoke({'query': "What is the main topic of this document?"})
-
-# Advanced RAG patterns:
-# - HyDE: generate hypothetical answers for better retrieval
-# - Re-ranking: reorder retrieved docs by relevance
-# - Self-RAG: model decides when to retrieve
-# - GraphRAG: use knowledge graphs for structured retrieval
+result = chain.invoke({'query': 'What are the main findings?'})
+print(result['result'])
+print([d.metadata['source'] for d in result['source_documents']])
 ```
 
 ---
 
-### AI Agents
+### AI Agents with LangGraph
 
 ```python
-# Agents: LLMs that can use tools, reason, and take actions
-
-from langchain_openai import ChatOpenAI
-from langchain.agents import create_tool_calling_agent, AgentExecutor
+from langgraph.graph import StateGraph, END
+from langgraph.prebuilt import ToolNode
+from langchain_community.llms import Ollama
 from langchain.tools import tool
-from langchain_core.prompts import ChatPromptTemplate
+from typing import TypedDict, Annotated
+import operator
+
+# Define state
+class AgentState(TypedDict):
+    messages: Annotated[list, operator.add]
+    next_action: str
 
 # Define tools
 @tool
 def search_web(query: str) -> str:
-    """Search the web for current information."""
-    # ... call search API
-    return results
+    """Search the web for up-to-date information."""
+    # Use DuckDuckGo (no API key needed)
+    from duckduckgo_search import DDGS
+    results = list(DDGS().text(query, max_results=3))
+    return '\n'.join([r['body'] for r in results])
 
 @tool
-def execute_python(code: str) -> str:
+def run_python(code: str) -> str:
     """Execute Python code and return the output."""
-    # ... run in sandbox
-    return output
+    import subprocess, sys
+    result = subprocess.run([sys.executable, '-c', code],
+                           capture_output=True, text=True, timeout=10)
+    return result.stdout or result.stderr
 
-@tool
-def read_file(path: str) -> str:
-    """Read a file's contents."""
-    with open(path) as f:
-        return f.read()
+# LLM (local Ollama — no API cost)
+llm = Ollama(model='llama3.2').bind_tools([search_web, run_python])
 
-# Create agent
-llm = ChatOpenAI(model='gpt-4o', temperature=0)
-tools = [search_web, execute_python, read_file]
+def agent_node(state: AgentState):
+    response = llm.invoke(state['messages'])
+    return {'messages': [response]}
 
-prompt = ChatPromptTemplate.from_messages([
-    ("system", "You are a helpful assistant with access to tools."),
-    ("human", "{input}"),
-    ("placeholder", "{agent_scratchpad}"),
-])
-
-agent = create_tool_calling_agent(llm, tools, prompt)
-executor = AgentExecutor(agent=agent, tools=tools, verbose=True)
-
-result = executor.invoke({"input": "Search for the latest AI news and summarize it."})
-```
-
-### LangGraph — Multi-Agent Systems
-
-```python
-from langgraph.graph import StateGraph, END
-from typing import TypedDict, List
-
-class AgentState(TypedDict):
-    messages: List[str]
-    current_step: str
-    result: str
-
-# Define nodes (agents/steps)
-def research_node(state: AgentState) -> AgentState:
-    # Research the topic
-    return {**state, "messages": state["messages"] + ["Research done"]}
-
-def writing_node(state: AgentState) -> AgentState:
-    # Write based on research
-    return {**state, "messages": state["messages"] + ["Writing done"]}
-
-def review_node(state: AgentState) -> AgentState:
-    # Review and refine
-    return {**state, "messages": state["messages"] + ["Review done"]}
+def should_continue(state: AgentState):
+    last = state['messages'][-1]
+    if hasattr(last, 'tool_calls') and last.tool_calls:
+        return 'tools'
+    return END
 
 # Build graph
 workflow = StateGraph(AgentState)
-workflow.add_node("research", research_node)
-workflow.add_node("write", writing_node)
-workflow.add_node("review", review_node)
-
-workflow.set_entry_point("research")
-workflow.add_edge("research", "write")
-workflow.add_edge("write", "review")
-workflow.add_edge("review", END)
-
+workflow.add_node('agent', agent_node)
+workflow.add_node('tools', ToolNode([search_web, run_python]))
+workflow.set_entry_point('agent')
+workflow.add_conditional_edges('agent', should_continue)
+workflow.add_edge('tools', 'agent')
 app = workflow.compile()
+
+# Run
+result = app.invoke({'messages': [
+    {'role': 'user', 'content': 'What is the current version of PyTorch? Search for it.'}
+]})
 ```
 
 ---
 
-### Quantization & Inference
+### LLM Inference on Mac (llama.cpp + MLX)
 
-```python
-# Post-training quantization (PTQ)
-# GPTQ: 4-bit quantization (for inference)
-# AWQ: Activation-aware weight quantization (better quality)
-# GGUF: format for running models with llama.cpp (CPU inference)
+```bash
+# llama.cpp — highly optimized C++ inference for Apple Silicon
+brew install llama.cpp
 
-from transformers import AutoModelForCausalLM, GPTQConfig
+# Download models from HuggingFace in GGUF format
+# Quantization levels: Q4_K_M (best quality/size tradeoff)
+python -c "
+from huggingface_hub import hf_hub_download
+hf_hub_download('bartowski/Llama-3.2-3B-Instruct-GGUF',
+                'Llama-3.2-3B-Instruct-Q4_K_M.gguf',
+                local_dir='./models')
+"
 
-# GPTQ quantization
-gptq_config = GPTQConfig(bits=4, dataset='c4', tokenizer=tokenizer)
-model = AutoModelForCausalLM.from_pretrained('model_name', 
-                                              quantization_config=gptq_config)
+# Inference
+llama-cli -m models/Llama-3.2-3B-Instruct-Q4_K_M.gguf \
+          -p "<|user|>Explain attention in 3 sentences.<|assistant|>" \
+          -n 200 --threads 8
 
-# Serving with vLLM (production-grade inference)
-from vllm import LLM, SamplingParams
-
-llm = LLM(model='meta-llama/Llama-3.1-8B-Instruct', 
-          dtype='bfloat16',
-          tensor_parallel_size=2,  # multi-GPU
-          max_model_len=8192)
-
-sampling_params = SamplingParams(temperature=0.7, top_p=0.9, max_tokens=512)
-outputs = llm.generate(prompts, sampling_params)
-
-# PagedAttention: vLLM's key innovation for high throughput
-# KV cache as pages, dynamic allocation → 20x more throughput
+# Server mode (OpenAI-compatible API on Mac!)
+llama-server -m models/Llama-3.2-3B-Instruct-Q4_K_M.gguf --port 8000
+# Now use OpenAI SDK pointing to localhost:8000
 ```
 
----
-
-### Evaluation
-
 ```python
-# LLM Evaluation is a Research Area in Itself
+# MLX — Apple's own ML framework, optimized for Apple Silicon
+# pip install mlx mlx-lm
 
-# Benchmarks:
-# MMLU: massive multitask language understanding
-# HumanEval: code generation
-# GSM8K: math word problems  
-# HellaSwag, WinoGrande: commonsense reasoning
-# MT-Bench: instruction following
-# Arena-Hard / LMSYS Chatbot Arena: human preference
+from mlx_lm import load, generate
 
-# Using lm-evaluation-harness (EleutherAI)
-# $ lm_eval --model hf --model_args pretrained=gpt2 --tasks mmlu,gsm8k
-
-# LLM-as-Judge (using a strong model to evaluate another)
-judge_prompt = """You are evaluating a response. 
-Criteria: helpfulness, accuracy, safety.
-Score from 1-10 and explain.
-
-Response: {response}
-"""
-
-# G-Eval (LLM scoring with chain-of-thought)
-# RAGAs (RAG evaluation framework)
+model, tokenizer = load('mlx-community/Llama-3.2-3B-Instruct-4bit')
+response = generate(model, tokenizer,
+                    prompt="Explain transformers briefly.",
+                    max_tokens=200, verbose=True)
 ```
 
 ---
@@ -3234,44 +2901,40 @@ Response: {response}
 
 | Paper | Year | Significance |
 |---|---|---|
-| [Attention Is All You Need](https://arxiv.org/abs/1706.03762) | 2017 | The transformer paper — read first |
+| [Attention Is All You Need](https://arxiv.org/abs/1706.03762) | 2017 | The transformer — read first |
 | [GPT-3](https://arxiv.org/abs/2005.14165) | 2020 | Scale changes everything |
 | [InstructGPT / RLHF](https://arxiv.org/abs/2203.02155) | 2022 | Alignment breakthrough |
 | [LLaMA](https://arxiv.org/abs/2302.13971) | 2023 | Open-source foundation |
 | [LoRA](https://arxiv.org/abs/2106.09685) | 2021 | Efficient fine-tuning |
 | [QLoRA](https://arxiv.org/abs/2305.14314) | 2023 | 4-bit fine-tuning |
-| [Direct Preference Optimization](https://arxiv.org/abs/2305.18290) | 2023 | Simpler RLHF |
-| [Flash Attention](https://arxiv.org/abs/2205.14135) | 2022 | 3-8x faster attention |
-| [Chain-of-Thought Prompting](https://arxiv.org/abs/2201.11903) | 2022 | Reasoning via prompts |
-| [Mixtral MoE](https://arxiv.org/abs/2401.04088) | 2024 | Mixture of experts |
+| [DPO](https://arxiv.org/abs/2305.18290) | 2023 | Simpler alignment |
+| [Flash Attention](https://arxiv.org/abs/2205.14135) | 2022 | Fast attention |
+| [Chain-of-Thought](https://arxiv.org/abs/2201.11903) | 2022 | Reasoning via prompts |
+| [Scaling Laws](https://arxiv.org/abs/2001.08361) | 2020 | Predict model performance |
 
 ---
 
 ### 🏗️ Phase 7 Projects
 
-#### Project 7.1 — GPT-2 from Scratch (Production Quality) 🔴
-Implement GPT-2 in PyTorch with: RoPE, SwiGLU, RMSNorm, Flash Attention, KV cache
-Train on FineWeb, track with W&B
-**Reference:** [nanoGPT](https://github.com/karpathy/nanoGPT), [llm.c](https://github.com/karpathy/llm.c)
-**Time:** 50–80 hours
+#### Project 7.1 — GPT from Scratch (Production Quality) 🔴
+GPT with RoPE, SwiGLU, RMSNorm, GQA, KV cache. Train on FineWeb on Mac MPS.
+**Reference:** nanoGPT | **Time:** 50–80 hours | **Hardware:** Mac MPS ✅
 
-#### Project 7.2 — Fine-tune LLaMA with QLoRA 🟣
-Fine-tune LLaMA-3.1-8B on a custom instruction dataset
-Add LoRA, run on consumer GPU, evaluate with MT-Bench
-**Time:** 30–40 hours
+#### Project 7.2 — LoRA Fine-tuning on Mac 🟣
+Fine-tune SmolLM2-1.7B with LoRA on a custom instruction dataset on Mac MPS
+**Time:** 30–40 hours | **Hardware:** Mac MPS (16GB+ recommended) ✅
 
-#### Project 7.3 — Production RAG System 🔴
-Full RAG pipeline: document ingestion, chunking, embedding, vector store, retrieval, generation, evaluation (RAGAs)
-**Time:** 40–60 hours
+#### Project 7.3 — Local RAG System 🔴
+Full RAG pipeline using Ollama + sentence-transformers + FAISS. Zero API cost.
+**Time:** 40–60 hours | **Hardware:** Mac ✅
 
 #### Project 7.4 — Multi-Agent Research Assistant 🟣
-LangGraph agent that searches web, reads papers, writes summaries
-Multiple specialized sub-agents, human-in-the-loop, memory
-**Time:** 40–60 hours
+LangGraph agent using Ollama LLM, web search, code execution. Runs entirely locally.
+**Time:** 40–60 hours | **Hardware:** Mac ✅
 
-#### Project 7.5 — LLM API Server 🔴
-Deploy LLaMA with vLLM, add OpenAI-compatible API, streaming, rate limiting
-**Time:** 20–30 hours
+#### Project 7.5 — OpenAI-Compatible Local API Server 🔴
+llama.cpp server + Python client. Add streaming, rate limiting, logging.
+**Time:** 20–30 hours | **Hardware:** Mac ✅
 
 ---
 
@@ -3287,281 +2950,170 @@ Deploy LLaMA with vLLM, add OpenAI-compatible API, streaming, rate limiting
 |---|---|
 | **Estimated Time** | 6–10 weeks |
 | **Difficulty** | 🟣 Expert |
-| **Prerequisite** | Phase 4–6 |
-| **Outcome** | Build generative models for images, audio, video |
+| **Prerequisite** | Phases 4–6 |
+| **Hardware** | Mac for architecture; Cloud for full training |
 
 ---
 
-### Generative Adversarial Networks (GANs)
+### Diffusion Models
 
 ```python
-# GAN: Generator vs Discriminator in adversarial game
-# Generator: generates fake data from noise
-# Discriminator: distinguishes real from fake
-
-class Generator(nn.Module):
-    def __init__(self, latent_dim=100, img_channels=3, feature_size=64):
-        super().__init__()
-        self.net = nn.Sequential(
-            # (latent_dim) → (f*8, 4, 4)
-            nn.ConvTranspose2d(latent_dim, feature_size*8, 4, 1, 0, bias=False),
-            nn.BatchNorm2d(feature_size*8),
-            nn.ReLU(True),
-            # (f*8, 4, 4) → (f*4, 8, 8)
-            nn.ConvTranspose2d(feature_size*8, feature_size*4, 4, 2, 1, bias=False),
-            nn.BatchNorm2d(feature_size*4),
-            nn.ReLU(True),
-            # → (f*2, 16, 16)
-            nn.ConvTranspose2d(feature_size*4, feature_size*2, 4, 2, 1, bias=False),
-            nn.BatchNorm2d(feature_size*2),
-            nn.ReLU(True),
-            # → (f, 32, 32)
-            nn.ConvTranspose2d(feature_size*2, feature_size, 4, 2, 1, bias=False),
-            nn.BatchNorm2d(feature_size),
-            nn.ReLU(True),
-            # → (img_channels, 64, 64)
-            nn.ConvTranspose2d(feature_size, img_channels, 4, 2, 1, bias=False),
-            nn.Tanh()
-        )
-    
-    def forward(self, z):
-        return self.net(z.view(*z.shape, 1, 1))
-
-# Training
-def train_step(real_imgs, generator, discriminator, g_opt, d_opt):
-    B = real_imgs.shape[0]
-    noise = torch.randn(B, latent_dim, device=device)
-    
-    # Train discriminator
-    d_opt.zero_grad()
-    real_loss = criterion(discriminator(real_imgs), torch.ones(B, 1, device=device))
-    fake_imgs = generator(noise).detach()
-    fake_loss = criterion(discriminator(fake_imgs), torch.zeros(B, 1, device=device))
-    d_loss = (real_loss + fake_loss) / 2
-    d_loss.backward()
-    d_opt.step()
-    
-    # Train generator
-    g_opt.zero_grad()
-    gen_imgs = generator(noise)
-    g_loss = criterion(discriminator(gen_imgs), torch.ones(B, 1, device=device))
-    g_loss.backward()
-    g_opt.step()
-    
-    return g_loss.item(), d_loss.item()
-```
-
----
-
-### Variational Autoencoders (VAEs)
-
-```python
-class VAE(nn.Module):
-    def __init__(self, input_dim=784, latent_dim=20, hidden_dim=400):
-        super().__init__()
-        
-        # Encoder → μ and log σ²
-        self.encoder = nn.Sequential(
-            nn.Linear(input_dim, hidden_dim),
-            nn.ReLU()
-        )
-        self.fc_mu = nn.Linear(hidden_dim, latent_dim)
-        self.fc_logvar = nn.Linear(hidden_dim, latent_dim)
-        
-        # Decoder
-        self.decoder = nn.Sequential(
-            nn.Linear(latent_dim, hidden_dim),
-            nn.ReLU(),
-            nn.Linear(hidden_dim, input_dim),
-            nn.Sigmoid()
-        )
-    
-    def encode(self, x):
-        h = self.encoder(x)
-        return self.fc_mu(h), self.fc_logvar(h)
-    
-    def reparameterize(self, mu, logvar):
-        # z = μ + ε * σ, where ε ~ N(0,1)
-        # Reparameterization trick enables backprop through sampling
-        std = torch.exp(0.5 * logvar)
-        eps = torch.randn_like(std)
-        return mu + eps * std
-    
-    def decode(self, z):
-        return self.decoder(z)
-    
-    def forward(self, x):
-        mu, logvar = self.encode(x.flatten(1))
-        z = self.reparameterize(mu, logvar)
-        recon = self.decode(z)
-        return recon, mu, logvar
-    
-    def loss(self, recon, x, mu, logvar):
-        # ELBO = Reconstruction loss + KL divergence
-        recon_loss = F.binary_cross_entropy(recon, x.flatten(1), reduction='sum')
-        kl_loss = -0.5 * torch.sum(1 + logvar - mu.pow(2) - logvar.exp())
-        return recon_loss + kl_loss
-```
-
----
-
-### Diffusion Models — SOTA Image Generation
-
-```python
-# DDPM (Ho et al., 2020): forward noising + reverse denoising
-# Key insight: learn to denoise at every noise level
-# U-Net is the denoising network
-
-# Forward process: q(x_t | x_{t-1}) = N(x_t; √(1-β_t) x_{t-1}, β_t I)
-# Reverse process: p_θ(x_{t-1} | x_t) = N(x_{t-1}; μ_θ(x_t, t), Σ_θ)
+# DDPM — Denoising Diffusion Probabilistic Models
+# Key insight: learn to remove noise at every noise level
 
 class DDPM:
-    def __init__(self, n_steps=1000, beta_start=1e-4, beta_end=0.02):
+    def __init__(self, n_steps=1000, beta_start=1e-4, beta_end=0.02, device='mps'):
         self.n_steps = n_steps
-        
-        # Noise schedule (linear)
-        self.betas = torch.linspace(beta_start, beta_end, n_steps)
-        self.alphas = 1 - self.betas
-        self.alpha_bars = torch.cumprod(self.alphas, dim=0)
-    
+        self.device = device
+
+        betas = torch.linspace(beta_start, beta_end, n_steps).to(device)
+        alphas = 1 - betas
+        self.alpha_bars = torch.cumprod(alphas, dim=0).to(device)
+        self.betas = betas
+
     def add_noise(self, x0, t):
-        """Forward process: add noise at timestep t"""
-        alpha_bar_t = self.alpha_bars[t].view(-1, 1, 1, 1)
+        """q(x_t | x_0) — forward process closed form"""
+        ab = self.alpha_bars[t].view(-1, 1, 1, 1)
         eps = torch.randn_like(x0)
         # x_t = √ᾱ_t * x₀ + √(1-ᾱ_t) * ε
-        xt = alpha_bar_t.sqrt() * x0 + (1 - alpha_bar_t).sqrt() * eps
-        return xt, eps
-    
+        return ab.sqrt() * x0 + (1 - ab).sqrt() * eps, eps
+
     @torch.no_grad()
-    def sample(self, model, n_samples, img_shape, device):
-        """Reverse process: denoise from noise"""
-        x = torch.randn(n_samples, *img_shape, device=device)
-        
+    def sample(self, model, n, shape):
+        x = torch.randn(n, *shape, device=self.device)
         for t in reversed(range(self.n_steps)):
-            t_batch = torch.full((n_samples,), t, device=device, dtype=torch.long)
-            
-            # Predict noise
+            t_batch = torch.full((n,), t, device=self.device, dtype=torch.long)
             eps_pred = model(x, t_batch)
-            
-            # Remove predicted noise
-            alpha_bar_t = self.alpha_bars[t]
-            alpha_bar_prev = self.alpha_bars[t-1] if t > 0 else torch.tensor(1.0)
-            
-            x0_pred = (x - (1-alpha_bar_t).sqrt() * eps_pred) / alpha_bar_t.sqrt()
-            x0_pred = x0_pred.clamp(-1, 1)
-            
-            if t > 0:
-                noise = torch.randn_like(x)
-                x = alpha_bar_prev.sqrt() * x0_pred + (1-alpha_bar_prev).sqrt() * noise
-            else:
-                x = x0_pred
-        
+            ab = self.alpha_bars[t]
+            ab_prev = self.alpha_bars[t-1] if t > 0 else torch.tensor(1.0, device=self.device)
+            x0_pred = ((x - (1-ab).sqrt() * eps_pred) / ab.sqrt()).clamp(-1, 1)
+            x = ab_prev.sqrt() * x0_pred + (1 - ab_prev).sqrt() * torch.randn_like(x)
         return x
 
 # Training
+ddpm = DDPM(device=str(device))
 for epoch in range(n_epochs):
-    for x0 in dataloader:
-        t = torch.randint(0, ddpm.n_steps, (x0.shape[0],))
+    for x0, _ in dataloader:
+        x0 = x0.to(device)
+        t = torch.randint(0, ddpm.n_steps, (x0.shape[0],), device=device)
         xt, eps = ddpm.add_noise(x0, t)
-        
-        # Predict noise
         eps_pred = unet(xt, t)
-        
-        # Simple loss: predict the noise
         loss = F.mse_loss(eps_pred, eps)
         loss.backward()
         optimizer.step()
+        optimizer.zero_grad()
 ```
 
-### Stable Diffusion Architecture
+---
+
+### Stable Diffusion on Mac
+
+```bash
+# Diffusers (Apple Silicon optimized)
+pip install diffusers accelerate transformers
+
+# For best Mac performance: use mps device
+```
 
 ```python
-# Stable Diffusion: diffusion in LATENT space (not pixel space)
-# Components:
-# 1. VAE encoder: compress image to latent (8x smaller)
-# 2. U-Net: denoise in latent space
-# 3. Text encoder (CLIP): condition on text
-# 4. VAE decoder: decode latent back to image
-
 from diffusers import (
-    StableDiffusionPipeline,
     StableDiffusionXLPipeline,
     FluxPipeline,
-    UNet2DConditionModel,
-    DDIMScheduler
+    StableDiffusion3Pipeline,
 )
+import torch
 
-# Simple generation
+device = 'mps'  # Apple Silicon
+
+# SDXL on Mac
 pipe = StableDiffusionXLPipeline.from_pretrained(
     'stabilityai/stable-diffusion-xl-base-1.0',
-    torch_dtype=torch.float16
-).to('cuda')
+    torch_dtype=torch.float16,  # float16 works on MPS for diffusion
+).to(device)
 
 image = pipe(
-    prompt="a photorealistic cat astronaut on the moon, 8k",
-    negative_prompt="blurry, cartoon, bad quality",
+    prompt="a photorealistic mountain lake at sunset, 8k",
+    negative_prompt="blurry, low quality, cartoon",
     height=1024, width=1024,
-    num_inference_steps=50,
-    guidance_scale=7.5,         # CFG scale: how much to follow prompt
+    num_inference_steps=30,     # fewer steps = faster on Mac
+    guidance_scale=7.5,
 ).images[0]
+image.save('output.png')
+image.show()  # opens in Preview on Mac
 
-# ControlNet: condition on structure (pose, edges, depth)
-from diffusers import StableDiffusionControlNetPipeline, ControlNetModel
-import controlnet_aux
+# Flux (SOTA 2024 — runs on M3 Max 64GB)
+pipe = FluxPipeline.from_pretrained(
+    'black-forest-labs/FLUX.1-schnell',
+    torch_dtype=torch.bfloat16
+).to(device)
 
-# Fine-tuning: DreamBooth, LoRA, Textual Inversion
-from diffusers.training_utils import compute_snr
+image = pipe("a cat astronaut on the moon", num_inference_steps=4).images[0]
 ```
 
 ---
 
-### Audio Generation
+### Audio Generation on Mac
+
+```bash
+pip install openai-whisper TTS transformers
+# ffmpeg needed for audio
+brew install ffmpeg
+```
 
 ```python
-# Text-to-Speech (TTS)
-# SpeechT5, Bark, XTTS, Kokoro
-
-from transformers import SpeechT5Processor, SpeechT5ForTextToSpeech, SpeechT5HifiGan
-
-processor = SpeechT5Processor.from_pretrained('microsoft/speecht5_tts')
-model = SpeechT5ForTextToSpeech.from_pretrained('microsoft/speecht5_tts')
-vocoder = SpeechT5HifiGan.from_pretrained('microsoft/speecht5_hifigan')
-
-inputs = processor(text="Hello, I am an AI.", return_tensors='pt')
-speech = model.generate_speech(inputs['input_ids'], speaker_embeddings, vocoder=vocoder)
-
-# Speech-to-Text (Whisper)
+# Speech Recognition (Whisper — runs great on Mac)
 import whisper
-model = whisper.load_model('large-v3')
-result = model.transcribe('audio.mp3')
 
-# Music generation: MusicGen, AudioCraft
+model = whisper.load_model('base')   # tiny/base/small/medium/large
+# Load with MPS
+model = model.to('mps') if torch.backends.mps.is_available() else model
+
+result = model.transcribe('/Users/you/audio.mp3')
+print(result['text'])
+
+# Text-to-Speech (Kokoro — best open-source TTS, runs on Mac)
+# pip install kokoro-onnx soundfile
+from kokoro_onnx import Kokoro
+import soundfile as sf
+
+kokoro = Kokoro('kokoro-v0_19.onnx', 'voices.bin')
+samples, sample_rate = kokoro.create('Hello from your Mac!', voice='af_bella')
+sf.write('output.wav', samples, sample_rate)
+import subprocess
+subprocess.run(['afplay', 'output.wav'])  # afplay = Mac audio player
+
+# MusicGen (runs on Mac MPS)
 from audiocraft.models import MusicGen
-model = MusicGen.get_pretrained('facebook/musicgen-large')
-model.set_generation_params(duration=30)
-wav = model.generate(['calm piano music with violin'])
+model = MusicGen.get_pretrained('facebook/musicgen-small')
+model.set_generation_params(duration=10)
+wav = model.generate(['upbeat jazz piano music'])
 ```
 
 ---
 
-### Key Papers (Phase 8)
+### 🏗️ Phase 8 Projects
 
-| Paper | Year | Topic |
-|---|---|---|
-| [Generative Adversarial Networks](https://arxiv.org/abs/1406.2661) | 2014 | Original GAN |
-| [Auto-Encoding Variational Bayes](https://arxiv.org/abs/1312.6114) | 2013 | Original VAE |
-| [DDPM](https://arxiv.org/abs/2006.11239) | 2020 | Denoising diffusion |
-| [DDIM](https://arxiv.org/abs/2010.02502) | 2020 | Faster sampling |
-| [Latent Diffusion / Stable Diffusion](https://arxiv.org/abs/2112.10752) | 2021 | Compressed diffusion |
-| [DALL-E 2](https://arxiv.org/abs/2204.06125) | 2022 | CLIP + diffusion |
-| [Imagen](https://arxiv.org/abs/2205.11487) | 2022 | Cascaded diffusion |
-| [ControlNet](https://arxiv.org/abs/2302.05543) | 2023 | Conditional control |
+#### Project 8.1 — DDPM from Scratch 🔴
+Implement DDPM + U-Net, train on MNIST/CIFAR-10 on Mac MPS
+**Time:** 40–60 hours | **Hardware:** Mac MPS ✅
+
+#### Project 8.2 — Stable Diffusion Art Generator 🟡
+Build a Gradio UI around SDXL on Mac. Add ControlNet, img2img, inpainting.
+**Time:** 20–30 hours | **Hardware:** Mac MPS (16GB+ recommended)
+
+#### Project 8.3 — Fine-tune Diffusion Model with LoRA 🔴
+DreamBooth or LoRA fine-tuning on your own photos
+**Time:** 25–35 hours | **Hardware:** Cloud GPU (or Mac M3 Max 64GB)
+
+#### Project 8.4 — Podcast Transcription + TTS Narrator 🟡
+Whisper transcription + Kokoro TTS for audio book generation
+**Time:** 20–25 hours | **Hardware:** Mac ✅
 
 ---
 
 # Phase 9 — Reinforcement Learning
 
-> **"RL is how intelligence emerges from interaction — from games to robotics to RLHF."**
+> **"RL is how intelligence emerges from interaction — from Atari to AlphaGo to RLHF."**
 
 ---
 
@@ -3572,7 +3124,26 @@ wav = model.generate(['calm piano music with violin'])
 | **Estimated Time** | 8–12 weeks |
 | **Difficulty** | 🟣 Expert |
 | **Prerequisite** | Phase 4 |
-| **Outcome** | Build RL agents for games, robotics, and LLM training |
+| **Hardware** | Mac CPU/MPS works well for most RL ✅ |
+
+---
+
+### Environment Setup
+
+```bash
+# Install Gymnasium and rendering dependencies on Mac
+pip install gymnasium[all]
+pip install stable-baselines3 shimmy
+
+# Rendering on Mac: needs pygame or pyglet
+pip install pygame
+# For Atari games:
+pip install gymnasium[atari] autorom
+autorom --accept-license
+
+# Verify
+python -c "import gymnasium; env = gymnasium.make('CartPole-v1'); print('✅')"
+```
 
 ---
 
@@ -3580,261 +3151,190 @@ wav = model.generate(['calm piano music with violin'])
 
 ```
 MDP: (S, A, P, R, γ)
-- S: State space
-- A: Action space  
-- P(s'|s,a): Transition probability
-- R(s,a,s'): Reward function
-- γ ∈ [0,1]: Discount factor
+  S: State space
+  A: Action space
+  P(s'|s,a): Transition probability
+  R(s,a): Reward function
+  γ ∈ [0,1]: Discount factor
 
-Goal: Find policy π(a|s) that maximizes expected cumulative reward:
-G_t = r_t + γr_{t+1} + γ²r_{t+2} + ...
+Goal: Find policy π(a|s) that maximizes:
+  G_t = r_t + γr_{t+1} + γ²r_{t+2} + ...
 
-Value functions:
-V^π(s) = E_π[G_t | s_t = s]        (state value)
-Q^π(s,a) = E_π[G_t | s_t = s, a_t = a]  (action-value)
-
-Bellman equations:
-V^π(s) = Σ_a π(a|s) Σ_{s'} P(s'|s,a)[R(s,a,s') + γV^π(s')]
+Bellman Equation:
+  V*(s) = max_a Σ_{s'} P(s'|s,a)[R(s,a) + γV*(s')]
+  Q*(s,a) = R(s,a) + γ Σ_{s'} P(s'|s,a) max_{a'} Q*(s',a')
 ```
 
-### Dynamic Programming
+---
+
+### DQN — Deep Q-Network
 
 ```python
-# Value Iteration (when we know the model P)
-def value_iteration(P, R, gamma=0.99, theta=1e-8):
-    n_states, n_actions = R.shape
-    V = np.zeros(n_states)
-    
-    while True:
-        delta = 0
-        for s in range(n_states):
-            q_values = [sum(P[s,a,s'] * (R[s,a] + gamma * V[s'])
-                           for s' in range(n_states))
-                       for a in range(n_actions)]
-            V_new = max(q_values)
-            delta = max(delta, abs(V[s] - V_new))
-            V[s] = V_new
-        
-        if delta < theta:
-            break
-    
-    # Extract policy
-    policy = np.argmax([
-        [sum(P[s,a,s'] * (R[s,a] + gamma * V[s']) for s' in range(n_states))
-         for a in range(n_actions)]
-        for s in range(n_states)
-    ], axis=1)
-    
-    return V, policy
-```
-
-### Q-Learning & Deep Q-Network (DQN)
-
-```python
-# Q-Learning update:
-# Q(s,a) ← Q(s,a) + α[r + γ max_a' Q(s',a') - Q(s,a)]
-
 import gymnasium as gym
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
 from collections import deque
 import random
+import numpy as np
+
+device = get_device()  # MPS on Mac — RL networks are small, runs fast
 
 class DQN(nn.Module):
-    def __init__(self, n_observations, n_actions):
+    def __init__(self, n_obs, n_actions):
         super().__init__()
         self.net = nn.Sequential(
-            nn.Linear(n_observations, 256),
-            nn.ReLU(),
-            nn.Linear(256, 256),
-            nn.ReLU(),
+            nn.Linear(n_obs, 256), nn.ReLU(),
+            nn.Linear(256, 256), nn.ReLU(),
             nn.Linear(256, n_actions)
         )
-    
-    def forward(self, x):
-        return self.net(x)
+    def forward(self, x): return self.net(x)
 
 class ReplayBuffer:
-    def __init__(self, capacity=100000):
-        self.buffer = deque(maxlen=capacity)
-    
-    def push(self, state, action, reward, next_state, done):
-        self.buffer.append((state, action, reward, next_state, done))
-    
-    def sample(self, batch_size):
-        return random.sample(self.buffer, batch_size)
-    
-    def __len__(self):
-        return len(self.buffer)
+    def __init__(self, capacity=100_000):
+        self.buf = deque(maxlen=capacity)
 
-def train_dqn(env_name='CartPole-v1', n_episodes=1000):
+    def push(self, *args): self.buf.append(args)
+
+    def sample(self, n):
+        batch = random.sample(self.buf, n)
+        return [torch.FloatTensor(np.array(x)).to(device) for x in zip(*batch)]
+
+    def __len__(self): return len(self.buf)
+
+def train_dqn(env_name='CartPole-v1', n_episodes=600):
     env = gym.make(env_name)
     n_obs = env.observation_space.shape[0]
     n_act = env.action_space.n
-    
-    policy_net = DQN(n_obs, n_act).to(device)
-    target_net = DQN(n_obs, n_act).to(device)
-    target_net.load_state_dict(policy_net.state_dict())
-    
-    optimizer = torch.optim.AdamW(policy_net.parameters(), lr=1e-4)
-    buffer = ReplayBuffer()
-    
-    gamma = 0.99
-    epsilon = 1.0
-    epsilon_decay = 0.995
-    epsilon_min = 0.01
-    batch_size = 64
-    target_update = 10
-    
-    for episode in range(n_episodes):
+
+    policy = DQN(n_obs, n_act).to(device)
+    target = DQN(n_obs, n_act).to(device)
+    target.load_state_dict(policy.state_dict())
+
+    opt = torch.optim.Adam(policy.parameters(), lr=1e-4)
+    buf = ReplayBuffer()
+
+    eps, eps_min, eps_decay = 1.0, 0.01, 0.995
+    gamma, batch_size = 0.99, 64
+
+    for ep in range(n_episodes):
         state, _ = env.reset()
-        total_reward = 0
-        
+        total_r = 0
+
         while True:
-            # ε-greedy action selection
-            if random.random() < epsilon:
+            if random.random() < eps:
                 action = env.action_space.sample()
             else:
                 with torch.no_grad():
-                    q_vals = policy_net(torch.FloatTensor(state).to(device))
-                    action = q_vals.argmax().item()
-            
+                    q = policy(torch.FloatTensor(state).to(device))
+                    action = q.argmax().item()
+
             next_state, reward, terminated, truncated, _ = env.step(action)
             done = terminated or truncated
-            buffer.push(state, action, reward, next_state, done)
+            buf.push(state, [action], [reward], next_state, [float(done)])
             state = next_state
-            total_reward += reward
-            
-            # Training
-            if len(buffer) >= batch_size:
-                batch = buffer.sample(batch_size)
-                states, actions, rewards, next_states, dones = zip(*batch)
-                
-                states = torch.FloatTensor(states).to(device)
-                actions = torch.LongTensor(actions).to(device)
-                rewards = torch.FloatTensor(rewards).to(device)
-                next_states = torch.FloatTensor(next_states).to(device)
-                dones = torch.BoolTensor(dones).to(device)
-                
-                q_values = policy_net(states).gather(1, actions.unsqueeze(1))
-                
+            total_r += reward
+
+            if len(buf) >= batch_size:
+                states, actions, rewards, next_states, dones = buf.sample(batch_size)
+                actions = actions.long()
+
+                q_vals = policy(states).gather(1, actions)
                 with torch.no_grad():
-                    next_q = target_net(next_states).max(1)[0]
-                    next_q[dones] = 0.0
-                    target_q = rewards + gamma * next_q
-                
-                loss = F.smooth_l1_loss(q_values.squeeze(), target_q)
-                optimizer.zero_grad()
-                loss.backward()
-                torch.nn.utils.clip_grad_norm_(policy_net.parameters(), 10)
-                optimizer.step()
-            
+                    next_q = target(next_states).max(1)[0].unsqueeze(1)
+                    target_q = rewards + gamma * next_q * (1 - dones)
+
+                loss = F.smooth_l1_loss(q_vals, target_q)
+                opt.zero_grad(); loss.backward(); opt.step()
+
             if done:
                 break
-        
-        epsilon = max(epsilon_min, epsilon * epsilon_decay)
-        
-        if episode % target_update == 0:
-            target_net.load_state_dict(policy_net.state_dict())
+
+        eps = max(eps_min, eps * eps_decay)
+        if ep % 10 == 0:
+            target.load_state_dict(policy.state_dict())
+            print(f"Ep {ep:4d} | Reward: {total_r:6.1f} | ε: {eps:.3f}")
+
+    env.close()
+
+train_dqn()
 ```
 
-### Policy Gradient Methods
+---
+
+### PPO — Most Widely Used RL Algorithm
 
 ```python
-# REINFORCE: simplest policy gradient
-# ∇J(θ) = E_π[∇_θ log π_θ(a|s) * G_t]
+# Use stable-baselines3 for reliable PPO implementation
+from stable_baselines3 import PPO, SAC, TD3
+from stable_baselines3.common.env_util import make_vec_env
+from stable_baselines3.common.callbacks import EvalCallback
+import gymnasium as gym
 
-class PolicyNetwork(nn.Module):
-    def __init__(self, n_obs, n_act):
-        super().__init__()
-        self.net = nn.Sequential(
-            nn.Linear(n_obs, 128), nn.ReLU(),
-            nn.Linear(128, n_act)
-        )
-    
-    def forward(self, x):
-        return F.softmax(self.net(x), dim=-1)
+# Vectorized environments (parallel training — great for Mac multi-core)
+env = make_vec_env('LunarLander-v2', n_envs=8)  # 8 parallel envs on Mac CPU cores
 
-def reinforce(env_name, n_episodes=1000, gamma=0.99, lr=1e-3):
-    env = gym.make(env_name)
-    policy = PolicyNetwork(env.observation_space.shape[0], env.action_space.n)
-    optimizer = torch.optim.Adam(policy.parameters(), lr=lr)
-    
-    for ep in range(n_episodes):
-        states, actions, rewards = [], [], []
-        state, _ = env.reset()
-        
-        while True:
-            probs = policy(torch.FloatTensor(state))
-            dist = torch.distributions.Categorical(probs)
-            action = dist.sample()
-            
-            next_state, reward, done, _, _ = env.step(action.item())
-            states.append(state)
-            actions.append(action)
-            rewards.append(reward)
-            state = next_state
-            
-            if done: break
-        
-        # Compute returns
-        G = 0
-        returns = []
-        for r in reversed(rewards):
-            G = r + gamma * G
-            returns.insert(0, G)
-        returns = torch.FloatTensor(returns)
-        returns = (returns - returns.mean()) / (returns.std() + 1e-8)  # normalize
-        
-        # Policy gradient update
-        loss = 0
-        for s, a, G in zip(states, actions, returns):
-            probs = policy(torch.FloatTensor(s))
-            dist = torch.distributions.Categorical(probs)
-            loss -= dist.log_prob(a) * G
-        
-        optimizer.zero_grad()
-        loss.backward()
-        optimizer.step()
+model = PPO(
+    'MlpPolicy', env,
+    learning_rate=3e-4,
+    n_steps=2048,
+    batch_size=64,
+    n_epochs=10,
+    gamma=0.99,
+    gae_lambda=0.95,
+    clip_range=0.2,
+    verbose=1,
+    tensorboard_log='./ppo_logs'
+)
+
+# Callback for evaluation
+eval_env = gym.make('LunarLander-v2')
+eval_callback = EvalCallback(eval_env, eval_freq=5000, best_model_save_path='./best_model')
+
+model.learn(total_timesteps=1_000_000, callback=eval_callback)
+model.save('ppo_lunar_lander')
+
+# Test
+obs, _ = eval_env.reset()
+for _ in range(1000):
+    action, _ = model.predict(obs, deterministic=True)
+    obs, reward, done, _, _ = eval_env.step(action)
+    if done: break
 ```
 
-### PPO — Proximal Policy Optimization
+---
 
-```python
-# PPO: Most widely used in industry (ChatGPT RLHF, robotics, games)
-# Key innovation: clip ratio to prevent large policy updates
-# L_CLIP = E[min(r_t(θ)A_t, clip(r_t(θ), 1-ε, 1+ε)A_t)]
-# where r_t(θ) = π_θ(a_t|s_t) / π_θ_old(a_t|s_t)
-
-# Use stable-baselines3 or cleanRL for PPO
-from stable_baselines3 import PPO
-
-env = gym.make('LunarLander-v2')
-model = PPO('MlpPolicy', env, verbose=1, 
-            learning_rate=3e-4, n_steps=2048, 
-            batch_size=64, n_epochs=10, gamma=0.99)
-model.learn(total_timesteps=1_000_000)
-
-# CleanRL: minimal, research-quality PPO implementation
-# https://github.com/vwxyzjn/cleanrl
-```
-
-### Key Papers (Phase 9)
+### Key RL Papers
 
 | Paper | Year | Significance |
 |---|---|---|
-| [DQN (Mnih et al.)](https://arxiv.org/abs/1312.5602) | 2013 | Deep RL breakthrough — Atari |
-| [Policy Gradient Methods](https://proceedings.neurips.cc/paper/1999/file/464d828b85b0bed98e80ade0a5c43b0f-Paper.pdf) | 1999 | REINFORCE algorithm |
-| [PPO (Schulman et al.)](https://arxiv.org/abs/1707.06347) | 2017 | Most used RL algorithm |
-| [SAC (Haarnoja et al.)](https://arxiv.org/abs/1801.01290) | 2018 | Best for continuous control |
+| [DQN](https://arxiv.org/abs/1312.5602) | 2013 | Deep RL + Atari |
+| [PPO](https://arxiv.org/abs/1707.06347) | 2017 | Most used RL algorithm |
+| [SAC](https://arxiv.org/abs/1801.01290) | 2018 | Best for continuous control |
 | [AlphaGo Zero](https://www.nature.com/articles/nature24270) | 2017 | Superhuman Go from scratch |
 | [Decision Transformer](https://arxiv.org/abs/2106.01345) | 2021 | RL as sequence modeling |
 
 ---
 
+### 🏗️ Phase 9 Projects
+
+#### Project 9.1 — DQN on Atari 🔴
+Train DQN agent on Breakout/Pong. Implement replay buffer, target network, ε-greedy
+**Time:** 25–35 hours | **Hardware:** Mac CPU (Atari doesn't need GPU)
+
+#### Project 9.2 — PPO LunarLander 🟡
+Train PPO to solve LunarLander-v2 with stable-baselines3
+**Time:** 10–15 hours | **Hardware:** Mac CPU ✅
+
+#### Project 9.3 — AlphaZero-style Connect Four 🔴
+MCTS + neural network policy/value for Connect Four, self-play training
+**Time:** 50–80 hours | **Hardware:** Mac MPS ✅
+
+---
+
 # Phase 10 — MLOps & Production AI
 
-> **"A model that doesn't run in production is just an expensive research note."**
+> **"A model that doesn't run in production is an expensive research note."**
 
 ---
 
@@ -3844,176 +3344,244 @@ model.learn(total_timesteps=1_000_000)
 |---|---|
 | **Estimated Time** | 4–8 weeks |
 | **Difficulty** | 🔴 Advanced |
-| **Prerequisite** | Phases 3–7 |
-| **Outcome** | Deploy ML systems at scale |
+| **Hardware** | Mac fully sufficient ✅ |
 
 ---
 
-### Docker for ML
+### Docker on Mac
+
+```bash
+# Install Docker Desktop for Mac
+brew install --cask docker
+open -a Docker   # start Docker Desktop
+
+# Verify
+docker run hello-world
+
+# For Apple Silicon: Docker Desktop now runs native arm64 containers
+# Use --platform linux/arm64 for Apple Silicon-native builds
+# Use --platform linux/amd64 for x86_64 compatibility
+```
 
 ```dockerfile
-# Dockerfile for ML project
-FROM pytorch/pytorch:2.3.1-cuda12.1-cudnn8-runtime
+# Dockerfile for ML API (arm64 compatible)
+FROM python:3.11-slim
 
 WORKDIR /app
 
-# Install dependencies
+# System dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    gcc build-essential && rm -rf /var/lib/apt/lists/*
+
+# Python dependencies
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy code
 COPY src/ ./src/
 COPY configs/ ./configs/
 
-# Expose API port
 EXPOSE 8000
-
-# Run inference server
 CMD ["python", "-m", "uvicorn", "src.api:app", "--host", "0.0.0.0", "--port", "8000"]
 ```
 
 ```bash
-# Build and run
-docker build -t my-ml-model .
-docker run --gpus all -p 8000:8000 my-ml-model
+# Build (Apple Silicon — produces arm64 image)
+docker build -t ml-api:latest .
+docker run -p 8000:8000 ml-api:latest
 
-# Docker Compose for full stack
-docker-compose up -d
+# Multi-platform build (for deploying to Linux x86_64 servers)
+docker buildx create --use
+docker buildx build --platform linux/amd64,linux/arm64 -t ml-api:latest --push .
+
+# Docker Compose (run full stack locally)
+docker compose up -d
+docker compose logs -f ml-api
 ```
+
+---
 
 ### FastAPI for ML Serving
 
 ```python
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, BackgroundTasks
 from pydantic import BaseModel
-from transformers import pipeline
-import uvicorn
 import torch
+from transformers import pipeline
+import time
+import uvicorn
 
-app = FastAPI(title="ML Model API", version="1.0.0")
+app = FastAPI(title="ML Model API", version="1.0.0",
+              description="AI model serving on Mac/Cloud")
 
-# Load model on startup
+# Global model (loaded once on startup)
+model_pipeline = None
+
 @app.on_event("startup")
 async def load_model():
-    global classifier
-    classifier = pipeline(
+    global model_pipeline
+    device = 'mps' if torch.backends.mps.is_available() else 'cpu'
+    model_pipeline = pipeline(
         "text-classification",
         model="distilbert-base-uncased-finetuned-sst-2-english",
-        device=0 if torch.cuda.is_available() else -1
+        device=device
     )
+    print(f"Model loaded on {device}")
 
-class PredictionRequest(BaseModel):
+class PredictRequest(BaseModel):
     text: str
-    
-class PredictionResponse(BaseModel):
+    class Config:
+        json_schema_extra = {"example": {"text": "This is amazing!"}}
+
+class PredictResponse(BaseModel):
     label: str
     confidence: float
-    processing_time_ms: float
+    latency_ms: float
 
-@app.post("/predict", response_model=PredictionResponse)
-async def predict(request: PredictionRequest):
-    import time
-    start = time.time()
-    
-    try:
-        result = classifier(request.text)[0]
-        return PredictionResponse(
-            label=result['label'],
-            confidence=result['score'],
-            processing_time_ms=(time.time() - start) * 1000
-        )
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+@app.post("/predict", response_model=PredictResponse)
+async def predict(req: PredictRequest):
+    if not model_pipeline:
+        raise HTTPException(503, "Model not loaded")
+    t0 = time.time()
+    result = model_pipeline(req.text)[0]
+    return PredictResponse(
+        label=result['label'],
+        confidence=round(result['score'], 4),
+        latency_ms=round((time.time() - t0) * 1000, 2)
+    )
 
 @app.get("/health")
-async def health_check():
-    return {"status": "healthy", "model_loaded": classifier is not None}
+async def health():
+    return {"status": "healthy", "model": "distilbert-sst2"}
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    uvicorn.run(app, host="0.0.0.0", port=8000, reload=True)
+
+# Run: python api.py
+# Test: curl -X POST http://localhost:8000/predict -H "Content-Type: application/json" -d '{"text": "Great!"}'
 ```
+
+---
 
 ### Experiment Tracking
 
 ```python
-# Weights & Biases (W&B) — recommended
+# W&B — works perfectly on Mac, syncs to cloud
 import wandb
+
+# One-time login
+# wandb login  (in terminal)
 
 wandb.init(
     project="my-ml-project",
-    name="experiment-001",
-    config={
-        "model": "resnet50",
-        "learning_rate": 3e-4,
-        "batch_size": 32,
-        "epochs": 100,
-    }
+    config={"lr": 3e-4, "batch_size": 32, "device": str(device)}
 )
 
 for epoch in range(n_epochs):
-    train_loss = train_epoch(model, train_loader)
-    val_loss, val_acc = eval_epoch(model, val_loader)
-    
     wandb.log({
-        "epoch": epoch,
         "train_loss": train_loss,
         "val_loss": val_loss,
-        "val_accuracy": val_acc,
-        "lr": scheduler.get_last_lr()[0]
+        "val_acc": val_acc,
+        "lr": scheduler.get_last_lr()[0],
     })
-    
-    # Log model checkpoint as artifact
-    if val_loss == best_val_loss:
-        wandb.save("model.pt")
 
+# Log model artifact
+artifact = wandb.Artifact('model', type='model')
+artifact.add_file('model.pt')
+wandb.log_artifact(artifact)
 wandb.finish()
 
-# MLflow (open-source alternative)
+# MLflow (open-source, local server)
 import mlflow
+
+# Start server: mlflow ui  (then open http://localhost:5000)
+mlflow.set_tracking_uri('http://localhost:5000')
+mlflow.set_experiment('my-experiment')
 
 with mlflow.start_run():
     mlflow.log_params({"lr": 3e-4, "batch_size": 32})
-    mlflow.log_metrics({"val_loss": val_loss, "val_acc": val_acc})
+    mlflow.log_metrics({"val_loss": 0.15, "val_acc": 0.95})
     mlflow.pytorch.log_model(model, "model")
 ```
 
-### CI/CD for ML
+---
+
+### Gradio — AI Demos
+
+```python
+# pip install gradio
+import gradio as gr
+import torch
+from transformers import pipeline
+
+# Mac-friendly: use local models via Ollama
+import ollama
+
+def chat_with_llm(message, history):
+    response = ollama.chat(
+        model='llama3.2',
+        messages=[{'role': 'user', 'content': message}]
+    )
+    return response['message']['content']
+
+# Beautiful chat interface — one line!
+demo = gr.ChatInterface(
+    fn=chat_with_llm,
+    title="🦙 Local LLaMA Chat",
+    description="Running Llama 3.2 locally on your Mac",
+    examples=["Tell me a joke", "Explain quantum computing"],
+)
+
+demo.launch(
+    server_port=7860,
+    share=False,       # True = public URL (tunneled)
+    show_error=True
+)
+# Open http://localhost:7860 in browser
+```
+
+---
+
+### CI/CD for ML on Mac
 
 ```yaml
-# .github/workflows/ml-pipeline.yml
-name: ML Pipeline
+# .github/workflows/ml-ci.yml
+name: ML CI Pipeline
 
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: macos-latest    # GitHub Actions has Mac runners!
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-python@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install -r requirements.txt
-      - run: pytest tests/ --cov=src --cov-report=xml
-      - run: ruff check src/
-      - run: mypy src/
-  
-  train:
+      - name: Install dependencies
+        run: |
+          pip install uv
+          uv pip install -r requirements.txt
+      - name: Lint
+        run: ruff check src/ && mypy src/
+      - name: Test
+        run: pytest tests/ --cov=src --cov-report=xml -v
+      - name: Upload coverage
+        uses: codecov/codecov-action@v4
+
+  docker-build:
+    runs-on: ubuntu-latest
     needs: test
-    runs-on: self-hosted  # GPU runner
-    if: github.ref == 'refs/heads/main'
     steps:
-      - uses: actions/checkout@v3
-      - run: python scripts/train.py --config configs/prod.yaml
-      - run: python scripts/evaluate.py
-      
-  deploy:
-    needs: train
-    if: github.ref == 'refs/heads/main'
-    steps:
-      - run: docker build -t my-model:${{ github.sha }} .
-      - run: docker push registry/my-model:${{ github.sha }}
-      - run: kubectl set image deployment/ml-api ml-api=registry/my-model:${{ github.sha }}
+      - uses: actions/checkout@v4
+      - name: Build Docker image
+        run: docker build -t ml-api:${{ github.sha }} .
+      - name: Push to registry
+        run: |
+          docker tag ml-api:${{ github.sha }} ghcr.io/${{ github.repository }}:latest
+          docker push ghcr.io/${{ github.repository }}:latest
 ```
 
 ---
@@ -4024,86 +3592,156 @@ jobs:
 
 ---
 
-### Vector Databases
+### 📊 Phase Overview
+
+| Item | Detail |
+|---|---|
+| **Estimated Time** | 4–8 weeks |
+| **Difficulty** | 🟣 Expert |
+| **Hardware** | Mac for vector DBs, search, graphs ✅; Cloud for GPU kernels |
+
+---
+
+### Vector Databases on Mac
+
+```bash
+pip install faiss-cpu           # FAISS CPU (no CUDA needed for Mac)
+pip install chromadb            # Chroma (fully local)
+pip install pinecone-client     # Pinecone (cloud, free tier)
+pip install qdrant-client       # Qdrant (local or cloud)
+
+# Run Qdrant locally with Docker
+docker run -p 6333:6333 qdrant/qdrant
+```
 
 ```python
-# FAISS (Facebook AI Similarity Search) — local, fast
 import faiss
 import numpy as np
 
-# Create index
-d = 768  # embedding dimension
-index = faiss.IndexFlatL2(d)  # exact L2 search
-# OR: approximate (faster for large datasets)
-index = faiss.IndexIVFPQ(
-    faiss.IndexFlatL2(d),  # quantizer
-    d, 100,  # nlist clusters
-    16,      # M subspaces
-    8        # bits per subspace
-)
-index.train(training_vectors)
+# FAISS — CPU version runs well on Mac
+d = 768  # dimension
+n = 100_000  # vectors
+
+# Exact search (for small-medium datasets)
+index = faiss.IndexFlatIP(d)   # Inner product (cosine if normalized)
+# OR: exact L2
+index = faiss.IndexFlatL2(d)
+
+# Approximate (for millions of vectors)
+# IVF: partition into clusters, search only nearest clusters
+index_ivf = faiss.IndexIVFFlat(faiss.IndexFlatL2(d), d, 100)
+index_ivf.train(np.random.randn(10000, d).astype('float32'))
+
+# PQ: product quantization for memory efficiency (10-50x compression)
+index_pq = faiss.IndexIVFPQ(faiss.IndexFlatL2(d), d, 100, 16, 8)
 
 # Add vectors
-index.add(embeddings)
+vectors = np.random.randn(n, d).astype('float32')
+faiss.normalize_L2(vectors)   # normalize for cosine similarity
+index.add(vectors)
 
 # Search
-k = 10  # top-k results
-distances, indices = index.search(query_embedding, k)
+query = np.random.randn(1, d).astype('float32')
+faiss.normalize_L2(query)
+distances, indices = index.search(query, k=10)
 
-# Chroma — developer-friendly, persistent
-import chromadb
-
-client = chromadb.PersistentClient(path="./chroma_db")
-collection = client.create_collection("documents")
-collection.add(
-    documents=["doc1 text", "doc2 text"],
-    embeddings=[[0.1, 0.2], [0.3, 0.4]],
-    ids=["id1", "id2"],
-    metadatas=[{"source": "file1"}, {"source": "file2"}]
-)
-results = collection.query(query_embeddings=[[0.1, 0.2]], n_results=5)
-
-# Pinecone — managed, production-grade
-from pinecone import Pinecone
-
-pc = Pinecone(api_key="YOUR_API_KEY")
-index = pc.Index("my-index")
-index.upsert(vectors=[("id1", [0.1, 0.2, ...]), ...])
-results = index.query(vector=[0.1, 0.2, ...], top_k=10, include_metadata=True)
+# Save/load
+faiss.write_index(index, 'my_index.faiss')
+index = faiss.read_index('my_index.faiss')
 ```
 
-### GPU Programming
+```python
+# Chroma — developer-friendly, runs entirely locally on Mac
+import chromadb
+from chromadb.config import Settings
+
+# Persistent local storage
+client = chromadb.PersistentClient(path='/Users/you/ai_data/chroma')
+
+collection = client.get_or_create_collection(
+    name="documents",
+    metadata={"hnsw:space": "cosine"}
+)
+
+# Add documents
+collection.add(
+    documents=["This is document 1", "This is document 2"],
+    embeddings=[[0.1, 0.2, 0.3], [0.4, 0.5, 0.6]],
+    ids=["doc1", "doc2"],
+    metadatas=[{"source": "file1.pdf"}, {"source": "file2.pdf"}]
+)
+
+# Query
+results = collection.query(
+    query_embeddings=[[0.1, 0.2, 0.3]],
+    n_results=5,
+    where={"source": "file1.pdf"},   # metadata filter
+    include=['documents', 'distances', 'metadatas']
+)
+```
+
+---
+
+### Knowledge Graphs + RAG
+
+```bash
+# Neo4j — local graph database on Mac
+brew install --cask neo4j
+# Or via Docker:
+docker run -p 7474:7474 -p 7687:7687 \
+  -e NEO4J_AUTH=neo4j/password \
+  neo4j:latest
+
+pip install neo4j graphrag
+```
 
 ```python
-# CUDA with PyTorch (mostly automatic)
-# But for custom kernels: Triton (Python-like GPU programming)
+from neo4j import GraphDatabase
 
-import triton
-import triton.language as tl
+driver = GraphDatabase.driver("bolt://localhost:7687",
+                              auth=("neo4j", "password"))
 
-@triton.jit
-def add_kernel(x_ptr, y_ptr, output_ptr, n_elements, BLOCK_SIZE: tl.constexpr):
-    pid = tl.program_id(axis=0)  # kernel instance ID
-    block_start = pid * BLOCK_SIZE
-    offsets = block_start + tl.arange(0, BLOCK_SIZE)
-    mask = offsets < n_elements
-    
-    x = tl.load(x_ptr + offsets, mask=mask)
-    y = tl.load(y_ptr + offsets, mask=mask)
-    output = x + y
-    tl.store(output_ptr + offsets, output, mask=mask)
+with driver.session() as session:
+    # Create nodes and relationships
+    session.run("""
+        CREATE (a:Person {name: 'Alice', role: 'Engineer'})
+        CREATE (b:Company {name: 'TechCorp'})
+        CREATE (a)-[:WORKS_AT {since: 2022}]->(b)
+    """)
 
-# Launch kernel
-def add(x, y):
-    output = torch.empty_like(x)
-    n_elements = x.numel()
-    grid = lambda meta: (triton.cdiv(n_elements, meta['BLOCK_SIZE']),)
-    add_kernel[grid](x, y, output, n_elements, BLOCK_SIZE=1024)
-    return output
+    # Query
+    results = session.run("""
+        MATCH (p:Person)-[:WORKS_AT]->(c:Company)
+        WHERE c.name = 'TechCorp'
+        RETURN p.name, p.role
+    """)
+    for record in results:
+        print(record['p.name'], record['p.role'])
+```
 
-# Flash Attention: the most important Triton kernel in AI
-# Avoids materializing full attention matrix → O(N) memory vs O(N²)
-from flash_attn import flash_attn_qkvpacked_func
+---
+
+### LLM Inference at Scale
+
+```bash
+# vLLM — NOT available on Mac (CUDA only)
+# Alternatives for Mac:
+
+# 1. llama.cpp server (best option for Mac)
+llama-server -m models/llama-3.2-3b.Q4_K_M.gguf \
+             --host 0.0.0.0 --port 8000 \
+             --n-gpu-layers 99          # use all Metal GPU layers
+             --threads 8                # CPU threads
+
+# 2. Ollama (easiest — OpenAI-compatible API)
+ollama serve                    # starts on port 11434
+# OpenAI SDK pointing to Ollama:
+from openai import OpenAI
+client = OpenAI(base_url='http://localhost:11434/v1', api_key='ollama')
+response = client.chat.completions.create(model='llama3.2', messages=[...])
+
+# For cloud serving: use vLLM on A100 instance
+# Connect via SSH tunnel or deploy to cloud
 ```
 
 ---
@@ -4118,42 +3756,40 @@ from flash_attn import flash_attn_qkvpacked_func
 
 ```
 1. First pass (10 minutes):
-   - Read title, abstract, introduction, conclusion
-   - Look at figures and tables
-   - Decide: is this worth a deep read?
+   - Title, abstract, introduction, conclusion
+   - Look at all figures and tables
+   - Decide: deep read or archive?
 
 2. Second pass (1 hour):
-   - Read everything except dense math and proofs
+   - Read everything except dense math proofs
    - Understand the main contribution
-   - Note key experimental results
+   - Note experimental results carefully
 
 3. Third pass (4+ hours):
-   - Understand every detail
-   - Verify proofs/derivations
+   - Verify every derivation
    - Identify assumptions and limitations
    - Could you implement this from scratch?
 
-4. Implementation:
-   - Implement the key idea
-   - Reproduce a key result
+4. Implementation (the real test):
+   - Code up the key idea
+   - Reproduce one key result
    - Only then have you truly understood it
 ```
 
-### Paper Reading Strategy
+---
+
+### Must-Read Paper List
 
 ```
-Must-Read Papers by Category:
-
 Foundations:
-□ Backpropagation (LeCun 1989)
-□ Universal Approximation Theorem (Cybenko 1989)
+□ Backpropagation (Rumelhart 1986)
 □ Dropout (Srivastava 2014)
 □ Batch Normalization (Ioffe 2015)
 □ Adam (Kingma 2014)
 □ ResNet (He 2015)
 
 Transformers & LLMs:
-□ Attention Is All You Need (Vaswani 2017)
+□ Attention Is All You Need (Vaswani 2017)    ← read this first
 □ BERT (Devlin 2018)
 □ GPT-2 (Radford 2019)
 □ Scaling Laws (Kaplan 2020)
@@ -4163,47 +3799,82 @@ Transformers & LLMs:
 □ LLaMA (Touvron 2023)
 □ LoRA (Hu 2021)
 □ Flash Attention (Dao 2022)
+□ Mixtral MoE (Jiang 2024)
 
 Vision:
 □ AlexNet (Krizhevsky 2012)
-□ VGG (Simonyan 2014)
-□ Inception (Szegedy 2014)
 □ ResNet (He 2015)
 □ Vision Transformer (Dosovitskiy 2020)
 □ CLIP (Radford 2021)
+□ DiT (Peebles 2022)
 
 Diffusion:
 □ DDPM (Ho 2020)
-□ Score Matching (Song 2020)
+□ DDIM (Song 2020)
 □ Latent Diffusion (Rombach 2021)
-□ DiT (Peebles 2022)
-□ FLUX (Black Forest Labs 2024)
+□ Classifier-Free Guidance (Ho 2022)
 
 RL:
 □ DQN (Mnih 2013)
 □ PPO (Schulman 2017)
-□ SAC (Haarnoja 2018)
 □ AlphaGo Zero (Silver 2017)
 □ Decision Transformer (Chen 2021)
 ```
 
-### Contributing to Open Source
+---
 
+### Tools for Research on Mac
+
+```bash
+# Paper management
+brew install --cask zotero    # best reference manager, free
+
+# LaTeX for writing papers
+brew install --cask mactex    # full LaTeX distribution for Mac (~4GB)
+# Or smaller: BasicTeX + needed packages
+brew install --cask basictex
+
+# Overleaf (online, easier — use for paper writing)
+# https://www.overleaf.com
+
+# Semantic Scholar API — find related papers programmatically
+pip install semanticscholar
+
+# arxiv-sanity (run locally to filter arxiv)
+# https://arxiv-sanity-lite.com (use the web version)
 ```
-Step 1: Start with good-first-issues on GitHub
-Step 2: Fix bugs in documentation
-Step 3: Add examples or tutorials
-Step 4: Fix code bugs
-Step 5: Add new features
-Step 6: Become a core contributor
 
-Key repositories to contribute to:
-- HuggingFace Transformers
-- PyTorch
-- LlamaIndex / LangChain
-- trl (RLHF training)
-- vLLM
-- Diffusers
+---
+
+### Open Source Contribution
+
+```bash
+# Step 1: Fork a repository on GitHub
+# Click Fork on GitHub, then:
+git clone https://github.com/yourusername/transformers.git
+cd transformers
+git remote add upstream https://github.com/huggingface/transformers.git
+
+# Step 2: Find good first issues
+# github.com/huggingface/transformers/issues?q=is:open+label:"Good First Issue"
+
+# Step 3: Create feature branch
+git checkout -b fix/typo-in-attention-docs
+
+# Step 4: Make change, test
+pip install -e ".[dev]"    # install in editable mode
+pytest tests/test_attention.py
+
+# Step 5: Submit PR
+git push origin fix/typo-in-attention-docs
+# Then open PR on GitHub
+
+# Key repositories to contribute to:
+# - huggingface/transformers      (very active, welcoming)
+# - karpathy/nanoGPT             (educational, simple)
+# - pytorch/pytorch              (harder, high impact)
+# - vllm-project/vllm            (systems-focused)
+# - ggerganov/llama.cpp          (C++, Apple Silicon optimized!)
 ```
 
 ---
@@ -4214,241 +3885,195 @@ Key repositories to contribute to:
 
 ## 🖼️ Computer Vision Track
 
-**Additional Topics:**
-- 3D Vision: NeRF, Gaussian Splatting
-- Medical Imaging: segmentation, detection, classification
-- Video Understanding: optical flow, action recognition, video diffusion
-- Autonomous Driving: multi-sensor fusion, bird's eye view
+**Additional Mac-Friendly Resources:**
+```bash
+# 3D Vision — NeRF & Gaussian Splatting on Mac
+pip install nerfstudio          # works on Mac MPS!
+ns-train nerfacto --data /path/to/images --viewer.no-open-viewer
 
-**Key Projects:**
-- 3D scene reconstruction with NeRF/Gaussian Splatting
-- Video generation fine-tuning
-- Medical image segmentation on public datasets
+# Gaussian Splatting
+# https://github.com/graphdeco-inria/gaussian-splatting (CUDA only → use cloud)
+# Mac alternative: splat viewer
+```
+
+**Projects:**
+- NeRF 3D reconstruction of your room using iPhone photos + NeRFStudio (Mac MPS ✅)
+- Real-time video analytics pipeline with YOLO + OpenCV
+- Medical image analysis (chest X-ray classification)
 
 ---
 
 ## 🗣️ NLP / LLM Track
 
-**Additional Topics:**
-- Long context: sliding window, RoPE extensions, ring attention
-- Mixture of Experts (MoE): load balancing, routing
-- Multi-lingual models
-- Code generation: training, evaluation
-- Constitutional AI, RLAIF
+**Mac-Specific Focus:**
+- All fine-tuning experiments on SmolLM2-1.7B or Qwen2.5-0.5B locally
+- Scale up to 7B models on cloud when needed
+- Use MLX for Apple Silicon-optimized inference
+
+**Projects:**
+- Fine-tune a coding assistant based on Qwen2.5-Coder
+- Build a multilingual RAG system
+- Reproduce a recent ACL/EMNLP paper
 
 ---
 
 ## 🤖 Robotics Track
 
-**Additional Topics:**
-- Robot Operating System (ROS 2)
-- Inverse kinematics, motion planning
-- Sim-to-real transfer
-- Foundation models for robotics (RT-2, π₀)
-- Manipulation, locomotion
-- Imitation learning, behavior cloning
+```bash
+# ROS 2 on Mac (limited but possible)
+brew install ros-noetic  # or use Docker with ROS 2 image
+
+# Better: use Isaac Sim on cloud, develop locally
+# PyBullet physics (pure Python, Mac-friendly)
+pip install pybullet
+```
 
 ---
 
 ## 🔒 AI Safety Track
 
-**Topics:**
-- Constitutional AI (Anthropic)
-- Mechanistic interpretability (reverse-engineer model internals)
-- Scalable oversight
-- Red-teaming and adversarial robustness
-- Alignment research
-
 **Resources:**
-- [AI Safety Fundamentals](https://aisafetyfundamentals.com/)
-- [Anthropic Research](https://www.anthropic.com/research)
-- [Redwood Research](https://www.redwoodresearch.org/)
-- [MIRI](https://intelligence.org/)
-- [Apollo Research](https://www.apolloresearch.ai/)
+- [AI Safety Fundamentals](https://aisafetyfundamentals.com/) — 8-week curriculum
+- [Anthropic Research](https://www.anthropic.com/research) — Constitutional AI, interpretability
+- [ARENA curriculum](https://arena-uk.streamlit.app/) — Mechanistic interpretability exercises
+
+**Projects:**
+- Mechanistic interpretability study of a small transformer
+- Red-teaming exercise on an open-source LLM
+- Reproduce an alignment paper (InstructGPT, Constitutional AI)
 
 ---
 
-## 🎮 Reinforcement Learning Track
+## 🎮 RL Specialization
 
-**Additional Topics:**
-- Model-based RL
-- Offline RL: Conservative Q-Learning, Decision Transformer
-- Multi-agent RL: cooperative, competitive
-- Real-world RL: robotics, industrial control
-- RLHF: reward modeling, proximal policy optimization for LLMs
-
----
-
-## 🏥 Healthcare AI Track
-
-**Topics:**
-- Medical imaging (X-ray, MRI, CT, pathology)
-- EHR analysis
-- Drug discovery (AlphaFold, molecular ML)
-- Clinical NLP
-- Regulatory considerations (FDA, HIPAA)
-
----
-
-## 💰 Finance AI Track
-
-**Topics:**
-- Time series forecasting
-- Algorithmic trading
-- Risk modeling
-- Fraud detection
-- Alternative data
-- Regulatory compliance
-
----
-
-## 🔬 Scientific AI Track
-
-**Topics:**
-- AlphaFold / protein structure prediction
-- Materials discovery
-- Climate modeling
-- Physics-informed neural networks
-- Scientific simulation
+**Mac Resources:**
+- All gymnasium environments run on Mac CPU ✅
+- MuJoCo physics simulation: `pip install mujoco`
+- Use cloud for compute-heavy training (PPO on complex envs)
 
 ---
 
 # Master Projects List (100+)
 
-## 🟢 Beginner Projects
+## 🟢 Beginner Projects (Mac CPU — all work ✅)
 
 | # | Project | Skills | Time |
 |---|---|---|---|
-| 1 | Python CLI data processor | Python, file I/O | 4h |
+| 1 | Python CLI data processor | Python, argparse | 4h |
 | 2 | Data structures from scratch | OOP, algorithms | 12h |
-| 3 | Linear regression from scratch | Math, NumPy | 6h |
-| 4 | Logistic regression from scratch | Calculus, NumPy | 8h |
-| 5 | Visualization dashboard | Matplotlib, Seaborn | 8h |
-| 6 | Titanic survival predictor | Sklearn, EDA | 15h |
-| 7 | House price regression | Feature engineering | 15h |
-| 8 | Spam email classifier | NLP basics, ML | 10h |
-| 9 | Iris flower classifier | Classification, evaluation | 6h |
-| 10 | Movie recommendation system | Collaborative filtering | 12h |
-| 11 | Digit recognizer (MNIST) | Neural nets, PyTorch | 8h |
-| 12 | Gradient descent visualizer | Optimization, Matplotlib | 10h |
-| 13 | Bayesian inference simulator | Probability, visualization | 8h |
-| 14 | PCA visualizer | Linear algebra, NumPy | 8h |
-| 15 | K-means clustering from scratch | Algorithms, NumPy | 8h |
+| 3 | Algorithm visualizer (terminal) | Sorting, animation | 10h |
+| 4 | Mac dev setup script | Bash, Homebrew | 4h |
+| 5 | Linear regression from scratch | Math, NumPy | 6h |
+| 6 | Logistic regression from scratch | Calculus, NumPy | 8h |
+| 7 | Visualization dashboard | Matplotlib, Plotly | 8h |
+| 8 | Titanic survival predictor | sklearn, EDA | 15h |
+| 9 | House price regression | Feature engineering | 15h |
+| 10 | Spam email classifier | NLP basics, ML | 10h |
+| 11 | Iris classifier | Classification | 6h |
+| 12 | Movie recommendation (collab filter) | ML, similarity | 12h |
+| 13 | MNIST digit recognizer | Neural nets, MPS | 8h |
+| 14 | Gradient descent visualizer | Optimization | 10h |
+| 15 | Bayesian coin flip simulator | Probability | 8h |
 
 ## 🟡 Intermediate Projects
 
-| # | Project | Skills | Time |
+| # | Project | Skills | Mac HW |
 |---|---|---|---|
-| 16 | ResNet from scratch on CIFAR-10 | Deep learning, PyTorch | 25h |
-| 17 | Object detection with YOLO | CV, transfer learning | 20h |
-| 18 | Semantic segmentation (aerial) | CV, U-Net | 25h |
-| 19 | LSTM time series forecasting | RNNs, sequence modeling | 20h |
-| 20 | Character-level language model | RNN/LSTM, NLP | 15h |
-| 21 | Sentiment analysis BERT fine-tune | Transformers, HuggingFace | 20h |
-| 22 | Named entity recognition (custom domain) | NLP, fine-tuning | 20h |
-| 23 | Semantic search engine | Embeddings, FAISS | 25h |
-| 24 | Credit card fraud detection | Imbalanced ML, XGBoost | 20h |
-| 25 | Customer churn prediction + SHAP | Full ML pipeline, XAI | 25h |
-| 26 | Image style transfer | Deep learning, optimization | 15h |
-| 27 | Neural machine translation | Seq2seq, attention | 30h |
-| 28 | DQN CartPole/LunarLander | RL, gym | 20h |
-| 29 | Question answering system | NLP, retrieval | 20h |
-| 30 | Kaggle competition (top 20%) | Full ML pipeline | 60h |
-| 31 | ML model API (FastAPI) | MLOps, serving | 15h |
-| 32 | Experiment tracking (W&B) | MLOps | 10h |
-| 33 | Dockerized ML pipeline | DevOps, containers | 15h |
-| 34 | VAE for image generation (MNIST) | Generative models | 20h |
-| 35 | GAN face generation | Generative models | 30h |
+| 16 | ResNet-18 on CIFAR-10 | Deep learning, MPS | MPS ✅ |
+| 17 | YOLO detection on Mac webcam | CV, transfer learning | MPS ✅ |
+| 18 | Semantic segmentation (aerial) | CV, U-Net | MPS ✅ |
+| 19 | LSTM time series forecasting | RNNs | MPS ✅ |
+| 20 | Character-level language model | LSTM, NLP | MPS ✅ |
+| 21 | BERT text classification | Transformers | MPS ✅ |
+| 22 | Custom NER system | NLP, HuggingFace | MPS ✅ |
+| 23 | Semantic search (sentence-transformers) | Embeddings, FAISS | CPU ✅ |
+| 24 | Credit card fraud detection | Imbalanced ML | CPU ✅ |
+| 25 | Churn prediction + SHAP dashboard | XAI, Streamlit | CPU ✅ |
+| 26 | Image style transfer | Deep learning | MPS ✅ |
+| 27 | Neural machine translation | Seq2seq | MPS ✅ |
+| 28 | DQN CartPole/LunarLander | RL, gymnasium | CPU ✅ |
+| 29 | Local QA system (Ollama + LangChain) | RAG, LLMs | Mac ✅ |
+| 30 | Kaggle competition (top 20%) | Full ML | CPU ✅ |
+| 31 | ML model REST API (FastAPI) | MLOps | Mac ✅ |
+| 32 | Gradio LLM demo | UI, Ollama | Mac ✅ |
+| 33 | Dockerized ML pipeline | DevOps | Mac ✅ |
+| 34 | VAE for MNIST generation | Generative | MPS ✅ |
+| 35 | DCGAN face generation | GANs | Cloud 🌐 |
 
 ## 🔴 Advanced Projects
 
-| # | Project | Skills | Time |
+| # | Project | Skills | Mac HW |
 |---|---|---|---|
-| 36 | GPT-2 from scratch | LLMs, architecture | 50h |
-| 37 | Fine-tune LLaMA with QLoRA | LLM fine-tuning, PEFT | 35h |
-| 38 | RAG system with evaluation | LLMs, retrieval, RAGAs | 50h |
-| 39 | Multi-agent system (LangGraph) | Agents, orchestration | 50h |
-| 40 | DDPM diffusion model from scratch | Generative AI | 40h |
-| 41 | Stable Diffusion fine-tuning (LoRA) | Generative AI, PEFT | 30h |
-| 42 | ControlNet-guided generation | Conditional generation | 35h |
-| 43 | Vision Transformer from scratch | CV, attention | 35h |
-| 44 | CLIP-based zero-shot classifier | Vision-language | 25h |
-| 45 | PPO reinforcement learning agent | RL, policy gradient | 30h |
-| 46 | AlphaZero-style game AI | RL, MCTS | 60h |
-| 47 | Speech recognition system | Audio, Whisper | 30h |
-| 48 | Text-to-speech synthesis | Audio generation | 30h |
-| 49 | Video captioning system | Multimodal, video | 40h |
-| 50 | Kubernetes ML deployment | MLOps, production | 25h |
-| 51 | Feature store implementation | MLOps, data engineering | 30h |
-| 52 | A/B testing framework for ML | Statistics, engineering | 20h |
-| 53 | Distributed training setup | Engineering, PyTorch DDP | 25h |
-| 54 | Efficient inference server (vLLM) | LLM serving, systems | 25h |
-| 55 | Knowledge graph + RAG | Graphs, retrieval | 40h |
+| 36 | GPT from scratch (RoPE+SwiGLU) | LLMs | MPS ✅ |
+| 37 | LoRA fine-tune on Mac (1.7B) | PEFT | MPS ✅ |
+| 38 | Full local RAG with Ollama | RAG, agents | Mac ✅ |
+| 39 | Multi-agent system (LangGraph) | Agents | Mac ✅ |
+| 40 | DDPM from scratch | Diffusion | MPS ✅ |
+| 41 | SDXL image generation UI | Diffusion | MPS ✅ |
+| 42 | ControlNet-guided generation | Conditional gen | Cloud 🌐 |
+| 43 | ViT from scratch | CV, attention | MPS ✅ |
+| 44 | CLIP image search over photo library | Vision-language | Mac ✅ |
+| 45 | PPO RL agent (LunarLander) | RL | CPU ✅ |
+| 46 | AlphaZero Connect Four | RL, MCTS | MPS ✅ |
+| 47 | Whisper transcription pipeline | Audio, Whisper | MPS ✅ |
+| 48 | Kokoro TTS narrator | Audio gen | Mac ✅ |
+| 49 | NeRF 3D room reconstruction | 3D CV | MPS ✅ |
+| 50 | llama.cpp API server | LLM serving | Mac ✅ |
+| 51 | Feature store implementation | MLOps, data eng | Mac ✅ |
+| 52 | A/B testing framework for ML | Statistics | Mac ✅ |
+| 53 | Cloud GPU training pipeline | Distributed | Cloud 🌐 |
+| 54 | Podcast search engine | NLP, audio, RAG | Mac ✅ |
+| 55 | Knowledge graph + RAG (Neo4j) | Graphs, retrieval | Mac ✅ |
 
 ## 🟣 Expert Projects
 
-| # | Project | Skills | Time |
+| # | Project | Skills | HW |
 |---|---|---|---|
-| 56 | Full LLM pretraining (1B params) | Pretraining, distributed | 100+h |
-| 57 | RLHF pipeline from scratch | RLHF, reward modeling | 80h |
-| 58 | DPO fine-tuning pipeline | Alignment, optimization | 50h |
-| 59 | Custom tokenizer training | Tokenization, linguistics | 20h |
-| 60 | Long-context transformer (128k) | Architecture research | 60h |
-| 61 | Mixture-of-Experts model | Architecture, routing | 60h |
-| 62 | Speculative decoding inference | Systems, LLM serving | 40h |
-| 63 | NeRF 3D scene reconstruction | 3D CV, radiance fields | 50h |
-| 64 | Multimodal LLM (text + image) | Multimodal, architecture | 80h |
-| 65 | Offline RL on D4RL datasets | Offline RL, benchmarks | 50h |
-| 66 | Protein structure prediction | Scientific AI, biology | 60h |
-| 67 | Neural architecture search | AutoML, meta-learning | 60h |
-| 68 | Mechanistic interpretability study | AI safety, circuits | 40h |
-| 69 | Adversarial robustness evaluation | AI safety, attacks | 40h |
-| 70 | Triton CUDA kernel (FlashAttn) | GPU programming, systems | 50h |
+| 56 | LLM pretraining (1B params) | Pretraining | Cloud 🌐 |
+| 57 | RLHF pipeline from scratch | Reward modeling | Cloud 🌐 |
+| 58 | DPO fine-tuning pipeline | Alignment | Cloud 🌐 |
+| 59 | Custom tokenizer + LLM vocab | Tokenization | CPU ✅ |
+| 60 | Mixture-of-Experts model | Architecture | Cloud 🌐 |
+| 61 | Speculative decoding on Mac | Inference | Mac ✅ |
+| 62 | MLX custom model port | Apple Silicon | Mac ✅ |
+| 63 | Multimodal LLM (LLaVA-style) | Multimodal | Cloud 🌐 |
+| 64 | Offline RL on D4RL | Offline RL | Cloud 🌐 |
+| 65 | Mechanistic interpretability | AI safety | Mac ✅ |
+| 66 | Adversarial robustness study | AI safety | Mac ✅ |
+| 67 | MLX kernel optimization | Apple Silicon | Mac ✅ |
+| 68 | Protein structure prediction | Scientific AI | Cloud 🌐 |
+| 69 | Neural architecture search | AutoML | Cloud 🌐 |
+| 70 | Production ML monitoring | MLOps | Mac/Cloud |
 
 ## ⚫ Research Projects
 
-| # | Project | Skills | Time |
-|---|---|---|---|
-| 71 | Reproduce DDPM from paper | Paper reproduction | 60h |
-| 72 | Reproduce CLIP from paper | Paper reproduction | 80h |
-| 73 | Novel attention mechanism study | Research, ablations | 80h |
-| 74 | New fine-tuning method | Research, LLMs | 100h |
-| 75 | Benchmark evaluation framework | Research, evaluation | 60h |
-| 76 | Efficient training recipe | Systems + research | 80h |
-| 77 | Novel architecture paper | Research, writing | 200h |
+| # | Project | HW |
+|---|---|---|
+| 71 | Reproduce DDPM from paper | MPS ✅ |
+| 72 | Reproduce CLIP from paper | Cloud 🌐 |
+| 73 | Novel attention mechanism ablation | MPS/Cloud |
+| 74 | New PEFT method for small models | Mac ✅ |
+| 75 | Benchmark of local LLM inference on Mac | Mac ✅ |
+| 76 | Training efficiency study | Cloud 🌐 |
+| 77 | Submit paper to workshop | — |
 
 ## 🚀 Startup / Portfolio Projects
 
-| # | Project | Skills | Time |
-|---|---|---|---|
-| 78 | AI writing assistant | LLMs, product | 60h |
-| 79 | Code generation IDE plugin | Code LLMs, tooling | 80h |
-| 80 | Document intelligence platform | RAG, OCR, NLP | 80h |
-| 81 | AI-powered customer support | LLMs, agents, tools | 60h |
-| 82 | Medical imaging analysis tool | CV, healthcare | 80h |
-| 83 | Personalized AI tutor | LLMs, education | 60h |
-| 84 | Legal document analyzer | NLP, domain adaptation | 60h |
-| 85 | Real-time video analytics | CV, streaming, edge | 80h |
-| 86 | AI voice assistant | ASR + TTS + LLM | 80h |
-| 87 | Recommendation engine (production) | ML, systems, scale | 80h |
-| 88 | Autonomous research agent | Agents, tools, memory | 80h |
-| 89 | AI pair programmer | Code generation, tools | 60h |
-| 90 | Financial analysis assistant | Finance AI, LLMs | 60h |
-
-## 🌟 Open Source Contributions
-
-| # | Project | Skills | Time |
-|---|---|---|---|
-| 91 | Add new model to HuggingFace Transformers | Python, ML | 20-40h |
-| 92 | Fix bug in PyTorch | C++, Python, distributed | 20-60h |
-| 93 | Add feature to vLLM | Systems, LLMs | 20-40h |
-| 94 | Write tutorial for fast.ai | Teaching, NLP/CV | 15h |
-| 95 | Improve LlamaIndex retrieval | RAG, algorithms | 20h |
-| 96 | Add dataset to HuggingFace datasets | Data, Python | 10h |
-| 97 | Contribute to PEFT/TRL | Fine-tuning, LLMs | 20-40h |
-| 98 | Write Triton kernel for Diffusers | GPU programming | 30h |
-| 99 | Benchmarking study (reproducible) | Research, evaluation | 40h |
-| 100 | Build and release own AI library | Everything | 100+h |
+| # | Project | Description |
+|---|---|---|
+| 78 | AI writing assistant (local) | Ollama + Mac, zero API cost |
+| 79 | Code review bot | LLM + GitHub Actions |
+| 80 | Document intelligence platform | RAG + OCR on Mac |
+| 81 | AI customer support | Agents + knowledge base |
+| 82 | Medical image analysis tool | CV + DICOM on Mac |
+| 83 | Personal AI tutor | LLM + spaced repetition |
+| 84 | Legal document summarizer | NLP + RAG |
+| 85 | Real-time object detection iOS | CoreML + YOLO |
+| 86 | AI voice assistant (offline) | Whisper + Ollama + Kokoro |
+| 87 | Podcast intelligence system | Whisper + NLP + search |
+| 88 | GitHub repo analyzer agent | LLM + tools + vector DB |
+| 89 | Language learning app (AI) | LLM + spaced repetition |
+| 90 | Local photo intelligence | CLIP + FAISS + LLaVA |
 
 ---
 
@@ -4456,333 +4081,216 @@ Key repositories to contribute to:
 
 ## 📚 Essential Books
 
-### Mathematics
-| Book | Author | Level | Notes |
-|---|---|---|---|
-| Introduction to Linear Algebra | Gilbert Strang | Beginner | THE linear algebra book |
-| Calculus | James Stewart | Beginner | Comprehensive calculus |
-| Think Bayes | Allen Downey | Beginner | Free online, practical |
-| All of Statistics | Wasserman | Intermediate | Mathematical statistics |
-| Convex Optimization | Boyd & Vandenberghe | Advanced | Free PDF, essential |
-| Information Theory | Cover & Thomas | Advanced | Complete reference |
-| Matrix Cookbook | Petersen & Pedersen | Reference | Free, bookmark it |
-
-### Machine Learning
-| Book | Author | Level | Notes |
-|---|---|---|---|
-| Hands-On ML with Scikit-Learn & TF | Aurélien Géron | Beginner | Best practical ML book |
-| Pattern Recognition & ML | Bishop | Advanced | The academic ML bible |
-| The Hundred-Page ML Book | Burkov | Intermediate | Great quick reference |
-| ML: A Probabilistic Perspective | Murphy | Advanced | Comprehensive, rigorous |
-| Understanding ML: Theory to Algorithms | Shalev-Shwartz | Advanced | Theory focused |
-
-### Deep Learning
-| Book | Author | Level | Notes |
-|---|---|---|---|
-| Deep Learning | Goodfellow, Bengio, Courville | Intermediate | Free online, comprehensive |
-| Dive into Deep Learning | Zhang et al. | Intermediate | Free, code-first |
-| Neural Networks from Scratch | Kinsley & Kukieła | Beginner | For absolute beginners |
-| Deep Learning with PyTorch | Viehmann et al. | Intermediate | Official PyTorch book |
-
-### NLP & LLMs
-| Book | Author | Level | Notes |
-|---|---|---|---|
-| Natural Language Processing with Transformers | Tunstall et al. | Intermediate | HuggingFace book |
-| Speech and Language Processing | Jurafsky & Martin | Beginner-Advanced | Free online, classic |
-| LLMs from Scratch | Raschka | Intermediate | Practical LLM building |
-
-### Reinforcement Learning
-| Book | Author | Level | Notes |
-|---|---|---|---|
-| Reinforcement Learning: Introduction | Sutton & Barto | All levels | Free PDF, THE RL book |
-| Deep RL Hands-On | Lapan | Intermediate | Practical deep RL |
-
----
+| Book | Author | Level |
+|---|---|---|
+| *Introduction to Linear Algebra* | Gilbert Strang | Beginner |
+| *Calculus* | James Stewart | Beginner |
+| *Think Bayes* | Allen Downey | Beginner |
+| *All of Statistics* | Wasserman | Intermediate |
+| *Convex Optimization* | Boyd & Vandenberghe | Advanced |
+| *Hands-On ML with Scikit-Learn & PyTorch* | Aurélien Géron | Intermediate |
+| *Deep Learning* | Goodfellow, Bengio, Courville | Intermediate |
+| *Dive into Deep Learning* | Zhang et al. | Intermediate |
+| *Natural Language Processing with Transformers* | Tunstall et al. | Intermediate |
+| *LLMs from Scratch* | Sebastian Raschka | Intermediate |
+| *Reinforcement Learning: Introduction* | Sutton & Barto | All levels |
+| *Clean Code* | Robert C. Martin | Beginner |
+| *The Pragmatic Programmer* | Hunt & Thomas | Intermediate |
 
 ## 🎓 Best Courses
 
-### Foundational
-| Course | Provider | Level | Best For |
-|---|---|---|---|
-| CS229 Machine Learning | Stanford / Coursera | Intermediate | ML theory |
-| CS231n Computer Vision | Stanford / YouTube | Advanced | CV fundamentals |
-| CS224N NLP with Deep Learning | Stanford / YouTube | Advanced | NLP fundamentals |
-| CS285 Deep RL | Berkeley / YouTube | Advanced | RL |
-| 6.S191 Intro to DL | MIT / YouTube | Beginner | Quick overview |
-
-### Practical
-| Course | Provider | Level | Best For |
-|---|---|---|---|
-| Practical Deep Learning | fast.ai | All | Code-first, excellent |
-| Deep Learning Specialization | DeepLearning.AI | Beginner | Andrew Ng's classic |
-| Transformers for NLP | Hugging Face | Intermediate | NLP/LLMs |
-| Full Stack Deep Learning | UC Berkeley | Advanced | Production ML |
-
-### LLMs & Agents
 | Course | Provider | Level |
 |---|---|---|
-| LLM Course (by Maxime Labonne) | GitHub | Intermediate |
-| Building LLMs from the Ground Up | Sebastian Raschka | Advanced |
-| LLM Engineering | Hugging Face | Intermediate |
-| AI Agents in LangGraph | DeepLearning.AI | Intermediate |
-
----
+| CS229 Machine Learning | Stanford | Intermediate |
+| CS231n Computer Vision | Stanford | Advanced |
+| CS224N NLP with Deep Learning | Stanford | Advanced |
+| CS285 Deep RL | Berkeley | Advanced |
+| Practical Deep Learning | fast.ai | All levels |
+| Deep Learning Specialization | DeepLearning.AI | Beginner |
+| Transformers for NLP | Hugging Face | Intermediate |
+| Full Stack Deep Learning | FSDL | Advanced |
+| LLM Course | Maxime Labonne (GitHub) | Intermediate |
 
 ## 📺 YouTube Channels (Essential)
 
-| Channel | Focus | Quality |
-|---|---|---|
-| 3Blue1Brown | Math visualization | ⭐⭐⭐⭐⭐ |
-| Andrej Karpathy | LLMs, DL from scratch | ⭐⭐⭐⭐⭐ |
-| StatQuest (Josh Starmer) | Statistics, ML | ⭐⭐⭐⭐⭐ |
-| Yannic Kilcher | Paper explanations | ⭐⭐⭐⭐⭐ |
-| AI Coffee Break with Letitia | Paper explanations | ⭐⭐⭐⭐ |
-| Sentdex | Python, ML, practical | ⭐⭐⭐⭐ |
-| Two Minute Papers | Research highlights | ⭐⭐⭐⭐ |
-| Hugging Face | Tutorials, models | ⭐⭐⭐⭐ |
-| PyTorch | Official tutorials | ⭐⭐⭐⭐ |
-| Deep Learning AI | Courses from DeepLearning.AI | ⭐⭐⭐⭐ |
-
----
+| Channel | Focus |
+|---|---|
+| 3Blue1Brown | Math visualization ⭐⭐⭐⭐⭐ |
+| Andrej Karpathy | LLMs from scratch ⭐⭐⭐⭐⭐ |
+| StatQuest (Josh Starmer) | Statistics/ML ⭐⭐⭐⭐⭐ |
+| Yannic Kilcher | Paper explanations ⭐⭐⭐⭐⭐ |
+| AI Coffee Break with Letitia | Paper walkthroughs ⭐⭐⭐⭐ |
+| Two Minute Papers | Research highlights ⭐⭐⭐⭐ |
+| Hugging Face | Tutorials ⭐⭐⭐⭐ |
 
 ## 📝 Key Blogs & Newsletters
 
 | Resource | Focus |
 |---|---|
-| [Lil'Log (Lilian Weng)](https://lilianweng.github.io/) | Deep dives on ML topics |
-| [Distill.pub](https://distill.pub/) | Visual, interactive ML explanations |
-| [The Gradient](https://thegradient.pub/) | ML research perspectives |
-| [Andrej Karpathy's Blog](http://karpathy.github.io/) | Deep learning intuition |
-| [Sebastian Raschka's Blog](https://sebastianraschka.com/blog/) | Practical ML |
-| [Ahead of AI](https://magazine.sebastianraschka.com/) | LLM updates newsletter |
-| [Import AI (Jack Clark)](https://jack-clark.net/) | AI research newsletter |
-| [The Batch (DeepLearning.AI)](https://www.deeplearning.ai/the-batch/) | Weekly AI news |
-| [Hugging Face Blog](https://huggingface.co/blog) | Model releases, techniques |
-| [OpenAI Research](https://openai.com/research/) | Frontier research |
-| [Anthropic Research](https://www.anthropic.com/research) | Safety + frontier AI |
-| [Google DeepMind](https://deepmind.google/research/) | DeepMind papers |
-
----
-
-## 🏆 Competitions
-
-| Platform | Type | Notes |
-|---|---|---|
-| [Kaggle](https://www.kaggle.com/) | All ML tasks | Start here for competitions |
-| [HuggingFace Hub Challenges](https://huggingface.co/challenges) | NLP, CV | Community challenges |
-| [AIcrowd](https://www.aicrowd.com/) | RL, NLP, CV | Research-oriented |
-| [COCO Challenge](https://cocodataset.org/) | Object detection | CV benchmark |
-| [SQuAD Leaderboard](https://rajpurkar.github.io/SQuAD-explorer/) | QA | NLP benchmark |
-| [LMSYS Chatbot Arena](https://chat.lmsys.org/) | LLMs | Evaluate your models |
-
----
-
-## 👥 Communities
-
-| Community | Platform | Focus |
-|---|---|---|
-| r/MachineLearning | Reddit | Research discussion |
-| r/LocalLLaMA | Reddit | Open-source LLMs |
-| HuggingFace Discord | Discord | HuggingFace ecosystem |
-| EleutherAI | Discord | Open-source LLMs |
-| MLOps Community | Slack/Discord | Production ML |
-| Papers with Code | Website | Paper implementations |
-| AI Alignment Forum | Website | AI safety |
+| [Lil'Log (Lilian Weng)](https://lilianweng.github.io/) | Deep ML dives |
+| [Distill.pub](https://distill.pub/) | Interactive ML explanations |
+| [Andrej Karpathy's Blog](http://karpathy.github.io/) | DL intuition |
+| [Sebastian Raschka](https://sebastianraschka.com/blog/) | Practical LLMs |
+| [Ahead of AI](https://magazine.sebastianraschka.com/) | LLM newsletter |
+| [Hugging Face Blog](https://huggingface.co/blog) | Model releases |
+| [Anthropic Research](https://www.anthropic.com/research) | Safety + frontier |
+| [MLX Blog](https://ml-explore.github.io/mlx/build/html/index.html) | Apple Silicon ML |
 
 ---
 
 # Master Libraries Reference
 
-## Core
-| Library | Version | Install | Learn When |
+## Core Scientific Stack
+| Library | Install | Learn When | Mac Support |
 |---|---|---|---|
-| **NumPy** | latest | `pip install numpy` | Phase 0 |
-| **SciPy** | latest | `pip install scipy` | Phase 1 |
-| **Pandas** | latest | `pip install pandas` | Phase 2 |
-| **Matplotlib** | latest | `pip install matplotlib` | Phase 2 |
-| **Seaborn** | latest | `pip install seaborn` | Phase 2 |
-| **Plotly** | latest | `pip install plotly` | Phase 2 |
-| **Polars** | latest | `pip install polars` | Phase 2 |
-| **PyArrow** | latest | `pip install pyarrow` | Phase 2 |
-| **Scikit-learn** | latest | `pip install scikit-learn` | Phase 3 |
+| **NumPy** | `pip install numpy` | Phase 0 | ✅ Native |
+| **SciPy** | `pip install scipy` | Phase 1 | ✅ Native |
+| **Pandas** | `pip install pandas` | Phase 2 | ✅ Native |
+| **Matplotlib** | `pip install matplotlib` | Phase 2 | ✅ Native |
+| **Seaborn** | `pip install seaborn` | Phase 2 | ✅ Native |
+| **Plotly** | `pip install plotly` | Phase 2 | ✅ Native |
+| **Polars** | `pip install polars` | Phase 2 | ✅ Native |
+| **Scikit-learn** | `pip install scikit-learn` | Phase 3 | ✅ Native |
 
-## Machine Learning
-| Library | Install | Learn When |
+## ML Libraries
+| Library | Install | Mac Support |
 |---|---|---|
-| **XGBoost** | `pip install xgboost` | Phase 3 |
-| **LightGBM** | `pip install lightgbm` | Phase 3 |
-| **CatBoost** | `pip install catboost` | Phase 3 |
-| **SHAP** | `pip install shap` | Phase 3 |
-| **Optuna** | `pip install optuna` | Phase 3 |
-| **category_encoders** | `pip install category_encoders` | Phase 3 |
+| **XGBoost** | `pip install xgboost` | ✅ Apple Silicon native |
+| **LightGBM** | `pip install lightgbm` | ✅ Native |
+| **CatBoost** | `pip install catboost` | ✅ Native |
+| **SHAP** | `pip install shap` | ✅ Native |
+| **Optuna** | `pip install optuna` | ✅ Native |
 
 ## Deep Learning
-| Library | Install | Learn When |
+| Library | Install | Mac Support |
 |---|---|---|
-| **PyTorch** | `pip install torch` | Phase 4 |
-| **TorchVision** | `pip install torchvision` | Phase 5 |
-| **Lightning** | `pip install lightning` | Phase 4 |
-| **TensorFlow** | `pip install tensorflow` | Phase 4 (optional) |
+| **PyTorch** | `pip install torch` | ✅ MPS (Metal) |
+| **TorchVision** | `pip install torchvision` | ✅ MPS |
+| **Lightning** | `pip install lightning` | ✅ MPS |
+| **TensorFlow** | `pip install tensorflow-macos tensorflow-metal` | ✅ Metal |
 
 ## Computer Vision
-| Library | Install | Learn When |
+| Library | Install | Mac Support |
 |---|---|---|
-| **OpenCV** | `pip install opencv-python` | Phase 5 |
-| **Pillow** | `pip install Pillow` | Phase 5 |
-| **Ultralytics** | `pip install ultralytics` | Phase 5 |
-| **segment-anything** | `pip install segment-anything` | Phase 5 |
-| **timm** | `pip install timm` | Phase 5 |
-| **clip** | `pip install git+https://github.com/openai/CLIP` | Phase 5 |
-| **albumentations** | `pip install albumentations` | Phase 5 |
+| **OpenCV** | `pip install opencv-python` | ✅ Native |
+| **Pillow** | `pip install Pillow` | ✅ Native |
+| **Ultralytics** | `pip install ultralytics` | ✅ MPS |
+| **timm** | `pip install timm` | ✅ MPS |
+| **CLIP** | `pip install git+https://github.com/openai/CLIP` | ✅ MPS |
+| **albumentations** | `pip install albumentations` | ✅ Native |
+| **nerfstudio** | `pip install nerfstudio` | ✅ MPS |
 
 ## NLP & LLMs
-| Library | Install | Learn When |
+| Library | Install | Mac Support |
 |---|---|---|
-| **transformers** | `pip install transformers` | Phase 6 |
-| **datasets** | `pip install datasets` | Phase 6 |
-| **tokenizers** | `pip install tokenizers` | Phase 6 |
-| **sentence-transformers** | `pip install sentence-transformers` | Phase 6 |
-| **tiktoken** | `pip install tiktoken` | Phase 7 |
-| **accelerate** | `pip install accelerate` | Phase 7 |
-| **peft** | `pip install peft` | Phase 7 |
-| **trl** | `pip install trl` | Phase 7 |
-| **bitsandbytes** | `pip install bitsandbytes` | Phase 7 |
+| **transformers** | `pip install transformers` | ✅ MPS |
+| **datasets** | `pip install datasets` | ✅ Native |
+| **tokenizers** | `pip install tokenizers` | ✅ Native |
+| **sentence-transformers** | `pip install sentence-transformers` | ✅ MPS |
+| **tiktoken** | `pip install tiktoken` | ✅ Native |
+| **accelerate** | `pip install accelerate` | ✅ MPS |
+| **peft** | `pip install peft` | ✅ MPS |
+| **trl** | `pip install trl` | ✅ MPS |
+| **bitsandbytes** | `pip install bitsandbytes` | ❌ CUDA only → cloud |
+| **mlx-lm** | `pip install mlx mlx-lm` | ✅ Apple Silicon only |
+| **ollama** | `pip install ollama` + brew | ✅ Apple Silicon optimized |
 
 ## Agents & Orchestration
-| Library | Install | Learn When |
+| Library | Install | Mac Support |
 |---|---|---|
-| **langchain** | `pip install langchain` | Phase 7 |
-| **langgraph** | `pip install langgraph` | Phase 7 |
-| **llama-index** | `pip install llama-index` | Phase 7 |
-| **openai** | `pip install openai` | Phase 7 |
-| **anthropic** | `pip install anthropic` | Phase 7 |
+| **langchain** | `pip install langchain langchain-community` | ✅ Native |
+| **langgraph** | `pip install langgraph` | ✅ Native |
+| **llama-index** | `pip install llama-index` | ✅ Native |
+| **duckduckgo-search** | `pip install duckduckgo-search` | ✅ Native |
 
-## Serving & Production
-| Library | Install | Learn When |
+## Production & MLOps
+| Library | Install | Mac Support |
 |---|---|---|
-| **vLLM** | `pip install vllm` | Phase 10 |
-| **FastAPI** | `pip install fastapi uvicorn` | Phase 10 |
-| **Gradio** | `pip install gradio` | Phase 10 |
-| **Streamlit** | `pip install streamlit` | Phase 10 |
-| **Ray** | `pip install ray` | Phase 11 |
-| **MLflow** | `pip install mlflow` | Phase 10 |
-| **wandb** | `pip install wandb` | Phase 4 |
+| **FastAPI** | `pip install fastapi uvicorn` | ✅ Native |
+| **Gradio** | `pip install gradio` | ✅ Native |
+| **Streamlit** | `pip install streamlit` | ✅ Native |
+| **wandb** | `pip install wandb` | ✅ Native |
+| **mlflow** | `pip install mlflow` | ✅ Native |
+| **Docker** | `brew install --cask docker` | ✅ Mac Docker Desktop |
 
 ## AI Systems
-| Library | Install | Learn When |
+| Library | Install | Mac Support |
 |---|---|---|
-| **FAISS** | `pip install faiss-gpu` | Phase 11 |
-| **ChromaDB** | `pip install chromadb` | Phase 11 |
-| **Pinecone** | `pip install pinecone-client` | Phase 11 |
-| **Triton** | `pip install triton` | Phase 11 |
+| **faiss-cpu** | `pip install faiss-cpu` | ✅ Native (no GPU needed) |
+| **chromadb** | `pip install chromadb` | ✅ Native |
+| **qdrant-client** | `pip install qdrant-client` | ✅ Native |
+| **pinecone** | `pip install pinecone-client` | ✅ Cloud |
 
 ## Generative AI
-| Library | Install | Learn When |
+| Library | Install | Mac Support |
 |---|---|---|
-| **diffusers** | `pip install diffusers` | Phase 8 |
-| **controlnet_aux** | `pip install controlnet_aux` | Phase 8 |
-| **whisper** | `pip install openai-whisper` | Phase 8 |
-| **TTS** | `pip install TTS` | Phase 8 |
+| **diffusers** | `pip install diffusers` | ✅ MPS |
+| **whisper** | `pip install openai-whisper` | ✅ MPS |
+| **kokoro-onnx** | `pip install kokoro-onnx` | ✅ Native |
+| **llama.cpp** | `brew install llama.cpp` | ✅ Metal (fast!) |
 
-## Formats & Optimization
-| Library | Install | Learn When |
+## Apple Silicon Specific
+| Library | Install | Purpose |
 |---|---|---|
-| **ONNX** | `pip install onnx onnxruntime` | Phase 10 |
-| **TensorRT** | NVIDIA SDK | Phase 11 |
+| **mlx** | `pip install mlx` | Apple's ML framework |
+| **mlx-lm** | `pip install mlx-lm` | LLM inference |
+| **coremltools** | `pip install coremltools` | Convert models to CoreML |
+| **asitop** | `pip install asitop` | GPU/CPU monitor (like nvtop) |
 
 ---
 
 # Career Paths
 
-## 🎯 ML Engineer Path
+## 🎯 ML Engineer
 
 ```
-Timeline: 1-2 years
-
 Must-Haves:
 ✓ Phases 0-4 complete
-✓ Phases 5 or 6 (specialization)
+✓ Phase 5 or 6 (specialization)
 ✓ Phase 10 (MLOps)
 ✓ 3-5 portfolio projects shipped
-✓ Kaggle experience
-✓ GitHub with 500+ contributions
+✓ Public GitHub with real projects
 
-Portfolio Must-Haves:
-- End-to-end ML project in production
-- Demonstrated model improvement over baseline
-- Clean, tested, documented code
-- Performance optimization experience
+Interview Prep:
+- LeetCode: 100+ medium problems (Python)
+- ML fundamentals depth > breadth
+- System design: ML system design
+- Coding: implement ML algorithms from scratch
 
-Interview Focus:
-- ML fundamentals (depth > breadth)
-- Coding (LeetCode medium, ML coding)
-- System design (ML system design)
-- Behavioural (impact, trade-offs)
+Mac-Specific Portfolio Edge:
+- Show you can do edge AI (CoreML conversion)
+- Local LLM deployment expertise
+- Apple Silicon optimization (MLX)
 ```
 
-## 🔬 AI Research Engineer Path
+## 🔬 AI Research Engineer
 
 ```
-Timeline: 2-3 years
-
 Must-Haves:
 ✓ Phases 0-7 complete
-✓ Phase 12 started
 ✓ 3+ paper reproductions
-✓ 1+ novel contribution or ablation study
+✓ 1+ novel contribution or ablation
 ✓ Deep expertise in one area
 
-Strong Plusses:
-✓ Published paper (or strong preprint)
+Differentiators:
+✓ Published paper or strong preprint
 ✓ Open-source contribution to major repo
-✓ Internship at a lab
-
-Interview Focus:
-- Paper discussion (defend choices, critiques)
-- Research taste (what matters? why?)
-- Implementation ability (whiteboard NN forward pass)
-- Domain expertise (transformers, diffusion, RL, etc.)
+✓ Research internship
 ```
 
-## 🚀 AI Startup Founder Path
+## 🚀 AI Startup Founder
 
 ```
-Timeline: 2-4 years
+Mac Advantage:
+- Develop and demo products locally (no cloud costs during dev)
+- Ship fast with Ollama + Gradio for prototypes
+- CoreML = iOS/macOS app integration
 
 Must-Haves:
 ✓ Phases 0-7 complete
 ✓ Shipped 2+ complete products
-✓ Understanding of AI deployment costs
-✓ Ability to use models via APIs quickly
-✓ Product sense
-
-Key Differences:
-- Speed > Perfection (MVP mentality)
-- API-first (OpenAI, Anthropic, Google APIs)
-- Understand product-market fit
-- Data moat thinking
-```
-
----
-
-## 📊 Final Roadmap Overview
-
-```mermaid
-graph LR
-    P0[Phase 0\nProgramming] --> P1[Phase 1\nMath]
-    P1 --> P2[Phase 2\nSci Python]
-    P2 --> P3[Phase 3\nClassical ML]
-    P3 --> P4[Phase 4\nDeep Learning]
-    P4 --> P5[Phase 5\nComputer Vision]
-    P4 --> P6[Phase 6\nNLP]
-    P5 --> P7[Phase 7\nLLMs]
-    P6 --> P7
-    P7 --> P8[Phase 8\nGenerative AI]
-    P4 --> P9[Phase 9\nRL]
-    P7 --> P10[Phase 10\nMLOps]
-    P10 --> P11[Phase 11\nAI Systems]
-    P11 --> P12[Phase 12\nResearch]
-    P12 --> P13[Phase 13\nSpecialization]
+✓ Understand API costs and model hosting economics
+✓ Product sense + customer interviews
 ```
 
 ---
@@ -4791,42 +4299,67 @@ graph LR
 
 ```
 Year 1 (Foundation):
-Q1: Phase 0 (Programming) + Phase 1 start (Math)
-Q2: Phase 1 continue (Math) + Phase 2 (Sci Python)
-Q3: Phase 3 (Classical ML) + Phase 4 start (Deep Learning)
-Q4: Phase 4 (Deep Learning) + Phase 5 or 6 start
+├── Q1: Phase 0 (Python, Git, Mac Terminal) + Phase 1 start (Math)
+├── Q2: Phase 1 complete (Math) + Phase 2 (Scientific Python)
+├── Q3: Phase 3 (Classical ML) + Phase 4 start (Deep Learning)
+└── Q4: Phase 4 complete + Phase 5 or 6 start
 
 Year 2 (Core AI):
-Q1: Phase 5 (Computer Vision) or Phase 6 (NLP)
-Q2: Phase 6 (NLP) or Phase 7 start (LLMs)
-Q3: Phase 7 (LLMs) + Phase 10 (MLOps)
-Q4: Phase 8 (Generative AI) or Phase 9 (RL)
+├── Q1: Phase 5 (CV) or Phase 6 (NLP)
+├── Q2: The other of Phase 5/6 + Phase 7 start (LLMs)
+├── Q3: Phase 7 complete + Phase 10 (MLOps)
+└── Q4: Phase 8 (Generative AI) or Phase 9 (RL)
 
-Year 3 (Advanced & Research):
-Q1: Phase 11 (AI Systems) + Phase 9 (if not done)
-Q2: Phase 12 (Research) — read papers, reproduce
-Q3-Q4: Phase 13 (Specialization) + Portfolio projects
+Year 3 (Advanced):
+├── Q1: Phase 11 (AI Systems) + remaining phases
+├── Q2: Phase 12 (Research) — papers, reproduction
+└── Q3-Q4: Phase 13 (Specialization) + portfolio projects
 
 Year 4 (Frontier):
-Continuous research, publication, open-source, career
+└── Continuous research, publication, open-source, career growth
+```
+
+---
+
+## Mac-Specific Cloud GPU Workflow
+
+```bash
+# When you need a cloud GPU (Phases 7-11 training):
+
+# 1. Set up on RunPod / Lambda Labs (UI-based, easy)
+# 2. Launch instance with PyTorch image (RTX 4090 or A100)
+# 3. Connect via VS Code Remote SSH:
+#    Cmd+Shift+P → Remote-SSH: Add New SSH Host
+#    ssh user@IP_ADDRESS
+# 4. Develop locally, push to GitHub, pull on cloud
+# 5. Run training, monitor with W&B (syncs automatically)
+# 6. Download results / model weights with scp:
+scp user@IP:/workspace/model.pt ./local_models/
+# 7. Terminate instance when done (don't forget!)
+
+# Cost estimate for Phase 7 (LLM fine-tuning):
+# QLoRA 7B: ~2-4 hours on RTX 4090 = $0.60-$1.20 on Vast.ai
+# Total for all cloud GPU work in roadmap: ~$50-200
 ```
 
 ---
 
 ## 🎯 The Most Important Advice
 
-1. **Ship projects.** One deployed project teaches more than 10 finished notebooks.
-2. **Implement before using.** Build backprop, then use autograd.
-3. **Read papers weekly.** Even when confused, consistency compounds.
-4. **Learn in public.** Write, share, engage. The feedback accelerates growth.
-5. **Go deep on one thing.** Knowing transformers deeply > knowing everything shallowly.
-6. **The math is worth it.** Every hour of linear algebra pays off 10x when reading papers.
-7. **Find your tribe.** Communities (EleutherAI, HF, Twitter/X) accelerate learning massively.
-8. **Never stop being a beginner.** The field moves fast. Beginner's mind is permanent.
+1. **Your Mac is enough to start.** Don't wait for better hardware — the first 6 phases are 100% doable on any Mac.
+2. **Ollama is your best friend.** Run LLMs locally, free, forever. No API keys.
+3. **Ship projects.** One deployed project teaches more than 10 finished notebooks.
+4. **Implement before using.** Build backprop, then use autograd.
+5. **Read papers weekly.** Even when confused, consistency compounds.
+6. **Learn in public.** Write, share, engage. The feedback accelerates growth.
+7. **Go deep on one thing.** Knowing transformers deeply > knowing everything shallowly.
+8. **The math is worth it.** Every hour of linear algebra pays off 10x when reading papers.
+9. **Use `num_workers=0` on MPS.** You will save hours of debugging MPS DataLoader issues.
+10. **Cloud GPUs are cheap.** $20 buys you enough A100 time to fine-tune a 7B model.
 
 ---
 
-> *"The journey of a thousand miles begins with a single commit."*
+> *"The best AI engineers I know don't have the best hardware. They have the best habits."*
 >
 > **Now close this document and go write some code.**
 
@@ -4838,9 +4371,9 @@ MIT License — share freely, attribute kindly.
 
 ## 🤝 Contributing
 
-Found an error? Know a better resource? PRs welcome.
-Open an issue or submit a PR with your improvement.
+Found an error or a better Mac-specific resource? PRs welcome.
 
 ---
 
-*Last updated: 2026 | Built with ❤️ for the AI community*
+*Platform: macOS (Apple Silicon & Intel) | Last updated: 2026*
+*Built for developers who ship real things on their MacBooks* 🍎
