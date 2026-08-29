@@ -127,6 +127,7 @@ graph TD;
 - **Advanced topics:** Metaclasses, C-extensions, Asyncio.
 - **Real-world applications:** Data pipelines, API backends, automation scripts.
 <br>
+
 #### 🧠 Topic: Data Structures & Algorithms
 - **Definition:** Methods of organizing and processing data efficiently.
 - **Why it matters:** Essential for optimizing ML code, passing interviews, and understanding graph/tree structures in AI.
@@ -231,6 +232,7 @@ graph TD;
 - [ ] Understand PCA
 
 ### 📚 Core Topics Deep Dive
+
 #### 🧠 Topic: Linear Algebra
 - **Definition:** The branch of mathematics concerning linear equations, linear maps, and their representations in vector spaces and matrices.
 - **Why it matters:** Neural networks are fundamentally large series of matrix multiplications. Concepts like SVD and Eigenvectors are core to dimensionality reduction (PCA).
@@ -248,6 +250,7 @@ graph TD;
 - **Advanced topics:** Tensor algebra, Manifold learning.
 - **Real-world applications:** Model weights, embeddings, computer graphics.
 <br>
+
 #### 🧠 Topic: Calculus & Optimization
 - **Definition:** Study of continuous change and finding the maxima/minima of functions.
 - **Why it matters:** Gradient descent and backpropagation—the engines of deep learning—rely entirely on partial derivatives and the chain rule.
@@ -265,6 +268,7 @@ graph TD;
 - **Advanced topics:** Stochastic differential equations, Riemannian optimization.
 - **Real-world applications:** Model training, trajectory planning.
 <br>
+
 #### 🧠 Topic: Probability & Statistics
 - **Definition:** The mathematics of uncertainty and data analysis.
 - **Why it matters:** AI models output probabilities. Bayesian thinking, distributions, and hypothesis testing are required to evaluate models and understand generative AI.
@@ -284,6 +288,7 @@ graph TD;
 <br>
 
 ### 🛠️ Phase 1 Projects
+
 #### Project 9: Phase 1 Project 1: Matrix Math Library from Scratch
 - **Difficulty:** Beginner
 - **Skills learned:** Applied Mathematics for AI
